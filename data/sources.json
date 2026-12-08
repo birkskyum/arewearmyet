@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-08T05:29:07.384Z",
+  "collected": "2026-12-08T20:00:24.069Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -44,7 +44,7 @@
     "v261",
     "v262"
   ],
-  "linuxNext": "20261207",
+  "linuxNext": "20261208",
   "deviceTrees": [
     {
       "file": "glymur-asus-ascent-qn10.dts",
@@ -1694,6 +1694,42 @@
         "qcom,x1e80100"
       ],
       "firmware": []
+    },
+    {
+      "file": "x1e80100-samsung-galaxy-book4-edge-14.dts",
+      "firstRelease": null,
+      "inNext": true,
+      "model": "Samsung Galaxy Book4 Edge (14 inch)",
+      "compatible": [
+        "samsung,galaxy-book4-edge-14",
+        "samsung,galaxy-book4-edge",
+        "qcom,x1e80100"
+      ],
+      "firmware": [
+        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcdxkmsuc8380.mbn",
+        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcadsp8380.mbn",
+        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/adsp_dtbs.elf",
+        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qccdsp8380.mbn",
+        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/cdsp_dtbs.elf"
+      ]
+    },
+    {
+      "file": "x1e84100-samsung-galaxy-book4-edge-16.dts",
+      "firstRelease": null,
+      "inNext": true,
+      "model": "Samsung Galaxy Book4 Edge (16 inch)",
+      "compatible": [
+        "samsung,galaxy-book4-edge-16",
+        "samsung,galaxy-book4-edge",
+        "qcom,x1e80100"
+      ],
+      "firmware": [
+        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcdxkmsuc8380.mbn",
+        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcadsp8380.mbn",
+        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/adsp_dtbs.elf",
+        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qccdsp8380.mbn",
+        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/cdsp_dtbs.elf"
+      ]
     },
     {
       "file": "x1p42100-asus-vivobook-16-x1607qa.dts",
@@ -4418,6 +4454,35 @@
         "26f0f85f-48fb-5d0b-b671-9e70dc8e83d5",
         "dac465e6-ddc3-5777-a3f7-a0ce47d41e1d",
         "3ae5702b-a1d9-50d5-83d8-4aa34e371123"
+      ]
+    },
+    {
+      "file": "mahua-microsoft-surface-pro-12th-edition-lcd.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/130",
+      "name": "Microsoft Surface Pro 12th Edition (LCD)",
+      "compatible": "microsoft,surface-pro-12th-edition-lcd",
+      "hwids": [
+        "9ef8ea13-6649-571e-9a8d-c4974e5815be",
+        "b0faeec2-9ba8-5a3a-8e5c-045ccdf40a6f",
+        "0b444246-e146-5126-be30-516ff54c6f7d"
+      ]
+    },
+    {
+      "file": "mahua-microsoft-surface-pro-12th-edition.json",
+      "state": "open",
+      "url": "https://github.com/ubuntu/stubble/pull/130",
+      "name": "Microsoft Surface Pro 12th Edition",
+      "compatible": "microsoft,surface-pro-12th-edition",
+      "hwids": [
+        "7dc9bd4f-05c7-5c14-a19a-fcf39e147fe0",
+        "d2c74220-dd0f-5bee-9eb6-17b7e4db6e13",
+        "9855103c-9033-551c-886c-fbc691b8eb1b",
+        "acabf3bf-2cbf-538e-bf59-d7082bcc27f8",
+        "977ddc72-2f26-5cd5-9b99-bb0cade87846",
+        "043210a4-af8a-5636-89eb-841d4831dc44",
+        "2cb60605-dd88-5cd1-be39-ffe0403fed02",
+        "05c381ee-b46b-5d22-866e-9f0865133a8c"
       ]
     },
     {
@@ -9056,7 +9121,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-47",
+        "kernel": "7.3.6-50",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -12912,21 +12977,21 @@
       }
     ],
     "image": {
-      "version": "2026.12.07.534",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.07.534/omarchy-edge-2026.12.07.534-snapdragon.iso",
-      "kernel": "7.3.6-42-omarchy"
+      "version": "2026.12.08.535",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.08.535/omarchy-edge-2026.12.08.535-snapdragon.iso",
+      "kernel": "7.3.6-47-omarchy"
     },
     "armImage": {
-      "version": "2026.12.07.534",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.07.534/omarchy-edge-2026.12.07.534-aarch64.iso",
-      "kernel": "7.3.6-42-omarchy"
+      "version": "2026.12.08.535",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.08.535/omarchy-edge-2026.12.08.535-aarch64.iso",
+      "kernel": "7.3.6-47-omarchy"
     },
     "pulls": [
       {
-        "number": 3989,
-        "title": "Add the Dell XPS 13 9345 Googlebook (Snapdragon X1E80100, Chrome OS firmware)",
-        "url": "https://github.com/omacom/omarchy-pkgs/pull/3989",
-        "draft": true,
+        "number": 5190,
+        "title": "linux-omarchy-dtbs: add the base Mica Googlebook device tree",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/5190",
+        "draft": false,
         "deviceTrees": [
           {
             "file": "x1e80100-google-mica.dts",

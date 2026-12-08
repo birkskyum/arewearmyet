@@ -80,7 +80,7 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 | Microsoft Surface Laptop 8 (13.8") | [microsoft-surface-8-x2e-80-100](aarch64-laptops/microsoft-surface-8-x2e-80-100) |
 | Microsoft Surface Laptop 8 (15") | [hardware-reports/unknown/unknown/94bdf4be](../reports/unknown/unknown/94bdf4be) |
 | Microsoft Surface Pro 12-inch (2nd Edition) | [firmware/microsoft-surface-pro-12in-2nd-edition](firmware/microsoft-surface-pro-12in-2nd-edition) |
-| Microsoft Surface Pro 12th Edition | [firmware/microsoft-surface-pro-12th-edition](firmware/microsoft-surface-pro-12th-edition) |
+| Microsoft Surface Pro 12th Edition | [hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon](../reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon), [firmware/microsoft-surface-pro-12th-edition](firmware/microsoft-surface-pro-12th-edition) |
 | Qualcomm Snapdragon Dev Kit for Windows | [qualcomm-snapdragon-dev-kit](aarch64-laptops/qualcomm-snapdragon-dev-kit) |
 | Samsung Galaxy Book4 Edge 16 | [hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/a220b319](../reports/samsung-electronics-co-ltd/galaxy-book4-edge/a220b319) |
 | Samsung Galaxy Book4 Edge 14 | [samsung-galaxybook4-edge](aarch64-laptops/samsung-galaxybook4-edge) |
@@ -156,6 +156,5 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 - [hardware-reports/lenovo/83ed](../reports/lenovo/83ed)
 - [hardware-reports/fujitsu-client-computing-limited/fmvuh09001](../reports/fujitsu-client-computing-limited/fmvuh09001)
 - [hardware-reports/lenovo/83hl](../reports/lenovo/83hl)
-- [hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon](../reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon)
 - [hardware-reports/hp/hp-omnibook-ultra-laptop-14-kg0xxx](../reports/hp/hp-omnibook-ultra-laptop-14-kg0xxx)
 - [hardware-reports/asus/zenbook-a14-ux3407na](../reports/asus/zenbook-a14-ux3407na)
