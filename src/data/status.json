@@ -1,11 +1,11 @@
 {
-  "collected": "2026-12-08T20:00:24.069Z",
+  "collected": "2026-12-09T05:32:42.443Z",
   "stale": [],
   "linuxNext": "20261208",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.6-50",
+    "kernel": "7.3.6-51",
     "systemd": "262.2-1",
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
@@ -2559,7 +2559,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-50",
+        "kernel": "7.3.6-51",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -2646,6 +2646,7 @@
           "x1e80100-dell-inspiron-14-plus-7441.dts",
           "x1e80100-dell-latitude-7455.dts",
           "x1e80100-dell-xps13-9345.dts",
+          "x1e80100-google-mica.dts",
           "x1e80100-honor-magicbook-art-14.dts",
           "x1e80100-hp-elitebook-ultra-g1q.dts",
           "x1e80100-hp-omnibook-x14.dts",
@@ -9675,12 +9676,8 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": null,
-        "deviceTreePull": {
-          "url": "https://github.com/omacom/omarchy-pkgs/pull/5190",
-          "number": 5190,
-          "title": "linux-omarchy-dtbs: add the base Mica Googlebook device tree"
-        },
+        "deviceTree": "edge",
+        "deviceTreePull": null,
         "ids": null,
         "idsPull": null,
         "firmware": "windows",
@@ -9689,7 +9686,7 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "pr",
+        "deviceTree": "edge",
         "ids": "none",
         "firmware": "none"
       },
@@ -9720,18 +9717,23 @@
         {
           "chip": "X1E-80-100",
           "compatible": "google,mica",
-          "computed": "none",
-          "treeChannel": null,
+          "computed": "manual",
+          "treeChannel": "edge",
           "idsChannel": null,
           "bootChannel": null,
-          "treePull": {
-            "url": "https://github.com/omacom/omarchy-pkgs/pull/5190",
-            "number": 5190,
-            "title": "linux-omarchy-dtbs: add the base Mica Googlebook device tree"
-          },
+          "treePull": null,
           "idsPull": null,
-          "deviceTree": null,
-          "firmwareNeeded": [],
+          "deviceTree": {
+            "file": "x1e80100-google-mica.dts",
+            "firstRelease": null,
+            "inNext": false,
+            "upstream": false,
+            "patch": "linux-omarchy-dtbs/0136-arm64-dts-qcom-Add-the-Dell-XPS-13-9345-Googlebook.patch"
+          },
+          "firmwareNeeded": [
+            "qcom/x1e80100/google/mica/adsp.mdt",
+            "qcom/x1e80100/google/mica/adsp_dtb.mdt"
+          ],
           "ids": [],
           "stubble": [],
           "outcome": "works",
@@ -21254,6 +21256,7 @@
       "lenovo-thinkcentre-neo-50q-qc",
       "samsung-galaxy-book4-edge-16-np960xmb",
       "samsung-galaxy-book6-edge-16",
+      "hardware-reports/lenovo/21n1001qus",
       "hardware-reports/lenovo/83ed",
       "hardware-reports/fujitsu-client-computing-limited/fmvuh09001",
       "hardware-reports/lenovo/83hl",

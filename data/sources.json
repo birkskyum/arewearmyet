@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-08T20:00:24.069Z",
+  "collected": "2026-12-09T05:32:42.443Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -6404,6 +6404,18 @@
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/unknown/unknown/94bdf4be"
     },
     {
+      "folder": "hardware-reports/lenovo/21n1001qus",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/77",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "3ab46547deaaa84d4d9d304f8a4c22bd77a49559",
+      "dir": "reports/lenovo/21n1001qus/8698a18f",
+      "pull": {
+        "number": 77,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
       "folder": "hardware-reports/lenovo/83ed",
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/75",
       "repo": "turbineBMW/omarchy-hardware-reports",
@@ -9121,7 +9133,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-50",
+        "kernel": "7.3.6-51",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -9208,6 +9220,7 @@
           "x1e80100-dell-inspiron-14-plus-7441.dts",
           "x1e80100-dell-latitude-7455.dts",
           "x1e80100-dell-xps13-9345.dts",
+          "x1e80100-google-mica.dts",
           "x1e80100-honor-magicbook-art-14.dts",
           "x1e80100-hp-elitebook-ultra-g1q.dts",
           "x1e80100-hp-omnibook-x14.dts",
@@ -11841,6 +11854,19 @@
           "qcom/x1p42100/ASUSTeK/vivobook-s14/qccdsp8380.mbn",
           "qcom/x1p42100/ASUSTeK/vivobook-s14/cdsp_dtbs.elf"
         ]
+      },
+      {
+        "file": "x1e80100-google-mica.dts",
+        "model": "Dell XPS 13 9345 Googlebook",
+        "compatible": [
+          "google,mica",
+          "qcom,x1e80100"
+        ],
+        "patch": "linux-omarchy-dtbs/0136-arm64-dts-qcom-Add-the-Dell-XPS-13-9345-Googlebook.patch",
+        "firmware": [
+          "qcom/x1e80100/google/mica/adsp.mdt",
+          "qcom/x1e80100/google/mica/adsp_dtb.mdt"
+        ]
       }
     ],
     "kernelChangedFirmware": {
@@ -12988,22 +13014,34 @@
     },
     "pulls": [
       {
-        "number": 5190,
-        "title": "linux-omarchy-dtbs: add the base Mica Googlebook device tree",
-        "url": "https://github.com/omacom/omarchy-pkgs/pull/5190",
+        "number": 5257,
+        "title": "asus-zenbook-a14-firmware: install the NPU's CDSP shells",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/5257",
         "draft": false,
-        "deviceTrees": [
-          {
-            "file": "x1e80100-google-mica.dts",
-            "model": "Dell XPS 13 9345 Googlebook",
-            "compatible": [
-              "google,mica",
-              "qcom,x1e80100"
-            ]
-          }
-        ],
+        "deviceTrees": [],
         "ids": [],
-        "firmware": []
+        "firmware": [
+          "qcom/x1e80100/ASUSTeK/zenbook-a14/adsp_dtbs.elf",
+          "qcom/x1e80100/ASUSTeK/zenbook-a14/adspr.jsn",
+          "qcom/x1e80100/ASUSTeK/zenbook-a14/adsps.jsn",
+          "qcom/x1e80100/ASUSTeK/zenbook-a14/adspua.jsn",
+          "qcom/x1e80100/ASUSTeK/zenbook-a14/battmgr.jsn",
+          "qcom/x1e80100/ASUSTeK/zenbook-a14/cdsp_dtbs.elf",
+          "qcom/x1e80100/ASUSTeK/zenbook-a14/cdspr.jsn",
+          "qcom/x1e80100/ASUSTeK/zenbook-a14/qcadsp8380.mbn",
+          "qcom/x1e80100/ASUSTeK/zenbook-a14/qccdsp8380.mbn",
+          "qcom/x1e80100/ASUSTeK/zenbook-a14/qcdxkmsuc8380.mbn",
+          "qcom/x1p42100/ASUSTeK/zenbook-a14/adsp_dtbs.elf",
+          "qcom/x1p42100/ASUSTeK/zenbook-a14/adspr.jsn",
+          "qcom/x1p42100/ASUSTeK/zenbook-a14/adsps.jsn",
+          "qcom/x1p42100/ASUSTeK/zenbook-a14/adspua.jsn",
+          "qcom/x1p42100/ASUSTeK/zenbook-a14/battmgr.jsn",
+          "qcom/x1p42100/ASUSTeK/zenbook-a14/cdsp_dtbs.elf",
+          "qcom/x1p42100/ASUSTeK/zenbook-a14/cdspr.jsn",
+          "qcom/x1p42100/ASUSTeK/zenbook-a14/qcadsp8380.mbn",
+          "qcom/x1p42100/ASUSTeK/zenbook-a14/qccdsp8380.mbn",
+          "qcom/x1p42100/ASUSTeK/zenbook-a14/qcdxkmsucpurwa.mbn"
+        ]
       }
     ]
   }
