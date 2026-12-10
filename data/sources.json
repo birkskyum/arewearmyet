@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-09T05:32:42.443Z",
+  "collected": "2026-12-10T05:33:26.169Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -44,7 +44,7 @@
     "v261",
     "v262"
   ],
-  "linuxNext": "20261208",
+  "linuxNext": "20261209",
   "deviceTrees": [
     {
       "file": "glymur-asus-ascent-qn10.dts",
@@ -5450,6 +5450,16 @@
       "files": [
         "X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin"
       ]
+    },
+    {
+      "path": "qcom/x1e80100/Thundercomm/DEVKIT",
+      "files": [
+        "adsp_dtbs.elf",
+        "cdsp_dtbs.elf",
+        "qcadsp8380.mbn",
+        "qccdsp8380.mbn",
+        "qcdxkmsuc8380.mbn"
+      ]
     }
   ],
   "firmwareMain": [
@@ -5518,6 +5528,11 @@
     "qcom/x1e80100/LENOVO/83ED/qcdxkmsuc8380.mbn",
     "qcom/x1e80100/LENOVO/83ED/qcvss8380.mbn",
     "qcom/x1e80100/LENOVO/91B6/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
+    "qcom/x1e80100/Thundercomm/DEVKIT/adsp_dtbs.elf",
+    "qcom/x1e80100/Thundercomm/DEVKIT/cdsp_dtbs.elf",
+    "qcom/x1e80100/Thundercomm/DEVKIT/qcadsp8380.mbn",
+    "qcom/x1e80100/Thundercomm/DEVKIT/qccdsp8380.mbn",
+    "qcom/x1e80100/Thundercomm/DEVKIT/qcdxkmsuc8380.mbn",
     "qcom/x1e80100/X1E001DE-DEVKIT-tplg.bin",
     "qcom/x1e80100/X1E80100-ACER-SWIFT-14-tplg.bin",
     "qcom/x1e80100/X1E80100-ASUS-Vivobook-16-tplg.bin",
@@ -6402,6 +6417,42 @@
     {
       "folder": "hardware-reports/unknown/unknown/94bdf4be",
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/unknown/unknown/94bdf4be"
+    },
+    {
+      "folder": "hardware-reports/dell-inc/inspiron-14-5441",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/83",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "05e3e094396f4707f9e61c7df58390204abbb23c",
+      "dir": "reports/dell-inc/inspiron-14-5441/a1c78b83",
+      "pull": {
+        "number": 83,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
+      "folder": "hardware-reports/samsung-electronics-co-ltd/galaxy-book-go-lte",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/81",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "f5fb8cb8d260859d1f94d7408d9387c35301c911",
+      "dir": "reports/samsung-electronics-co-ltd/galaxy-book-go-lte/4338fec4",
+      "pull": {
+        "number": 81,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
+      "folder": "hardware-reports/microsoft-corporation/microsoft-surface-pro-11th-edition",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/79",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "b6e03e344070f4f8d75b53cc88bf948ec557d54d",
+      "dir": "reports/microsoft-corporation/microsoft-surface-pro-11th-edition/de0f362c",
+      "pull": {
+        "number": 79,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
     },
     {
       "folder": "hardware-reports/lenovo/21n1001qus",
@@ -9133,7 +9184,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-51",
+        "kernel": "7.3.6-52",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -9392,6 +9443,7 @@
           "x1p42100-hp-omnibook-x14-kr0.json",
           "x1p42100-hp-omnibook-x16-cp0.json",
           "x1p42100-hp-probook-4-g1q.json",
+          "x1p42100-lenovo-ideapad-slim5x-lcd.json",
           "x1p42100-microsoft-surface-laptop-13.json",
           "x1p42100-microsoft-surface-pro-12in.json",
           "x1p42100-samsung-galaxy-book4-edge-15.json",
@@ -12927,6 +12979,17 @@
         ]
       },
       {
+        "file": "x1p42100-lenovo-ideapad-slim5x-lcd.json",
+        "recipe": "pkgbuilds/linux-omarchy-dtbs",
+        "name": "LENOVO IdeaPad Slim 5 14Q8X9 (LCD)",
+        "compatible": "lenovo,ideapad-slim5x-lcd",
+        "hwids": [
+          "537915b2-cb53-538f-82db-6441dc40450c",
+          "2f8500c2-c620-538a-996e-af4c8b4ff5d4",
+          "f8f17491-7637-56d6-a368-2a3e1610fe8f"
+        ]
+      },
+      {
         "file": "x1p42100-microsoft-surface-laptop-13.json",
         "recipe": "pkgbuilds/linux-omarchy-dtbs",
         "name": "Microsoft Surface Laptop 13-inch (2095)",
@@ -13003,14 +13066,14 @@
       }
     ],
     "image": {
-      "version": "2026.12.08.535",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.08.535/omarchy-edge-2026.12.08.535-snapdragon.iso",
-      "kernel": "7.3.6-47-omarchy"
+      "version": "2026.12.09.536",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.09.536/omarchy-edge-2026.12.09.536-snapdragon.iso",
+      "kernel": "7.3.6-51-omarchy"
     },
     "armImage": {
-      "version": "2026.12.08.535",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.08.535/omarchy-edge-2026.12.08.535-aarch64.iso",
-      "kernel": "7.3.6-47-omarchy"
+      "version": "2026.12.09.536",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.09.536/omarchy-edge-2026.12.09.536-aarch64.iso",
+      "kernel": "7.3.6-51-omarchy"
     },
     "pulls": [
       {

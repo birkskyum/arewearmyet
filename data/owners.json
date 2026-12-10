@@ -9957,6 +9957,28 @@
   "hp-omnibook-x-14-kr": {
    "machines": 1,
    "checks": {
+    "hdmi": {
+     "machines": 1,
+     "states": {
+      "absent": 1
+     },
+     "how": {
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "absent",
+       "how": "owner",
+       "note": null,
+       "evidence": "no HDMI display connector exposed by the kernel",
+       "depth": "test",
+       "kernel": "7.3.6-51-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-09T21:00:58.174Z",
+       "run": "RUN-KPF5DEZYTS"
+      }
+     ]
+    },
     "headphones": {
      "machines": 1,
      "states": {
@@ -14536,8 +14558,420 @@
    }
   },
   "microsoft-surface-laptop-7-13": {
-   "machines": 3,
+   "machines": 4,
    "checks": {
+    "speakers": {
+     "machines": 4,
+     "states": {
+      "works": 4
+     },
+     "how": {
+      "measured": 3,
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "by the microphones at half volume, left speaker heard at -35 dB, right speaker heard at -36 dB, both sides about equally loud at the microphones",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-10T03:16:07.242Z",
+       "run": "RUN-Y558ECX9NH"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "by the microphones at half volume, left speaker heard at -38 dB, right speaker heard at -38 dB, both sides about equally loud at the microphones",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-06T12:25:22.427Z",
+       "run": "RUN-YYNE5ZGNZK"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "by the microphones at half volume, left speaker heard at -38 dB, right speaker heard at -35 dB, the right side 3 dB louder than the left at the microphones",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T22:17:36.117Z",
+       "run": "RUN-QER4EFMREQ",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "Owner heard a 1 kHz test tone; the microphones recorded it. hw-test microphone low tone was not audible.",
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.0-75-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-22T09:15:39.725Z",
+       "run": "RUN-WAPGMVRBEH",
+       "setup": {
+        "testTree": true
+       }
+      }
+     ]
+    },
+    "microphones": {
+     "machines": 4,
+     "states": {
+      "works": 4
+     },
+     "how": {
+      "measured": 3,
+      "agent": 1
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the speakers at half volume recorded as 300 Hz not picked up, 1000 Hz at -31 dB, 3000 Hz at -34 dB, and noise with nothing playing -48 dB, input volume 100%",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-10T03:16:07.242Z",
+       "run": "RUN-Y558ECX9NH"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the speakers at half volume recorded as 300 Hz not picked up, 1000 Hz at -33 dB, 3000 Hz at -29 dB, and noise with nothing playing -56 dB, input volume 100%",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-06T12:25:22.427Z",
+       "run": "RUN-YYNE5ZGNZK"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "the speakers at half volume recorded as 300 Hz at -46 dB, 1000 Hz at -37 dB, 3000 Hz at -34 dB, and noise with nothing playing -64 dB, input volume 100%",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T22:17:36.117Z",
+       "run": "RUN-QER4EFMREQ",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      },
+      {
+       "state": "works",
+       "how": "agent",
+       "note": "Fixed by routing VA DMIC0/1 to the VA macro vdd-micb supply (it was never enabled; DMICs ran unpowered) and a 2.4 MHz DMIC clock, as on the Surface Pro 11. A 2 s 1 kHz tone from the speakers (owner heard it) rose from ~16 to ~1200 in both channels of PipeWire Internal microphones. hw-test microphone low tone was inaudible on these speakers.",
+       "evidence": null,
+       "depth": "test",
+       "kernel": "7.3.0-75-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-22T09:15:38.011Z",
+       "run": "RUN-H8QT5WBKKV",
+       "setup": {
+        "testTree": true
+       },
+       "needs": {
+        "text": "romulus dtsi: route VA DMIC0/DMIC1 to vdd-micb and use qcom,dmic-sample-rate 2400000 (linux-omarchy-dtbs patch 0067)",
+        "how": "owner",
+        "proved": true,
+        "created": "2026-11-22T09:15:38.942Z"
+       }
+      }
+     ],
+     "fixed": {
+      "machines": 1,
+      "from": "7.3.6-47-omarchy",
+      "to": "7.3.6-47-omarchy",
+      "since": "2026-12-10T03:16:07.242Z"
+     },
+     "changed": 1
+    },
+    "webgl": {
+     "machines": 3,
+     "states": {
+      "works": 3
+     },
+     "how": {
+      "measured": 3
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-85, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-10T03:13:27.084Z",
+       "run": "RUN-VD3HFNVAC6"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": "The default browser here (brave-origin) is not one this test can drive, so this is Chrome's answer.",
+       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-85, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T22:17:36.117Z",
+       "run": "RUN-QER4EFMREQ",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-85, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "depth": "test",
+       "kernel": "7.3.0-75-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-22T09:13:24.868Z",
+       "run": "RUN-QM2S3G2RDD",
+       "setup": {
+        "testTree": true
+       }
+      }
+     ]
+    },
+    "webgpu": {
+     "machines": 3,
+     "states": {
+      "partial": 3
+     },
+     "how": {
+      "measured": 3
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU.",
+       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-10T03:13:27.084Z",
+       "run": "RUN-VD3HFNVAC6"
+      },
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU. The default browser here (brave-origin) is not one this test can drive, so this is Chrome's answer.",
+       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T22:17:36.117Z",
+       "run": "RUN-QER4EFMREQ",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      },
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU.",
+       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
+       "depth": "test",
+       "kernel": "7.3.0-75-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-22T09:13:24.868Z",
+       "run": "RUN-QM2S3G2RDD",
+       "setup": {
+        "testTree": true
+       }
+      }
+     ]
+    },
+    "wifi": {
+     "machines": 3,
+     "states": {
+      "works": 3
+     },
+     "how": {
+      "measured": 3
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "connected at 2427 MHz, signal -47 dBm, sending at 144.4 Mb/s",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-10T03:13:27.084Z",
+       "run": "RUN-VD3HFNVAC6"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "connected at 5260 MHz, signal -41 dBm, sending at 866.7 Mb/s",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T22:17:36.117Z",
+       "run": "RUN-QER4EFMREQ",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "connected at 5745 MHz, signal -51 dBm, sending at 866.7 Mb/s",
+       "depth": "test",
+       "kernel": "7.3.0-75-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-22T09:13:24.868Z",
+       "run": "RUN-QM2S3G2RDD",
+       "setup": {
+        "testTree": true
+       }
+      }
+     ]
+    },
+    "bluetooth": {
+     "machines": 3,
+     "states": {
+      "works": 3
+     },
+     "how": {
+      "measured": 3
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "heard 11 Bluetooth devices nearby in 8 s",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-10T03:13:27.084Z",
+       "run": "RUN-VD3HFNVAC6"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "heard 5 Bluetooth devices nearby in 8 s",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T22:17:36.117Z",
+       "run": "RUN-QER4EFMREQ",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "heard 9 Bluetooth devices nearby in 8 s",
+       "depth": "test",
+       "kernel": "7.3.0-75-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-22T09:13:24.868Z",
+       "run": "RUN-QM2S3G2RDD",
+       "setup": {
+        "testTree": true
+       }
+      }
+     ]
+    },
+    "video-decode": {
+     "machines": 4,
+     "states": {
+      "works": 4
+     },
+     "how": {
+      "measured": 4
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.2 s",
+       "depth": "test",
+       "kernel": "7.3.6-47-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-10T03:13:27.084Z",
+       "run": "RUN-VD3HFNVAC6"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.2 s",
+       "depth": "test",
+       "kernel": "7.3.6-29-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-06T12:25:36.621Z",
+       "run": "RUN-4EF3Z8NTZ9"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.2 s",
+       "depth": "test",
+       "kernel": "7.3.6-16-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-29T22:17:36.117Z",
+       "run": "RUN-QER4EFMREQ",
+       "setup": {
+        "options": [
+         "cpuidle.governor"
+        ]
+       }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.2 s",
+       "depth": "test",
+       "kernel": "7.3.0-75-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-22T09:13:24.868Z",
+       "run": "RUN-QM2S3G2RDD",
+       "setup": {
+        "testTree": true
+       }
+      }
+     ]
+    },
     "lid": {
      "machines": 2,
      "states": {
@@ -14786,171 +15220,6 @@
       }
      ]
     },
-    "video-decode": {
-     "machines": 3,
-     "states": {
-      "works": 3
-     },
-     "how": {
-      "measured": 3
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.2 s",
-       "depth": "test",
-       "kernel": "7.3.6-29-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-06T12:25:36.621Z",
-       "run": "RUN-4EF3Z8NTZ9"
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.2 s",
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T22:17:36.117Z",
-       "run": "RUN-QER4EFMREQ",
-       "setup": {
-        "options": [
-         "cpuidle.governor"
-        ]
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.2 s",
-       "depth": "test",
-       "kernel": "7.3.0-75-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T09:13:24.868Z",
-       "run": "RUN-QM2S3G2RDD",
-       "setup": {
-        "testTree": true
-       }
-      }
-     ]
-    },
-    "speakers": {
-     "machines": 3,
-     "states": {
-      "works": 3
-     },
-     "how": {
-      "measured": 2,
-      "owner": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "by the microphones at half volume, left speaker heard at -38 dB, right speaker heard at -38 dB, both sides about equally loud at the microphones",
-       "depth": "test",
-       "kernel": "7.3.6-29-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-06T12:25:22.427Z",
-       "run": "RUN-YYNE5ZGNZK"
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "by the microphones at half volume, left speaker heard at -38 dB, right speaker heard at -35 dB, the right side 3 dB louder than the left at the microphones",
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T22:17:36.117Z",
-       "run": "RUN-QER4EFMREQ",
-       "setup": {
-        "options": [
-         "cpuidle.governor"
-        ]
-       }
-      },
-      {
-       "state": "works",
-       "how": "owner",
-       "note": "Owner heard a 1 kHz test tone; the microphones recorded it. hw-test microphone low tone was not audible.",
-       "evidence": null,
-       "depth": "test",
-       "kernel": "7.3.0-75-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T09:15:39.725Z",
-       "run": "RUN-WAPGMVRBEH",
-       "setup": {
-        "testTree": true
-       }
-      }
-     ]
-    },
-    "microphones": {
-     "machines": 3,
-     "states": {
-      "works": 3
-     },
-     "how": {
-      "measured": 2,
-      "agent": 1
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "the speakers at half volume recorded as 300 Hz not picked up, 1000 Hz at -33 dB, 3000 Hz at -29 dB, and noise with nothing playing -56 dB, input volume 100%",
-       "depth": "test",
-       "kernel": "7.3.6-29-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-06T12:25:22.427Z",
-       "run": "RUN-YYNE5ZGNZK"
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "the speakers at half volume recorded as 300 Hz at -46 dB, 1000 Hz at -37 dB, 3000 Hz at -34 dB, and noise with nothing playing -64 dB, input volume 100%",
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T22:17:36.117Z",
-       "run": "RUN-QER4EFMREQ",
-       "setup": {
-        "options": [
-         "cpuidle.governor"
-        ]
-       }
-      },
-      {
-       "state": "works",
-       "how": "agent",
-       "note": "Fixed by routing VA DMIC0/1 to the VA macro vdd-micb supply (it was never enabled; DMICs ran unpowered) and a 2.4 MHz DMIC clock, as on the Surface Pro 11. A 2 s 1 kHz tone from the speakers (owner heard it) rose from ~16 to ~1200 in both channels of PipeWire Internal microphones. hw-test microphone low tone was inaudible on these speakers.",
-       "evidence": null,
-       "depth": "test",
-       "kernel": "7.3.0-75-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T09:15:38.011Z",
-       "run": "RUN-H8QT5WBKKV",
-       "setup": {
-        "testTree": true
-       },
-       "needs": {
-        "text": "romulus dtsi: route VA DMIC0/DMIC1 to vdd-micb and use qcom,dmic-sample-rate 2400000 (linux-omarchy-dtbs patch 0067)",
-        "how": "owner",
-        "proved": true,
-        "created": "2026-11-22T09:15:38.942Z"
-       }
-      }
-     ],
-     "changed": 1
-    },
     "suspend": {
      "machines": 1,
      "states": {
@@ -15074,170 +15343,6 @@
         "options": [
          "cpuidle.governor"
         ]
-       }
-      }
-     ]
-    },
-    "webgl": {
-     "machines": 2,
-     "states": {
-      "works": 2
-     },
-     "how": {
-      "measured": 2
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": "The default browser here (brave-origin) is not one this test can drive, so this is Chrome's answer.",
-       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-85, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T22:17:36.117Z",
-       "run": "RUN-QER4EFMREQ",
-       "setup": {
-        "options": [
-         "cpuidle.governor"
-        ]
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-85, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-       "depth": "test",
-       "kernel": "7.3.0-75-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T09:13:24.868Z",
-       "run": "RUN-QM2S3G2RDD",
-       "setup": {
-        "testTree": true
-       }
-      }
-     ]
-    },
-    "webgpu": {
-     "machines": 2,
-     "states": {
-      "partial": 2
-     },
-     "how": {
-      "measured": 2
-     },
-     "latest": [
-      {
-       "state": "partial",
-       "how": "measured",
-       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU. The default browser here (brave-origin) is not one this test can drive, so this is Chrome's answer.",
-       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T22:17:36.117Z",
-       "run": "RUN-QER4EFMREQ",
-       "setup": {
-        "options": [
-         "cpuidle.governor"
-        ]
-       }
-      },
-      {
-       "state": "partial",
-       "how": "measured",
-       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU.",
-       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
-       "depth": "test",
-       "kernel": "7.3.0-75-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T09:13:24.868Z",
-       "run": "RUN-QM2S3G2RDD",
-       "setup": {
-        "testTree": true
-       }
-      }
-     ]
-    },
-    "wifi": {
-     "machines": 2,
-     "states": {
-      "works": 2
-     },
-     "how": {
-      "measured": 2
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "connected at 5260 MHz, signal -41 dBm, sending at 866.7 Mb/s",
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T22:17:36.117Z",
-       "run": "RUN-QER4EFMREQ",
-       "setup": {
-        "options": [
-         "cpuidle.governor"
-        ]
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "connected at 5745 MHz, signal -51 dBm, sending at 866.7 Mb/s",
-       "depth": "test",
-       "kernel": "7.3.0-75-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T09:13:24.868Z",
-       "run": "RUN-QM2S3G2RDD",
-       "setup": {
-        "testTree": true
-       }
-      }
-     ]
-    },
-    "bluetooth": {
-     "machines": 2,
-     "states": {
-      "works": 2
-     },
-     "how": {
-      "measured": 2
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "heard 5 Bluetooth devices nearby in 8 s",
-       "depth": "test",
-       "kernel": "7.3.6-16-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-29T22:17:36.117Z",
-       "run": "RUN-QER4EFMREQ",
-       "setup": {
-        "options": [
-         "cpuidle.governor"
-        ]
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "heard 9 Bluetooth devices nearby in 8 s",
-       "depth": "test",
-       "kernel": "7.3.0-75-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T09:13:24.868Z",
-       "run": "RUN-QM2S3G2RDD",
-       "setup": {
-        "testTree": true
        }
       }
      ]
