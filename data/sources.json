@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-10T05:33:26.169Z",
+  "collected": "2026-12-11T05:33:14.976Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -44,7 +44,7 @@
     "v261",
     "v262"
   ],
-  "linuxNext": "20261209",
+  "linuxNext": "20261210",
   "deviceTrees": [
     {
       "file": "glymur-asus-ascent-qn10.dts",
@@ -1694,42 +1694,6 @@
         "qcom,x1e80100"
       ],
       "firmware": []
-    },
-    {
-      "file": "x1e80100-samsung-galaxy-book4-edge-14.dts",
-      "firstRelease": null,
-      "inNext": true,
-      "model": "Samsung Galaxy Book4 Edge (14 inch)",
-      "compatible": [
-        "samsung,galaxy-book4-edge-14",
-        "samsung,galaxy-book4-edge",
-        "qcom,x1e80100"
-      ],
-      "firmware": [
-        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcdxkmsuc8380.mbn",
-        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcadsp8380.mbn",
-        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/adsp_dtbs.elf",
-        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qccdsp8380.mbn",
-        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/cdsp_dtbs.elf"
-      ]
-    },
-    {
-      "file": "x1e84100-samsung-galaxy-book4-edge-16.dts",
-      "firstRelease": null,
-      "inNext": true,
-      "model": "Samsung Galaxy Book4 Edge (16 inch)",
-      "compatible": [
-        "samsung,galaxy-book4-edge-16",
-        "samsung,galaxy-book4-edge",
-        "qcom,x1e80100"
-      ],
-      "firmware": [
-        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcdxkmsuc8380.mbn",
-        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcadsp8380.mbn",
-        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/adsp_dtbs.elf",
-        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qccdsp8380.mbn",
-        "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/cdsp_dtbs.elf"
-      ]
     },
     {
       "file": "x1p42100-asus-vivobook-16-x1607qa.dts",
@@ -9184,7 +9148,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.6-52",
+        "kernel": "7.3.8-1",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -13066,14 +13030,14 @@
       }
     ],
     "image": {
-      "version": "2026.12.09.536",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.09.536/omarchy-edge-2026.12.09.536-snapdragon.iso",
-      "kernel": "7.3.6-51-omarchy"
+      "version": "2026.12.10.537",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.10.537/omarchy-edge-2026.12.10.537-snapdragon.iso",
+      "kernel": "7.3.6-52-omarchy"
     },
     "armImage": {
-      "version": "2026.12.09.536",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.09.536/omarchy-edge-2026.12.09.536-aarch64.iso",
-      "kernel": "7.3.6-51-omarchy"
+      "version": "2026.12.10.537",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.10.537/omarchy-edge-2026.12.10.537-aarch64.iso",
+      "kernel": "7.3.6-52-omarchy"
     },
     "pulls": [
       {
