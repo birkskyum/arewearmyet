@@ -622,7 +622,7 @@ models:
     variants:
       - { model: "UX3407NA", compatible: "asus,zenbook-a14-ux3407na" }
     firmware: ["qcom/glymur/ASUSTeK/UX3407NA"]
-    acpi: ["asus-zenbook-a14-ux3407na"]
+    acpi: ["asus-zenbook-a14-ux3407na", "hardware-reports/asus/zenbook-a14-ux3407na"]
     sources:
       - https://www.asus.com/laptops/for-home/zenbook/asus-zenbook-a14-ux3407/techspec/
       - https://www.notebookcheck.net/Asus-Zenbook-A14-Laptop-Review-Snapdragon-X2-Elite-against-the-MacBook-Air-M5.1261944.0.html
@@ -657,7 +657,7 @@ models:
       - { chip: "X1P-42-100", compatible: "dell,purwa-inspiron-14-plus-5441" }
       - { chip: "X1P-64-100", compatible: "dell,inspiron-14-plus-5441" }
     acpi: ["dell-inspiron-14-5441-x1p-42-100", "dell-inspron-14-5441-x1p-64-100", "hardware-reports/dell-inc/inspiron-14-5441"]
-    notes: "The X1P-42-100 model (board 0DGG6Y) has a board and hardware IDs of its own. Its device tree and IDs are written from an owner's hardware report, and nobody has booted them yet."
+    notes: "The X1P-42-100 has two reported boards. Omarchy carries hardware IDs for 0DGG6Y (CSW143D panel). The 0DM3W1 report has an LGD07a6 panel and different board IDs. Both share the 0C84 SKU with the X1P-64-100."
     devicetree_posted: "https://patchwork.kernel.org/project/linux-arm-msm/patch/20260508050828.7442-1-adamszyma@wp.pl/"
     ids_collected: "https://github.com/aarch64-laptops/build/pull/170#issuecomment-6676285882"
     sources:
@@ -800,9 +800,12 @@ models:
     generation: x1
     released: "2026-01"
     chips: ["X1-26-100"]
-    model_numbers: ["WU6-L1", "UQ-L1", "FMVUQSL1WA", "FMVUQSL1BA", "FMVUQSL1BC", "UQ-L3B", "WU6-L3", "K0NG0000JP"]
+    model_numbers: ["WU6-L1", "FMVUH09001", "UQ-L1", "FMVUQSL1WA", "FMVUQSL1BA", "FMVUQSL1BC", "UQ-L3B", "WU6-L3", "K0NG0000JP"]
     notes: "The autumn 2026 UQ-L3B and WU6-L3 keep the X1-26-100 and the same Qualcomm system software package."
+    acpi: ["hardware-reports/fujitsu-client-computing-limited/fmvuh09001"]
     sources:
+      - https://fmworld.net/fmv/hard/2605/cto_model_name.html
+      - https://github.com/turbineBMW/omarchy-hardware-reports/issues/70
       - https://pc.watch.impress.co.jp/docs/column/ubiq/2077242.html
       - https://www.fmworld.net/fmv/note_u_q/2610/spec/
 
@@ -1083,7 +1086,7 @@ models:
     variants:
       - { compatible: "hp,omnibook-ultra-kg0xxx" }
     notes: "Its tree is for the 18-core X2E-90-100. The X2E-84-100 and X2P-64-100 units have Mahua chips, which need a tree on mahua.dtsi."
-    acpi: ["arewearmyet/hp-omnibook-ultra-14-kg0"]
+    acpi: ["arewearmyet/hp-omnibook-ultra-14-kg0", "hardware-reports/hp/hp-omnibook-ultra-laptop-14-kg0xxx"]
     ids_collected: "https://github.com/birkskyum/arewearmyet/tree/main/acpi/hp-omnibook-ultra-14-kg0"
     devicetree_posted: "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261108-hp-omnibook-v2-v3-2-f489fd0bdf33@oss.qualcomm.com/"
     firmware_posted: "https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/1333"
@@ -1303,7 +1306,7 @@ models:
     variants:
       - { model: "OLED", chip: "X1P-42-100", compatible: "lenovo,ideapad-slim5x-oled" }
       - { model: "LCD", chip: "X1P-42-100", compatible: "lenovo,ideapad-slim5x-lcd" }
-    acpi: ["lenovo-ideapad-5-slim-14Q8X9", "lenovo-xiaoxin-14-q8x9"]
+    acpi: ["lenovo-ideapad-5-slim-14Q8X9", "lenovo-xiaoxin-14-q8x9", "hardware-reports/lenovo/83hl"]
     devicetree_posted: "https://patchwork.kernel.org/project/linux-arm-msm/patch/20260906-x1-ideapad-slim5x-v1-3-7ccffbe6bc4a@oldschoolsolutions.biz/"
     sources:
       - https://psref.lenovo.com/Product/IdeaPad/IdeaPad_Slim_5_14Q8X9
@@ -1408,7 +1411,7 @@ models:
       - { model: "LCD", chip: "X1E-78-100", compatible: "lenovo,thinkpad-t14s-lcd" }
       - { model: "OLED", chip: "X1E-78-100", compatible: "lenovo,thinkpad-t14s-oled" }
     firmware: ["qcom/x1e80100/LENOVO/21N1"]
-    acpi: ["lenovo-thinkpad-t14s", "lenovo-thinkpad-t14s-120hz-64gb"]
+    acpi: ["lenovo-thinkpad-t14s", "lenovo-thinkpad-t14s-120hz-64gb", "hardware-reports/lenovo/21n1001qus"]
     sources:
       - https://psref.lenovo.com/Product/ThinkPad/ThinkPad_T14s_Gen_6_Snapdragon
       - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s-oled.dts
@@ -1424,7 +1427,7 @@ models:
     variants:
       - { model: "14Q8X9", chip: "X1E-78-100", compatible: "lenovo,yoga-slim7x" }
     firmware: ["qcom/x1e80100/LENOVO/83ED"]
-    acpi: ["lenovo-yoga-slim-7x"]
+    acpi: ["lenovo-yoga-slim-7x", "hardware-reports/lenovo/83ed"]
     reports:
       - { state: "works", note: "Boots and is in daily use on Omarchy's kernel 7.2.8. USB4 doesn't work yet.", checked: "2026-10" }
     sources:
@@ -2292,12 +2295,13 @@ models:
     generation: 7c
     released: "2021"
     chips: ["SC7180"]
-    model_numbers: ["NP340XLA"]
+    model_numbers: ["NP340XLA", "NP345XLA"]
     variants:
       - { chip: "SC7180", compatible: "samsung,galaxy-book-go" }
-    acpi: ["samsung-galaxy-book-go"]
+    acpi: ["samsung-galaxy-book-go", "hardware-reports/samsung-electronics-co-ltd/galaxy-book-go-lte"]
     ids_collected: "https://github.com/ubuntu/stubble/issues/32"
     sources:
+      - https://github.com/turbineBMW/omarchy-hardware-reports/issues/80
       - https://github.com/aarch64-laptops/build/tree/master/misc/samsung-galaxy-book-go
 
   - id: samsung-galaxy-book-go-5g

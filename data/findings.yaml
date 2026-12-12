@@ -1288,7 +1288,16 @@ models:
         url: https://github.com/birkskyum/arewearmyet/discussions/37
       - title: Wi-Fi board data for ASUS's Snapdragon X laptops in Omarchy
         url: https://github.com/omacom/omarchy-pkgs/pull/2825
+      - title: Hardware test on 7.3.6-42
+        url: https://arewearmyet.com/api/runs/RUN-A75YY2Q8P2
+      - title: HDMI retest
+        url: https://arewearmyet.com/api/runs/RUN-DYG5JKGMXW
+      - title: Camera and video decoder on a modified device tree
+        url: https://github.com/birkskyum/arewearmyet/blob/main/data/device-trees/asus-vivobook-14-x1407qa/owner-deseret-engineer/CHANGES.md
     checks:
+      external-display: { state: works, version: "7.3.6-42", checked: 2026-12, note: "DP-1 over USB-C worked at 5120×1440 and 60 Hz and came back after reconnecting. The owner also reported a restart while handling USB-C during the next step." }
+      hdmi: { state: works, version: "7.3.6-42", checked: 2026-12, note: "The first test was interrupted before the cable was connected. RUN-DYG5JKGMXW confirmed HDMI-A-1 at 5120×1440 and 60 Hz, including reconnect." }
+      video-decode: { state: broken, version: "7.3.6-42", checked: 2026-12, note: "The stock H.264 test found no usable V4L2 decoder. Another owner decoded 60 frames with a modified device tree and Purwa video firmware." }
       installer: { state: partial, checked: 2026-12 }
       disk-unlock: { state: works, checked: 2026-12 }
       display: { state: works, checked: 2026-12 }
@@ -1306,9 +1315,9 @@ models:
       cdsp: { state: works, checked: 2026-12 }
       battery: { state: works, checked: 2026-12 }
       lid: { state: works, checked: 2026-12 }
-      camera: { state: broken, note: "No camera device appears yet. The camera ISP and OV02C10 sensor block is still commented out in the shared Vivobook 16/14 device tree.", version: "7.3.0-72", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/discussions/36", basis: omarchy, where: "Omarchy edge, kernel 7.3.0-72-omarchy (RUN-TJBK9FKXN4), 2026-11-22", quote: "Actually cam and mic are not working" }
-      microphones: { state: broken, note: "Owner reports built-in microphones do not work, and RUN-TJBK9FKXN4 recorded -100 dB silence.", version: "7.3.0-72", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/discussions/36", basis: omarchy, where: "Omarchy edge, kernel 7.3.0-72-omarchy (RUN-TJBK9FKXN4), 2026-11-22", quote: "Actually cam and mic are not working" }
-      fans: { state: partial, note: "43 temperature sensors respond to load, with no fan speed sensor. The owner reports the fans run at a constant speed even under load and never go silent.", version: "7.3.0-72", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/discussions/36", basis: omarchy, where: "Omarchy edge, kernel 7.3.0-72-omarchy (RUN-TJBK9FKXN4), 2026-11-22", quote: "The only annoying this is that fans are constantly running at the same(?) speed even under load, they never go full silent." }
+      camera: { state: broken, note: "The stock kernel exposed no camera in RUN-A75YY2Q8P2. Another owner captured frames with a modified device tree. The camera ISP and OV02C10 sensor block is still commented out in the shared Vivobook 16/14 device tree.", version: "7.3.6-42", checked: 2026-12, source: "https://github.com/birkskyum/arewearmyet/discussions/36", basis: omarchy, where: "Omarchy on 7.3.0-72 (RUN-TJBK9FKXN4) and 7.3.6-42 (RUN-A75YY2Q8P2)", quote: "Actually cam and mic are not working" }
+      microphones: { state: broken, note: "RUN-TJBK9FKXN4 and RUN-A75YY2Q8P2 both recorded silence at -100 dB. A separate report points to MIC BIAS3 for the two digital microphones. This still needs confirmation on a stock installation.", version: "7.3.6-42", checked: 2026-12, source: "https://github.com/birkskyum/arewearmyet/discussions/36", basis: omarchy, where: "Omarchy on 7.3.0-72 (RUN-TJBK9FKXN4) and 7.3.6-42 (RUN-A75YY2Q8P2)", quote: "Actually cam and mic are not working" }
+      fans: { state: partial, note: "RUN-A75YY2Q8P2 saw 43 temperature sensors and a rise from 29 to 70 °C. No fan speed reading was available. The owner reports the fans run at a constant speed even under load and never go silent.", version: "7.3.6-42", checked: 2026-12, source: "https://github.com/birkskyum/arewearmyet/discussions/36", basis: omarchy, where: "Omarchy on 7.3.0-72 (RUN-TJBK9FKXN4) and 7.3.6-42 (RUN-A75YY2Q8P2)", quote: "The only annoying this is that fans are constantly running at the same(?) speed even under load, they never go full silent." }
   asus-vivobook-16-x1607qa:
     links:
       - title: Ubuntu concept bug for the ASUS Vivobook 16
@@ -2747,16 +2756,20 @@ models:
         url: https://lore.kernel.org/all/20260508050828.7442-1-adamszyma@wp.pl/
       - title: aarch64-laptops thread with an owner's boot attempt
         url: https://github.com/aarch64-laptops/build/pull/170
+      - title: Boot loop on the X1P-42-100
+        url: https://github.com/turbineBMW/omarchy-hardware-reports/issues/82
+      - title: Hardware report identifying the 0DM3W1 board
+        url: https://github.com/turbineBMW/omarchy-hardware-reports/pull/83
     checks:
       installer:
         state: broken
-        note: An owner of the X1P-64-100 model started an edge install image in November 2026. The backlight came on, then went off after a few seconds and the laptop restarted into Windows.
-        version: Omarchy edge image, November 2026
-        checked: 2026-11
-        source: https://github.com/aarch64-laptops/build/pull/170
+        note: The X1P-42-100 restarted before the installer on 4.6.0, 4.6.1 and edge. The attached report identifies board 0DM3W1, which has no match in the two packaged 5441 hardware ID files. The X1P-64-100 also restarted on a November edge image.
+        version: Omarchy 4.6.1 and edge 2026.12.08.535
+        checked: 2026-12
+        source: https://github.com/turbineBMW/omarchy-hardware-reports/issues/82
         basis: omarchy
-        where: Omarchy edge aarch64 image, 7 November 2026
-        quote: booted it, and it doesn't boot. backlights show, then they stop seconds later to reboot back into Windows.
+        where: Dell Inspiron 14 5441 X1P-42-100, December 2026
+        quote: Immediately afterwards, the screen goes black and the laptop restarts.
       touchscreen:
         state: absent
         note: The owner who posted the device tree states that the laptop has no touchscreen.
@@ -9443,6 +9456,14 @@ models:
         quote: Security TPM Yes FingerPrint Reader Yes
   fujitsu-fmv-note-u-snapdragon:
     checks:
+      installer:
+        state: broken
+        note: The FMVUH09001 (FJNB328) restarted before reaching the installer on the 4.6.0 Snapdragon image.
+        checked: 2026-12
+        source: https://github.com/turbineBMW/omarchy-hardware-reports/issues/70
+        basis: omarchy
+        where: FMV Note U WU6-L1, Omarchy 4.6.0
+        quote: The screen goes black, and the machine reboots after approximately 30 seconds, repeating indefinitely.
       ethernet:
         state: untested
         note: It has a gigabit network socket.

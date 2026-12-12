@@ -3846,20 +3846,20 @@
     "works": 32,
     "should": 41,
     "workaround": 6,
-    "problems": 2,
-    "notYet": 7,
+    "problems": 3,
+    "notYet": 6,
     "deviceTree": 84,
     "ids": 61,
     "firmware": 72,
     "googlebooks": 2,
     "chromebooks": 10,
-    "acpi": 50,
-    "acpiWanted": 4,
+    "acpi": 51,
+    "acpiWanted": 3,
     "machine": {
       "team": 8,
-      "omarchy": 35,
+      "omarchy": 36,
       "linux": 39,
-      "nobody": 6
+      "nobody": 5
     },
     "byPiece": {
       "deviceTree": {
@@ -8780,7 +8780,8 @@
         ],
         "acpi": "collected",
         "acpiUrls": [
-          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-zenbook-a14-ux3407na"
+          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-zenbook-a14-ux3407na",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/65"
         ]
       },
       "variants": [
@@ -8999,14 +9000,14 @@
         "https://www.notebookcheck.net/Dell-Inspiron-14-5441-now-available-for-899-with-new-Snapdragon-X-Plus-X1P-42-100-SoC.883655.0.html",
         "https://dl.dell.com/content/manual20917790-inspiron-14-5441-owner-s-manual.pdf"
       ],
-      "notes": "The X1P-42-100 model (board 0DGG6Y) has a board and hardware IDs of its own. Its device tree and IDs are written from an owner's hardware report, and nobody has booted them yet.",
+      "notes": "The X1P-42-100 has two reported boards. Omarchy carries hardware IDs for 0DGG6Y (CSW143D panel). The 0DM3W1 report has an LGD07a6 panel and different board IDs. Both share the 0C84 SKU with the X1P-64-100.",
       "outcome": "problems",
       "bootable": "problems",
       "reports": [
         {
           "state": "problems",
           "note": "An owner has Omarchy running on it, going by the check written up from it. There, the installer from a USB stick doesn't work.",
-          "checked": "2026-11",
+          "checked": "2026-12",
           "from": "findings"
         }
       ],
@@ -9084,7 +9085,7 @@
             {
               "state": "problems",
               "note": "An owner has Omarchy running on it, going by the check written up from it. There, the installer from a USB stick doesn't work.",
-              "checked": "2026-11",
+              "checked": "2026-12",
               "from": "findings"
             }
           ]
@@ -9126,7 +9127,7 @@
             {
               "state": "problems",
               "note": "An owner has Omarchy running on it, going by the check written up from it. There, the installer from a USB stick doesn't work.",
-              "checked": "2026-11",
+              "checked": "2026-12",
               "from": "findings"
             }
           ]
@@ -10083,6 +10084,7 @@
       "released": "2026-01",
       "modelNumbers": [
         "WU6-L1",
+        "FMVUH09001",
         "UQ-L1",
         "FMVUQSL1WA",
         "FMVUQSL1BA",
@@ -10096,14 +10098,23 @@
       ],
       "status": null,
       "sources": [
+        "https://fmworld.net/fmv/hard/2605/cto_model_name.html",
+        "https://github.com/turbineBMW/omarchy-hardware-reports/issues/70",
         "https://pc.watch.impress.co.jp/docs/column/ubiq/2077242.html",
         "https://www.fmworld.net/fmv/note_u_q/2610/spec/"
       ],
       "notes": "The autumn 2026 UQ-L3B and WU6-L3 keep the X1-26-100 and the same Qualcomm system software package.",
-      "outcome": "none",
-      "bootable": "needs-deviceTree",
-      "reports": [],
-      "machine": "nobody",
+      "outcome": "problems",
+      "bootable": "problems",
+      "reports": [
+        {
+          "state": "problems",
+          "note": "An owner has Omarchy running on it, going by the check written up from it. There, the installer from a USB stick doesn't work.",
+          "checked": "2026-12",
+          "from": "findings"
+        }
+      ],
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": null,
         "deviceTreePull": null,
@@ -10136,8 +10147,10 @@
         "firmwareUpstream": "missing",
         "firmwareUpstreamMissing": [],
         "firmwareFolders": [],
-        "acpi": "missing",
-        "acpiUrls": []
+        "acpi": "collected",
+        "acpiUrls": [
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/73"
+        ]
       },
       "variants": [
         {
@@ -10151,8 +10164,15 @@
           "firmwareNeeded": [],
           "ids": [],
           "stubble": [],
-          "outcome": "none",
-          "reports": []
+          "outcome": "problems",
+          "reports": [
+            {
+              "state": "problems",
+              "note": "An owner has Omarchy running on it, going by the check written up from it. There, the installer from a USB stick doesn't work.",
+              "checked": "2026-12",
+              "from": "findings"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -11944,7 +11964,8 @@
         "firmwareFolders": [],
         "acpi": "collected",
         "acpiUrls": [
-          "https://github.com/birkskyum/arewearmyet/tree/main/acpi/hp-omnibook-ultra-14-kg0"
+          "https://github.com/birkskyum/arewearmyet/tree/main/acpi/hp-omnibook-ultra-14-kg0",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/67"
         ]
       },
       "variants": [
@@ -13401,7 +13422,8 @@
         "acpi": "collected",
         "acpiUrls": [
           "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-ideapad-5-slim-14Q8X9",
-          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-xiaoxin-14-q8x9"
+          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-xiaoxin-14-q8x9",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/72"
         ]
       },
       "variants": [
@@ -14085,7 +14107,8 @@
         "acpi": "collected",
         "acpiUrls": [
           "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-thinkpad-t14s",
-          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-thinkpad-t14s-120hz-64gb"
+          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-thinkpad-t14s-120hz-64gb",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/77"
         ]
       },
       "variants": [
@@ -14279,7 +14302,8 @@
         ],
         "acpi": "collected",
         "acpiUrls": [
-          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-yoga-slim-7x"
+          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/lenovo-yoga-slim-7x",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/75"
         ]
       },
       "variants": [
@@ -20283,20 +20307,22 @@
       "form": "laptop",
       "released": "2021",
       "modelNumbers": [
-        "NP340XLA"
+        "NP340XLA",
+        "NP345XLA"
       ],
       "chips": [
         "SC7180"
       ],
       "status": null,
       "sources": [
+        "https://github.com/turbineBMW/omarchy-hardware-reports/issues/80",
         "https://github.com/aarch64-laptops/build/tree/master/misc/samsung-galaxy-book-go"
       ],
       "notes": null,
       "outcome": "should",
       "bootable": "stable",
       "reports": [],
-      "machine": "linux",
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "stable",
         "deviceTreePull": null,
@@ -20333,7 +20359,8 @@
         "firmwareFolders": [],
         "acpi": "collected",
         "acpiUrls": [
-          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/samsung-galaxy-book-go"
+          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/samsung-galaxy-book-go",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/81"
         ]
       },
       "variants": [
@@ -21270,14 +21297,7 @@
       "hp-omnibook-x-14-kr1xxx",
       "lenovo-thinkcentre-neo-50q-qc",
       "samsung-galaxy-book4-edge-16-np960xmb",
-      "samsung-galaxy-book6-edge-16",
-      "hardware-reports/samsung-electronics-co-ltd/galaxy-book-go-lte",
-      "hardware-reports/lenovo/21n1001qus",
-      "hardware-reports/lenovo/83ed",
-      "hardware-reports/fujitsu-client-computing-limited/fmvuh09001",
-      "hardware-reports/lenovo/83hl",
-      "hardware-reports/hp/hp-omnibook-ultra-laptop-14-kg0xxx",
-      "hardware-reports/asus/zenbook-a14-ux3407na"
+      "samsung-galaxy-book6-edge-16"
     ]
   }
 }
