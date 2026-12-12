@@ -1,13 +1,17 @@
 package guided
 
 import (
+	"encoding/json"
 	"fmt"
+	"os"
 	"strings"
+	"time"
 	"unicode"
 
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 
+	"github.com/birkskyum/arewearmyet/app/internal/machine"
 	"github.com/birkskyum/arewearmyet/app/internal/report"
 )
 
@@ -28,8 +32,7 @@ func letters(row string) []key {
 	return keys
 }
 
-// The keyboard as a US laptop has it. Keys light up by their place, not by what a layout
-// prints on them, so a Danish or Swiss keyboard lights the same picture.
+// The default picture uses the physical US key codes reported by the terminal.
 var layout = [][]key{
 	append(append([]key{{"Esc", tea.KeyEscape, 5, true}},
 		key{"F1", tea.KeyF1, 3, false}, key{"F2", tea.KeyF2, 3, false}, key{"F3", tea.KeyF3, 3, false}, key{"F4", tea.KeyF4, 3, false},
@@ -44,11 +47,64 @@ var layout = [][]key{
 		{"Alt", tea.KeyRightAlt, 5, false}, {"←", tea.KeyLeft, 3, true}, {"↑", tea.KeyUp, 3, true}, {"↓", tea.KeyDown, 3, true}, {"→", tea.KeyRight, 3, true}},
 }
 
+// Portuguese (Portugal) has an extra ISO key and different legends. Keep the
+// terminal's physical codes so that a press counts once, with or without BaseCode.
+func portugueseLayout() [][]key {
+	rows := make([][]key, len(layout))
+	labels := map[rune]string{'`': "\\", '-': "'", '=': "«", '[': "+", ']': "´", '\\': "~", ';': "Ç", '\'': "º", '/': "-"}
+	for i, row := range layout {
+		for _, k := range row {
+			if label, ok := labels[k.code]; ok {
+				k.label = label
+			}
+			if k.code == ';' {
+				k.needed = true
+			}
+			// ISO puts the backslash position next to the lower half of Enter.
+			if k.code == '\\' {
+				continue
+			}
+			if k.code == tea.KeyEnter {
+				rows[i] = append(rows[i], key{labels['\\'], '\\', 3, false})
+				k.width -= 4
+			}
+			if k.code == tea.KeyLeftShift {
+				k.width -= 4
+				rows[i] = append(rows[i], k, key{"<", '<', 3, false})
+				continue
+			}
+			rows[i] = append(rows[i], k)
+		}
+	}
+	return rows
+}
+
+// Ask about the active group only. A configured list of keymaps or the
+// language of the desktop says nothing about the one in use.
+func portuguese(sys machine.System) bool {
+	var devices struct {
+		Keyboards []struct {
+			Main   bool
+			Active string `json:"active_keymap"`
+		}
+	}
+	raw, err := sys.RunFor(time.Second, "hyprctl", "devices", "-j")
+	if err == nil && json.Unmarshal([]byte(raw), &devices) == nil {
+		for _, keyboard := range devices.Keyboards {
+			if keyboard.Main && keyboard.Active != "" {
+				return keyboard.Active == "Portuguese" || keyboard.Active == "Portuguese (Portugal)" || keyboard.Active == "Portuguese (no dead keys)"
+			}
+		}
+	}
+	return os.Getenv("XKB_DEFAULT_LAYOUT") == "pt" && os.Getenv("XKB_DEFAULT_VARIANT") == ""
+}
+
 // keyboard lights each key as it is pressed, and is over when every letter, number and arrow
 // has been seen, or when the owner moves on without them.
 type keyboard struct {
-	run *report.Run
-	lit map[rune]bool
+	run  *report.Run
+	rows [][]key
+	lit  map[rune]bool
 	// other counts keys that aren't in the picture, like the extra key of an ISO keyboard.
 	other map[rune]bool
 	// recent holds the last presses, to notice a key pressed three times to move on.
@@ -59,11 +115,16 @@ type keyboard struct {
 }
 
 func newKeyboard(run *report.Run) *keyboard {
-	return &keyboard{run: run, lit: map[rune]bool{}, other: map[rune]bool{}}
+	return &keyboard{run: run, rows: layout, lit: map[rune]bool{}, other: map[rune]bool{}}
 }
 
-func (k *keyboard) name() string       { return "Keyboard" }
-func (k *keyboard) start() tea.Cmd     { return nil }
+func (k *keyboard) name() string { return "Keyboard" }
+func (k *keyboard) start() tea.Cmd {
+	if portuguese(machine.Real()) {
+		k.rows = portugueseLayout()
+	}
+	return nil
+}
 func (k *keyboard) done() bool         { return k.over }
 func (k *keyboard) wantsAllKeys() bool { return k.missing == nil }
 
@@ -80,7 +141,7 @@ func (k *keyboard) keys() string {
 // unlit lists the needed keys that haven't been pressed.
 func (k *keyboard) unlit() []string {
 	var names []string
-	for _, row := range layout {
+	for _, row := range k.rows {
 		for _, key := range row {
 			if key.needed && !k.lit[key.code] {
 				names = append(names, key.label)
@@ -95,7 +156,7 @@ func (k *keyboard) count() int { return len(k.lit) + len(k.other) }
 // enough says whether at least half of the keys the test waits for were pressed.
 func (k *keyboard) enough() bool {
 	needed := 0
-	for _, row := range layout {
+	for _, row := range k.rows {
 		for _, key := range row {
 			if key.needed {
 				needed++
@@ -103,6 +164,22 @@ func (k *keyboard) enough() bool {
 		}
 	}
 	return 2*(needed-len(k.unlit())) >= needed
+}
+
+// When the terminal omits the physical key, look up the unshifted legend.
+func (k *keyboard) physical(press tea.KeyPressMsg) rune {
+	if press.BaseCode != 0 {
+		return unicode.ToLower(press.BaseCode)
+	}
+	code := unicode.ToLower(press.Code)
+	for _, row := range k.rows {
+		for _, key := range row {
+			if strings.ToLower(key.label) == string(code) {
+				return key.code
+			}
+		}
+	}
+	return code
 }
 
 func (k *keyboard) update(msg tea.Msg) tea.Cmd {
@@ -131,19 +208,14 @@ func (k *keyboard) update(msg tea.Msg) tea.Cmd {
 	}
 
 	complete := len(k.unlit()) == 0
-	// The key by its place on a US keyboard when the terminal says, else by what it types
-	code := press.BaseCode
-	if code == 0 {
-		code = press.Code
-	}
-	code = unicode.ToLower(code)
+	code := k.physical(press)
 	if complete && code == tea.KeyEnter {
 		k.run.Set("keyboard", report.Works, report.Measured, fmt.Sprintf("%d keys registered, every letter, number and arrow among them", k.count()), "")
 		k.over = true
 		return nil
 	}
 	known := false
-	for _, row := range layout {
+	for _, row := range k.rows {
 		for _, key := range row {
 			known = known || key.code == code
 		}
@@ -172,7 +244,7 @@ func (k *keyboard) view(width, height int) string {
 		return k.missing.view(width)
 	}
 	var rows []string
-	for _, row := range layout {
+	for _, row := range k.rows {
 		var cells []string
 		for _, key := range row {
 			style := lipgloss.NewStyle().Width(key.width).Align(lipgloss.Center)

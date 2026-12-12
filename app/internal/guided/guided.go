@@ -1145,8 +1145,7 @@ func (w *welcome) view(width, height int) string {
 }
 
 // resumed opens a test that stopped before its end. When the computer has restarted since, it asks
-// what happened. A restart in the middle of a step is what that step found, but only the owner
-// knows whether the computer went down by itself.
+// whether the owner was actually testing this part when the computer went down.
 type resumed struct {
 	run       *report.Run
 	pending   report.Pending
@@ -1161,9 +1160,17 @@ type resumed struct {
 
 func (r *resumed) question() choice {
 	step := r.pending.Step
-	if r.restarted {
-		return choice{question: "The last test stopped during its " + step + " step, and the computer has restarted since. Your answers up to there are kept. What happened?",
-			options: []string{"The computer crashed or restarted by itself during that step", "I restarted it or closed the test myself"}}
+	if r.restarted && stepCheck[step] != "" {
+		activity := "testing " + step
+		switch step {
+		case "HDMI port":
+			activity = "using the built-in HDMI port"
+		case "External screen":
+			activity = "using USB-C or DisplayPort for a screen"
+		}
+		return choice{question: "The computer restarted after the " + step + " step opened. Your earlier answers are kept. What happened?",
+			options: []string{"It crashed while I was " + activity + ". Record a failure", "Try the step again without recording a failure", "Skip this step without recording a failure"},
+			cursor:  2}
 	}
 	return choice{question: "The last test stopped during its " + step + " step. Your answers up to there are kept.",
 		options: []string{"Try the " + step + " step again", "Skip the " + step + " step"}}
@@ -1185,27 +1192,23 @@ func (r *resumed) update(msg tea.Msg) tea.Cmd {
 		return nil
 	}
 	r.over = true
-	switch {
-	case r.restarted && picked == 0:
-		// It went down by itself. That is the step's result, and the step isn't run again
-		r.skip = true
-		if check := stepCheck[r.pending.Step]; check != "" {
-			r.pending.Crashed(r.run, check)
+	if r.restarted && stepCheck[r.pending.Step] != "" {
+		r.skip = picked != 1
+		if picked == 0 {
+			r.pending.Crashed(r.run, stepCheck[r.pending.Step])
 		}
-	case !r.restarted && picked == 1:
-		r.skip = true
+	} else {
+		r.skip = picked == 1
 	}
 	return nil
 }
 
 func (r *resumed) view(width, height int) string {
 	text := r.ask.view(width)
-	switch {
-	case r.restarted && r.last:
-		text += "\n\n" + wrap("A crash during a step is recorded as what that step found. It was the test's last step, so the whole test's results come next.", width)
-	case r.restarted:
-		text += "\n\n" + wrap("A crash during a step is recorded as what that step found, and the test goes on with the next step.", width)
-	case r.last:
+	if r.restarted && stepCheck[r.pending.Step] != "" {
+		text += "\n\n" + wrap("If you hadn't tested this part yet, were using a different port or aren't sure what happened, skip it or try again.", width)
+	}
+	if r.last {
 		text += "\n\n" + wrap("It is the test's last step, so the whole test's results come after it.", width)
 	}
 	return text

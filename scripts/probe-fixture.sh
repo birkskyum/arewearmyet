@@ -41,7 +41,7 @@ done
 dir /sys/class/bluetooth/hci*
 copy /sys/class/rfkill/rfkill*/{type,soft,hard}
 copy /sys/class/remoteproc/remoteproc*/{name,state,firmware}
-copy /sys/class/power_supply/*/{type,capacity,status,energy_now,energy_full,charge_now,charge_full,online,usb_type,voltage_now,current_now}
+copy /sys/class/power_supply/*/{type,capacity,status,energy_now,energy_full,energy_full_design,charge_now,charge_full,charge_full_design,cycle_count,online,usb_type,voltage_now,current_now}
 copy /sys/power/{mem_sleep,state} /sys/power/suspend_stats/{success,fail}
 copy /sys/bus/usb/devices/usb*/speed /sys/bus/usb/devices/*/{idVendor,idProduct}
 copy /sys/bus/thunderbolt/devices/*/{device_name,rx_speed,rx_lanes}

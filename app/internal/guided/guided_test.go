@@ -1386,7 +1386,9 @@ func TestHeadsetSeparatePlaybackAndMicDetection(t *testing.T) {
 	defer func() { headsetMicInput = func() tools.HeadsetMicState { return tools.HeadsetMicState{} } }()
 
 	// 1. Working TRRS headset: playback + detected headset mic + clear voice -> works
-	headsetMicInput = func() tools.HeadsetMicState { return tools.HeadsetMicState{Known: true, Offered: true, Available: true} }
+	headsetMicInput = func() tools.HeadsetMicState {
+		return tools.HeadsetMicState{Known: true, Offered: true, Available: true}
+	}
 	run := &report.Run{}
 	hs := newHeadset(run, t.TempDir())
 	hs.update(press('1'))
@@ -1447,7 +1449,9 @@ func TestHeadsetSeparatePlaybackAndMicDetection(t *testing.T) {
 	}
 
 	// 3. Unavailable headset mic -> user records partial without needing to fake-record
-	headsetMicInput = func() tools.HeadsetMicState { return tools.HeadsetMicState{Known: true, Offered: true, Unavailable: true} }
+	headsetMicInput = func() tools.HeadsetMicState {
+		return tools.HeadsetMicState{Known: true, Offered: true, Unavailable: true}
+	}
 	run = &report.Run{}
 	hs = newHeadset(run, t.TempDir())
 	hs.phase = "playing"
@@ -2178,5 +2182,78 @@ func TestALongSummaryScrollsAndKeepsThePromptInView(t *testing.T) {
 	_ = m.View()
 	if last.wantsMouse() || last.maxScroll != 0 {
 		t.Errorf("scrolling stayed on after sending: maxScroll=%d", last.maxScroll)
+	}
+}
+
+func TestPortugueseKeyboard(t *testing.T) {
+	t.Setenv("XKB_DEFAULT_LAYOUT", "pt")
+	t.Setenv("XKB_DEFAULT_VARIANT", "")
+	active := func(output string) bool {
+		return portuguese(machine.System{Command: func(name string, args ...string) (string, error) {
+			if name != "hyprctl" || strings.Join(args, " ") != "devices -j" {
+				t.Fatalf("command %s %v", name, args)
+			}
+			return output, nil
+		}})
+	}
+	if !active(`{"keyboards":[{"active_keymap":"English (US)"},{"main":true,"active_keymap":"Portuguese"}]}`) ||
+		active(`{"keyboards":[{"active_keymap":"Portuguese"},{"main":true,"active_keymap":"Portuguese (Brazil)"}]}`) ||
+		!active("") {
+		t.Fatal("wrong main keyboard or XKB fallback")
+	}
+	t.Setenv("XKB_DEFAULT_LAYOUT", "us,pt")
+	if active("") {
+		t.Fatal("guessed the current group from multiple layouts")
+	}
+
+	k := newKeyboard(&report.Run{})
+	k.rows = portugueseLayout()
+	for _, label := range []string{"Ç", "º", "«", "<", "+", "´"} {
+		if !strings.Contains(k.view(100, 40), label) {
+			t.Fatalf("missing key %s", label)
+		}
+	}
+	if strings.Contains(newKeyboard(&report.Run{}).view(100, 40), "Ç") {
+		t.Fatal("the Portuguese layout changed the default")
+	}
+	for typed, base := range map[rune]rune{'ç': ';', 'º': '\'', '«': '=', '+': '[', '\\': '`', '\'': '-', '-': '/', '<': '<'} {
+		k.update(tea.KeyPressMsg{Code: typed})
+		if !k.lit[base] {
+			t.Fatalf("%c did not light %c", typed, base)
+		}
+		k.update(tea.KeyPressMsg{Code: typed, BaseCode: base})
+	}
+	if k.count() != 8 {
+		t.Fatalf("pressed keys counted twice: %v", k.lit)
+	}
+	k = newKeyboard(&report.Run{})
+	k.rows = portugueseLayout()
+	typeAll(k, "")
+	if strings.Join(k.unlit(), "") != "Ç" {
+		t.Fatalf("remaining keys: %v", k.unlit())
+	}
+	k.update(tea.KeyPressMsg{Code: 'Ç'})
+	k.update(press(tea.KeyEnter))
+	if got, _ := k.run.Get("keyboard"); got.State != report.Works || strings.Contains(got.Evidence, "Ç") {
+		t.Fatalf("keyboard: %+v", got)
+	}
+}
+
+func TestRebootWithHDMIStepOpen(t *testing.T) {
+	for _, key := range []rune{tea.KeyEnter, '3', '2', '1'} {
+		run := &report.Run{}
+		saved := report.Pending{Boot: "before", Step: "HDMI port", Results: []report.Result{{Check: "external-display", State: report.Works, How: report.Owner}}}
+		opening, steps := resume(run, saved, "later", nil, []step{newHDMI(run, machine.System{})})
+		if !strings.Contains(opening.view(110, 35), "built-in HDMI port") {
+			t.Fatal("the owner needs to confirm which port was in use")
+		}
+		opening.update(press(key))
+		hdmi, found := run.Get("hdmi")
+		if run.State("external-display") != report.Works || steps[0].done() != (key != '2') || found != (key == '1') {
+			t.Fatalf("choice %q: results %+v, skipped %v", key, run.Results, steps[0].done())
+		}
+		if found && (hdmi.How != report.Owner || hdmi.State != report.Broken) {
+			t.Fatalf("HDMI: %+v", hdmi)
+		}
 	}
 }

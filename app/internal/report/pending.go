@@ -11,15 +11,14 @@ import (
 // Pending is a guided test that is under way, kept on disk from step to step. These tests run on
 // machines where a step can take the whole computer down, like sleep that never wakes, or a camera
 // or sound driver that crashes the kernel. The next run then finds the test where it stopped. The
-// answers given so far aren't lost, and a restart in the middle of a step is itself what that step
-// found.
+// answers given so far aren't lost. Only the owner can link a restart to the step being tested.
 type Pending struct {
 	// Boot is the kernel's id for the boot the test ran in. A different one now means a restart.
 	Boot      string    `json:"boot"`
 	Step      string    `json:"step"`
 	SleepMode string    `json:"sleepMode"`
-	Saved   time.Time `json:"saved"`
-	Results []Result  `json:"results"`
+	Saved     time.Time `json:"saved"`
+	Results   []Result  `json:"results"`
 }
 
 func pendingFile() string { return filepath.Join(stateDir(), "pending.json") }
@@ -78,5 +77,11 @@ func (p Pending) Crashed(run *Run, check string) {
 		}
 		evidence = "closing the lid ended in a restart instead of a wake, as the test was waiting for the computer to wake when it booted fresh (sleep modes " + mode + ")"
 	}
-	run.Set(check, Broken, Measured, evidence, "")
+	// Only the owner can tell which port was in use. Keep measured steps
+	// replaceable by their next measurement, as before.
+	how := Measured
+	if check == "hdmi" || check == "external-display" {
+		how = Owner
+	}
+	run.Set(check, Broken, how, evidence, "")
 }
