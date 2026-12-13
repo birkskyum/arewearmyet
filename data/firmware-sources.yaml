@@ -13,6 +13,12 @@
 #   extra     files the machine needs from outside the folder, as Wi-Fi board data for a card
 #             linux-firmware's board-2.bin has no entry for: the path under /usr/lib/firmware,
 #             size, SHA-256 and the packages, as in files
+#   dsp       for a folder with a compute DSP image: the userland the OEM ships beside it, which
+#             programs need to run code on the DSP (the NPU). Its `files` take the same shape as
+#             the folder's, and the signed image only loads the builds whose ELF segment hashes it
+#             lists, so they come from the download the image does. `machines` are the device
+#             tree model strings of the boards it is for, which libcdsprpc matches to find them.
+#             They install under /usr/share/qcom/<path without qcom/>/dsp/cdsp, not as firmware
 # packages    the maker downloads, each with title, url, the maker's page when the url changes per version,
 #             size and SHA-256 as fetched, the date it was fetched, a note when fetching it
 #             needs care, and manual, true when the url is a page the download has to be started
@@ -1701,6 +1707,30 @@ folders:
           - { package: "microsoft-surfacepro11", member: "SurfaceUpdate/qcdx/qcdxkmsuc8380.mbn" }
   - path: "qcom/x1e80100/microsoft/Denali"
     models: ["microsoft-surface-pro-11"]
+    dsp:
+      machines: ["Microsoft Surface Pro 11th Edition (LCD)", "Microsoft Surface Pro 11th Edition (OLED)"]
+      arch: "v73"
+      files:
+        - name: "fastrpc_shell_3"
+          size: 1283136
+          sha256: "975b5ccf27d81a5247b2cde613dccd564437a0f659144d8930ef5be6383cca6b"
+          from:
+            - { package: "microsoft-surfacepro11", member: "SurfaceUpdate/qcnspmcdmextcdsp8380/CDSP/fastrpc_shell_3" }
+        - name: "fastrpc_shell_unsigned_3"
+          size: 1283364
+          sha256: "e61c489216a2ef8017e43f33e989b3e9e1796a413040ffcde9bcbaea9e519cb3"
+          from:
+            - { package: "microsoft-surfacepro11", member: "SurfaceUpdate/qcnspmcdmextcdsp8380/CDSP/fastrpc_shell_unsigned_3" }
+        - name: "libc++.so.1"
+          size: 3335344
+          sha256: "153ad58db0a416802bd541be021e7f7a91472b626814cae62e8ced85838e2dc9"
+          from:
+            - { package: "microsoft-surfacepro11", member: "SurfaceUpdate/qcnspmcdmextcdsp8380/CDSP/libc++.so.1" }
+        - name: "libc++abi.so.1"
+          size: 820792
+          sha256: "0419222c0b94ab6c031de49fb1d6a8177e7d698ca877963fc18370de2699e89a"
+          from:
+            - { package: "microsoft-surfacepro11", member: "SurfaceUpdate/qcnspmcdmextcdsp8380/CDSP/libc++abi.so.1" }
     files:
       - name: "adsp_dtb.mbn"
         size: 73528
@@ -1776,6 +1806,30 @@ folders:
           - { package: "microsoft-surfacepro11", member: "SurfaceUpdate/qcdx/qcvss8380.mbn" }
   - path: "qcom/x1e80100/microsoft/Romulus"
     models: ["microsoft-surface-laptop-7-13", "microsoft-surface-laptop-7-15"]
+    dsp:
+      machines: ["Microsoft Surface Laptop 7 (13.8 inch)", "Microsoft Surface Laptop 7 (15 inch)"]
+      arch: "v73"
+      files:
+        - name: "fastrpc_shell_3"
+          size: 1283136
+          sha256: "975b5ccf27d81a5247b2cde613dccd564437a0f659144d8930ef5be6383cca6b"
+          from:
+            - { package: "microsoft-surfacepro11", member: "SurfaceUpdate/qcnspmcdmextcdsp8380/CDSP/fastrpc_shell_3" }
+        - name: "fastrpc_shell_unsigned_3"
+          size: 1283364
+          sha256: "e61c489216a2ef8017e43f33e989b3e9e1796a413040ffcde9bcbaea9e519cb3"
+          from:
+            - { package: "microsoft-surfacepro11", member: "SurfaceUpdate/qcnspmcdmextcdsp8380/CDSP/fastrpc_shell_unsigned_3" }
+        - name: "libc++.so.1"
+          size: 3335344
+          sha256: "153ad58db0a416802bd541be021e7f7a91472b626814cae62e8ced85838e2dc9"
+          from:
+            - { package: "microsoft-surfacepro11", member: "SurfaceUpdate/qcnspmcdmextcdsp8380/CDSP/libc++.so.1" }
+        - name: "libc++abi.so.1"
+          size: 820792
+          sha256: "0419222c0b94ab6c031de49fb1d6a8177e7d698ca877963fc18370de2699e89a"
+          from:
+            - { package: "microsoft-surfacepro11", member: "SurfaceUpdate/qcnspmcdmextcdsp8380/CDSP/libc++abi.so.1" }
     files:
       - name: "adsp_dtbs.elf"
         size: 73528
@@ -2326,6 +2380,30 @@ folders:
           - { package: "asus-socpackage-44984", member: "Driver/QualcommBSP/GFX/qcdx8380/qcvss8380_pa.mbn" }
   - path: "qcom/x1p42100/ASUSTeK/zenbook-a14"
     models: ["asus-zenbook-a14-ux3407"]
+    dsp:
+      machines: ["ASUS Zenbook A14 (UX3407QA)", "ASUS Zenbook A14 (UX3407QA, LCD)"]
+      arch: "v73"
+      files:
+        - name: "fastrpc_shell_3"
+          size: 1283136
+          sha256: "bab7f85d6d474a1004969d02d2c280c089945ddbb355febc4f24ee1234b298dc"
+          from:
+            - { package: "asus-socpackage-50096", member: "QualcommBSP/qcnspmcdm_ext_cdsp8380/CDSP/fastrpc_shell_3" }
+        - name: "fastrpc_shell_unsigned_3"
+          size: 1283364
+          sha256: "10bff0b964ea42315e9fb71b2aceb6fe24168269199920e3df56e895de231e26"
+          from:
+            - { package: "asus-socpackage-50096", member: "QualcommBSP/qcnspmcdm_ext_cdsp8380/CDSP/fastrpc_shell_unsigned_3" }
+        - name: "libc++.so.1"
+          size: 3335344
+          sha256: "153ad58db0a416802bd541be021e7f7a91472b626814cae62e8ced85838e2dc9"
+          from:
+            - { package: "asus-socpackage-50096", member: "QualcommBSP/qcnspmcdm_ext_cdsp8380/CDSP/libc++.so.1" }
+        - name: "libc++abi.so.1"
+          size: 820792
+          sha256: "0419222c0b94ab6c031de49fb1d6a8177e7d698ca877963fc18370de2699e89a"
+          from:
+            - { package: "asus-socpackage-50096", member: "QualcommBSP/qcnspmcdm_ext_cdsp8380/CDSP/libc++abi.so.1" }
     files:
       - name: "adsp_dtbs.elf"
         size: 77624
@@ -3233,6 +3311,30 @@ folders:
           - { package: "hp-sp174413", member: "src/Driver/qcdx8380/qcdxkmsucpurwa.mbn" }
   - path: "qcom/x1p42100/hp/omnibook-5"
     models: ["hp-omnibook-5-14-he0", "hp-omnibook-5-16-bf0"]
+    dsp:
+      machines: ["HP OmniBook 5"]
+      arch: "v73"
+      files:
+        - name: "fastrpc_shell_3"
+          size: 1283136
+          sha256: "bab7f85d6d474a1004969d02d2c280c089945ddbb355febc4f24ee1234b298dc"
+          from:
+            - { package: "hp-sp173598", member: "src/OSPart/qcnspmcdm_ext_cdsp8380/CDSP/fastrpc_shell_3" }
+        - name: "fastrpc_shell_unsigned_3"
+          size: 1283364
+          sha256: "10bff0b964ea42315e9fb71b2aceb6fe24168269199920e3df56e895de231e26"
+          from:
+            - { package: "hp-sp173598", member: "src/OSPart/qcnspmcdm_ext_cdsp8380/CDSP/fastrpc_shell_unsigned_3" }
+        - name: "libc++.so.1"
+          size: 3335344
+          sha256: "153ad58db0a416802bd541be021e7f7a91472b626814cae62e8ced85838e2dc9"
+          from:
+            - { package: "hp-sp173598", member: "src/OSPart/qcnspmcdm_ext_cdsp8380/CDSP/libc++.so.1" }
+        - name: "libc++abi.so.1"
+          size: 820792
+          sha256: "0419222c0b94ab6c031de49fb1d6a8177e7d698ca877963fc18370de2699e89a"
+          from:
+            - { package: "hp-sp173598", member: "src/OSPart/qcnspmcdm_ext_cdsp8380/CDSP/libc++abi.so.1" }
     files:
       - name: "adsp_dtbs.elf"
         size: 73528

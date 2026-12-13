@@ -173,6 +173,12 @@ PATTERNS = {
     # A file that is outside the folder a device tree loads from, like Wi-Fi board data
     "extra": r"(qcom|ath1[12]k)(/[A-Za-z0-9._-]+)+",
     "name": r"[A-Za-z0-9._-]+",
+    # DSP userland, such as libc++.so.1
+    "dspname": r"[A-Za-z0-9._+-]+",
+    # The Hexagon version of the compute DSP, FastRPC's CDSP_ARCH, such as v73
+    "arch": r"v[0-9]+",
+    # A device tree's model string, written double-quoted into the conf.d YAML
+    "machine": r"[A-Za-z0-9][A-Za-z0-9 ().,+_-]*",
     # Members only reach the recipe single-quoted, and Lenovo's installers name folders like
     # code$GetExtractPath$, so anything printable but quotes and backslashes
     "member": r"[^/\x00-\x1f'\"`\\]+(/[^/\x00-\x1f'\"`\\]+)*",
@@ -213,6 +219,24 @@ for f in folders.values():
     for link in f.get("links", []):
         valid("name", link.get("name"), f["path"])
         valid("path", "qcom/" + link.get("target", "").replace("../", ""), f"{f['path']}/{link.get('name')}")
+    if "dsp" in f:
+        dsp = f["dsp"]
+        where = f"{f['path']} dsp"
+        if not isinstance(dsp, dict) or not dsp.get("machines") or not dsp.get("files"):
+            raise SystemExit(f"{where}: needs machines and files")
+        for machine in dsp["machines"]:
+            valid("machine", machine, where)
+        if "arch" in dsp:
+            valid("arch", dsp["arch"], where)
+        for entry in dsp["files"]:
+            w = f"{where}/{entry.get('name')}"
+            valid("dspname", entry.get("name"), w)
+            valid("sha256", entry.get("sha256"), w)
+            if not entry.get("from"):
+                raise SystemExit(f"{w}: is in no OEM download")
+            for src in entry["from"]:
+                valid("id", src.get("package"), w)
+                valid("member", src.get("member"), w)
 
 
 def resolve(path, name, depth=0):
@@ -290,7 +314,7 @@ def provide(path):
 
 
 # The README.package.md the recipe installs, which says where each file comes from and when the package can go.
-def readme(name, who, paths, what, makers, chosen, wanted, provided):
+def readme(name, who, paths, what, makers, chosen, wanted, provided, dsp_sets):
     by = human_list(makers)
     wu = all(windows_update(packages[p]) for p in chosen)
     origin = f"the driver bundle {by} publishes for it on Windows Update" if wu else f"{by}'s own Windows driver download"
@@ -324,10 +348,21 @@ def readme(name, who, paths, what, makers, chosen, wanted, provided):
     L += ["", "## Files", "", "| File | SHA-256 | From |", "| --- | --- | --- |"]
     for w in sorted(wanted, key=lambda w: w["dest"]):
         p, member = w["src"]
-        L.append(f"| `{w['dest']}` | `{w['sha256']}` | {packages[p]['title']}, `{member}` |")
+        dest = "/usr/share/qcom/" + w["dest"] if w.get("dsp") else w["dest"]
+        L.append(f"| `{dest}` | `{w['sha256']}` | {packages[p]['title']}, `{member}` |")
     if provided:
         L += ["", "The board's own firmware starts the SoC control processor before Linux, so its images are not "
               "installed, and the package's provided.d list tells qcom-firmware-extract not to look for them."]
+    if dsp_sets:
+        L += ["", "## Compute DSP userland", "",
+              "Running code on the compute DSP (the NPU), as llama.cpp's Hexagon backend does, also "
+              "needs the FastRPC shell and the DSP's C++ runtime that the download ships beside the DSP image. The signed "
+              "image lists the SHA-256 of every ELF segment of each build it loads, so the package checks each file "
+              "against the image it installs and does not build if one is not listed. The files go to "
+              + human_list([f"`/usr/share/qcom/{s['share']}/cdsp`" for s in dsp_sets])
+              + f", and `/usr/share/qcom/conf.d/{name}.yaml` maps the device tree's model ("
+              + human_list([f"`{m}`" for s in dsp_sets for m in s["machines"]])
+              + ") to them, which is where libcdsprpc from the `fastrpc` package looks."]
     L += ["", "## How Omarchy installs it", "",
           "The package provides " + human_list([f"`{provide(path)}`" for path in paths]) + ". Omarchy's "
           "`install/hardware/qualcomm/oem-firmware.sh` takes the folders the machine's device tree loads firmware "
@@ -366,25 +401,50 @@ def recipe(name, who, paths):
                 raise SystemExit(f"{name}: linux-firmware ships {', '.join(shipped)} but not the rest of the {dsp} set in {path}")
     left_out = [w["dest"] for w in wanted if w["dest"] in in_linux_firmware]
     wanted = [w for w in wanted if w["dest"] not in in_linux_firmware]
+
+    # The compute DSP's userland goes with the image that authorizes it, so the recipe has to install
+    # that image too, to check the userland against it.
+    dsp_sets = []
+    for path in paths:
+        dsp = folders[path].get("dsp")
+        if not dsp:
+            continue
+        image = next((w["dest"] for w in wanted if os.path.dirname(w["dest"]) == path
+                      and re.fullmatch(r"qccdsp\d*\.mbn", os.path.basename(w["dest"]))), None)
+        if image is None:
+            # Stopping the run is deliberate, as for a split DSP set above: once linux-firmware ships the
+            # compute DSP image, the userland has to be checked against the image the kernel loads
+            # from there, which takes a decision on where the userland is packaged.
+            raise SystemExit(f"{name}: {path} has DSP userland but the recipe installs no compute DSP image to check it against"
+                             " (linux-firmware ships it now?); decide where the DSP userland goes before regenerating")
+        share = path.removeprefix("qcom/") + "/dsp"
+        dsp_sets.append({"share": share, "machines": dsp["machines"], "arch": dsp.get("arch"), "image": image})
+        for entry in dsp["files"]:
+            wanted.append({"dest": f"{share}/cdsp/{entry['name']}", "sha256": entry["sha256"], "from": entry["from"], "dsp": True})
     if not wanted:
         print(f"{name}: linux-firmware ships every file, so the recipe can go")
         return None
 
     # The fewest OEM downloads that hold every file, picked with the one that has the most of the rest first,
     # the smaller on a tie.
-    remaining, chosen = list(range(len(wanted))), []
-    while remaining:
-        counts = {}
-        for i in remaining:
-            for s in wanted[i]["from"]:
-                counts[s["package"]] = counts.get(s["package"], 0) + 1
-        best = min(counts, key=lambda p: (-counts[p], packages[p]["size"], p))
-        chosen.append(best)
-        for i in list(remaining):
-            src = next((s for s in wanted[i]["from"] if s["package"] == best), None)
-            if src:
-                wanted[i]["src"] = (best, src["member"])
-                remaining.remove(i)
+    # The firmware picks the downloads, and the DSP userland takes from those where it can, so adding
+    # it does not move the firmware to another download.
+    chosen = []
+    for group in ([i for i, w in enumerate(wanted) if not w.get("dsp")], [i for i, w in enumerate(wanted) if w.get("dsp")]):
+        remaining = list(group)
+        while remaining:
+            counts = {}
+            for i in remaining:
+                for s in wanted[i]["from"]:
+                    counts[s["package"]] = counts.get(s["package"], 0) + 1
+            best = min(counts, key=lambda p: (p not in chosen, -counts[p], packages[p]["size"], p))
+            if best not in chosen:
+                chosen.append(best)
+            for i in list(remaining):
+                src = next((s for s in wanted[i]["from"] if s["package"] == best), None)
+                if src:
+                    wanted[i]["src"] = (best, src["member"])
+                    remaining.remove(i)
 
     for w in wanted:
         if "!xz@" in w["src"][1]:
@@ -398,13 +458,15 @@ def recipe(name, who, paths):
     kinds = {p: unpack_kind(packages[p]) for p in chosen}
     from_wu = any(windows_update(packages[p]) for p in chosen)
     makedepends = (["7zip"] + (["innoextract"] if "inno" in kinds.values() else []) + (["msitools"] if "msi" in kinds.values() else [])
-                   + (["wudrivers"] if from_wu else []))
+                   + (["wudrivers"] if from_wu else []) + (["python"] if dsp_sets else []))
     local = {p: f"{p}{ext(packages[p])}" for p in chosen}
     version = max(packages[p]["fetched"] for p in chosen).replace("-", "")
     page = (next((packages[p].get("page") for p in signers if packages[p].get("page")), None)
             or (WUDRIVERS_URL if windows_update(packages[signers[0]]) else packages[signers[0]]["url"].split("?")[0]))
 
-    what = contents([w["dest"] for w in wanted])
+    firmware = [w for w in wanted if not w.get("dsp")]
+    userland = [w for w in wanted if w.get("dsp")]
+    what = contents([w["dest"] for w in firmware])
     L = []
     shipped_in = ("in the driver bundle it publishes for the machine on Windows Update, whose cabinets this recipe fetches "
                   "with wudrivers and unpacks without running anything" if all(windows_update(packages[p]) for p in chosen)
@@ -424,6 +486,12 @@ def recipe(name, who, paths):
         L += ["#"] + comment(
             "board.bin is what ath12k and ath11k load for any card of that chip that board-2.bin has no "
             "entry for, so this package is only for the machine it is named after.")
+    if dsp_sets:
+        L += ["#"] + comment(
+            "It also installs the compute DSP userland from the same download, the FastRPC shells and the DSP's "
+            "C++ runtime, which programs need to run code on the DSP (the NPU), with a conf.d entry that points "
+            "libcdsprpc at them by the device tree's model. The signed DSP image lists the SHA-256 of every ELF "
+            "segment of each build it loads, and the build fails unless it lists these.")
     L += ["#", f"# Generated from {TABLE_URL} by", f"# {SCRIPT_URL};", "# change the table, not this file.", ""]
     L += [
         f"pkgname={name}",
@@ -441,6 +509,9 @@ def recipe(name, who, paths):
         L.append("conflicts=(" + " ".join(q(c) for c in conflicts) + ")")
     if name in RENAMED:
         L.append("replaces=(" + " ".join(q(old) for old in RENAMED[name]) + ")")
+    if dsp_sets:
+        # FastRPC's libcdsprpc loads the shells for programs on the host; a container brings its own.
+        L.append("optdepends=('fastrpc: run code on the CDSP/NPU (llama.cpp Hexagon backend, QNN)')")
     L += [
         "makedepends=(" + " ".join(q(d) for d in makedepends) + ")",
         "options=('!strip' '!debug')",
@@ -497,13 +568,63 @@ def recipe(name, who, paths):
         disk = inner.replace("!/", "__x/")
         L.append(f"  _unpack {q(p + '/' + disk)} {q(p + '/' + disk + '__x')} 7z")
     L += ["}", "", "package() {", '  local fw="$pkgdir/usr/lib/firmware"']
-    for w in sorted(wanted, key=lambda w: w["dest"]):
+    for w in sorted(firmware, key=lambda w: w["dest"]):
         p, member = w["src"]
         L.append(f"  install -Dm644 {q(p + '/' + member.replace('!/', '__x/'))} \"$fw\"/{q(w['dest'])}")
     L += ["", "  # The bytes each file was matched to in the OEM's download.", "  (", '    cd "$fw"', "    sha256sum -c --quiet <<'SUMS'"]
-    for w in sorted(wanted, key=lambda w: w["dest"]):
+    for w in sorted(firmware, key=lambda w: w["dest"]):
         L.append(f"{w['sha256']}  {w['dest']}")
-    L += ["SUMS", "  )", "", '  find "$fw" -type f -exec xz -C crc32 {} +']
+    L += ["SUMS", "  )"]
+    if dsp_sets:
+        L += ["", "  # The compute DSP userland, where libcdsprpc looks for it.", '  local dsp="$pkgdir/usr/share/qcom"']
+        for w in sorted(userland, key=lambda w: w["dest"]):
+            p, member = w["src"]
+            L.append(f"  install -Dm644 {q(p + '/' + member.replace('!/', '__x/'))} \"$dsp\"/{q(w['dest'])}")
+        L += ["  (", '    cd "$dsp"', "    sha256sum -c --quiet <<'SUMS'"]
+        for w in sorted(userland, key=lambda w: w["dest"]):
+            L.append(f"{w['sha256']}  {w['dest']}")
+        L += ["SUMS", "  )", "",
+              "  # The signed image lists the SHA-256 of each ELF segment of every build it loads, in",
+              "  # program-header order. Fail the build unless it lists each of these.",
+              "  _authorized() {",
+              "    python3 - \"$@\" <<'PY'",
+              "import hashlib, struct, sys",
+              "image = open(sys.argv[1], 'rb').read()",
+              "bad = []",
+              "for path in sys.argv[2:]:",
+              "    data = open(path, 'rb').read()",
+              "    if len(data) < 52 or data[:4] != b'\\x7fELF' or data[4] != 1 or data[5] != 1:",
+              "        bad.append(f'{path}: not a 32-bit little-endian ELF')",
+              "        continue",
+              "    phoff, = struct.unpack_from('<I', data, 28)",
+              "    phentsize, phnum = struct.unpack_from('<HH', data, 42)",
+              "    if phnum == 0 or phentsize < 32 or phoff + phnum * phentsize > len(data):",
+              "        bad.append(f'{path}: no program headers within the file')",
+              "        continue",
+              "    digests = b''",
+              "    for i in range(phnum):",
+              "        offset, = struct.unpack_from('<I', data, phoff + i * phentsize + 4)",
+              "        filesz, = struct.unpack_from('<I', data, phoff + i * phentsize + 16)",
+              "        if offset + filesz > len(data):",
+              "            bad.append(f'{path}: segment {i} runs past the end of the file')",
+              "            break",
+              "        digests += hashlib.sha256(data[offset:offset + filesz]).digest()",
+              "    else:",
+              "        if digests not in image:",
+              "            bad.append(f'{path}: not authorized by {sys.argv[1]}')",
+              "sys.exit('\\n'.join(bad) or None)",
+              "PY",
+              "  }"]
+        for s in dsp_sets:
+            L.append(f"  _authorized \"$fw\"/{q(s['image'])} \"$dsp\"/{q(s['share'] + '/cdsp')}/*")
+        L += ["", f"  install -d \"$dsp/conf.d\"", f"  cat >\"$dsp/conf.d/{name}.yaml\" <<'YAML'", "machines:"]
+        for s in dsp_sets:
+            for machine in s["machines"]:
+                L += [f'  "{machine}":', f'    DSP_LIBRARY_PATH: "{s["share"]}"']
+                if s["arch"]:
+                    L.append(f'    CDSP_ARCH: {s["arch"]}')
+        L += ["YAML"]
+    L += ["", '  find "$fw" -type f -exec xz -C crc32 {} +']
     if provided:
         L += ["", f'  install -Dm644 -t "$pkgdir/usr/share/qcom-firmware-extract/provided.d" {q(COMPATIBLE[name] + ".list")}']
     L += ["", '  install -Dm644 README.package.md "$pkgdir/usr/share/doc/$pkgname/README.md"']
@@ -524,7 +645,7 @@ def recipe(name, who, paths):
                 pkgrel += 1
     open(old_path, "w").write(text.replace("pkgrel=@PKGREL@", f"pkgrel={pkgrel}"))
     open(os.path.join(d, ".omarchy", "package.json"), "w").write('{\n  "source": "local"\n}\n')
-    open(os.path.join(d, "README.package.md"), "w").write(readme(name, who, paths, what, makers, chosen, wanted, provided))
+    open(os.path.join(d, "README.package.md"), "w").write(readme(name, who, paths, what, makers, chosen, wanted, provided, dsp_sets))
     if provided:
         open(os.path.join(d, COMPATIBLE[name] + ".list"), "w").write(
             "# The board's own firmware starts the SoC control processor before Linux.\n" + "\n".join(provided) + "\n")

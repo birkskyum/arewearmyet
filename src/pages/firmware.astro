@@ -8,7 +8,14 @@ import modelsRaw from '../../data/models.yaml?raw';
 
 type Source = { package: string; member: string };
 type File = { name: string; size?: number; sha256?: string; from: Source[]; note?: string };
-type Folder = { path: string; models: string[]; files?: File[]; links?: { name: string; target: string }[] };
+type Folder = {
+  path: string;
+  models: string[];
+  files?: File[];
+  links?: { name: string; target: string }[];
+  extra?: (File & { path: string })[];
+  dsp?: { machines: string[]; arch?: string; files: File[] };
+};
 type Package = { id: string; maker: string; title: string; url: string; page?: string; size: number; sha256: string; fetched: string; note?: string };
 
 const sources = parse(sourcesRaw) as { folders: Folder[]; packages: Package[] };
@@ -165,7 +172,7 @@ sudo armpc-firmware install</code></pre>
       <summary class="cursor-pointer font-semibold text-zinc-100">Cross-distro schema for /firmware-sources.json (schemaVersion 1)</summary>
       <div class="mt-3 space-y-2 text-xs text-zinc-400">
         <p><code class={INLINE}>schemaVersion</code> is <code class={INLINE}>1</code>. Additive fields may be introduced without bumping the major version.</p>
-        <p><code class={INLINE}>folders[]</code> entries contain <code class={INLINE}>path</code> (relative to <code class={INLINE}>/usr/lib/firmware</code>), <code class={INLINE}>models[]</code> (board model IDs), <code class={INLINE}>files[]</code> (<code class={INLINE}>name</code>, <code class={INLINE}>size</code>, <code class={INLINE}>sha256</code>, <code class={INLINE}>from: [{'{ package, member }'}]</code>), and optional <code class={INLINE}>links[]</code> (<code class={INLINE}>{'{ name, target }'}</code> relative symlinks).</p>
+        <p><code class={INLINE}>folders[]</code> entries contain <code class={INLINE}>path</code> (relative to <code class={INLINE}>/usr/lib/firmware</code>), <code class={INLINE}>models[]</code> (board model IDs), <code class={INLINE}>files[]</code> (<code class={INLINE}>name</code>, <code class={INLINE}>size</code>, <code class={INLINE}>sha256</code>, <code class={INLINE}>from: [{'{ package, member }'}]</code>), optional <code class={INLINE}>links[]</code> (<code class={INLINE}>{'{ name, target }'}</code> relative symlinks), optional <code class={INLINE}>extra[]</code> (files outside the folder: <code class={INLINE}>path</code>, <code class={INLINE}>size</code>, <code class={INLINE}>sha256</code>, <code class={INLINE}>from</code>), and optional <code class={INLINE}>dsp</code> (the compute DSP userland the OEM ships beside the folder's signed <code class={INLINE}>qccdsp*.mbn</code>: <code class={INLINE}>machines[]</code>, the device tree model strings libcdsprpc matches, optional <code class={INLINE}>arch</code>, the DSP's Hexagon version written as FastRPC's <code class={INLINE}>CDSP_ARCH</code> (such as <code class={INLINE}>v73</code>), and <code class={INLINE}>files[]</code> shaped like the folder's, installed under <code class={INLINE}>/usr/share/qcom/&lt;path without qcom/&gt;/dsp/cdsp</code>).</p>
         <p><code class={INLINE}>packages[]</code> entries contain <code class={INLINE}>id</code>, <code class={INLINE}>maker</code>, <code class={INLINE}>title</code>, <code class={INLINE}>url</code> (<code class={INLINE}>https://</code> or <code class={INLINE}>wu://&lt;update-id&gt;/&lt;revision&gt;/&lt;sha1&gt;</code> resolved via <code class={INLINE}>wudrivers fetch</code>), optional <code class={INLINE}>page</code>, <code class={INLINE}>size</code>, <code class={INLINE}>sha256</code>, <code class={INLINE}>fetched</code>, optional <code class={INLINE}>note</code>, and optional <code class={INLINE}>manual: true</code>.</p>
         <p>Nested archive members join layers with <code class={INLINE}>!/</code>. Embedded XZ streams inside BIOS images end with <code class={INLINE}>!xz@&lt;byte-offset&gt;</code>.</p>
       </div>
