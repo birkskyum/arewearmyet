@@ -1393,9 +1393,31 @@ models:
         quote: "- the ADSP and CDSP remote processors with the ASUS firmware paths"
   asus-vivobook-s14-s3407qa:
     links:
+      - title: Omarchy audio, input and USB checks on 7.3.6-47
+        url: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
+      - title: HDMI at 1920×1080 and 60 Hz on the same kernel
+        url: https://arewearmyet.com/api/runs/RUN-PRDA924R9V
       - title: Omarchy's device tree for the Vivobook S14 S3407QA, with what its author has working
         url: https://github.com/omacom/omarchy-pkgs/pull/2315
     checks:
+      video-decode:
+        state: broken
+        note: "The hardware video decoder returned no frames in this run."
+        version: Omarchy 7.3.6-47
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
+        basis: omarchy
+        quote: "the hardware decoder gave no frames"
+        where: Vivobook S14 S3407QA, December 2026
+      headset:
+        state: broken
+        note: "The Omarchy owner heard no sound with a wired headset. This result does not establish whether the headset microphone works."
+        version: Omarchy 7.3.6-47
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
+        basis: omarchy
+        quote: "With a headset plugged in, there is no sound at all."
+        where: Vivobook S14 S3407QA, December 2026
       display:
         state: works
         note: On Ubuntu the device tree's author has the OLED screen working.
@@ -1451,14 +1473,14 @@ models:
         where: Ubuntu, by the device tree's author, 2026-11
         quote: He runs it on Ubuntu with the keyboard, touchpad, OLED panel, GPU, NVMe, USB-A and USB-C, HDMI, Bluetooth, speakers, headset jack, battery and suspend working.
       speakers:
-        state: works
-        note: On Ubuntu the device tree's author has the speakers working.
-        version: Ubuntu
-        checked: 2026-11
-        source: https://github.com/omacom/omarchy-pkgs/pull/2315
-        basis: other-distro
-        where: Ubuntu, by the device tree's author, 2026-11
-        quote: He runs it on Ubuntu with the keyboard, touchpad, OLED panel, GPU, NVMe, USB-A and USB-C, HDMI, Bluetooth, speakers, headset jack, battery and suspend working.
+        state: broken
+        note: "The Omarchy owner heard no sound from the speakers. The device tree author had working speakers on Ubuntu."
+        version: Omarchy 7.3.6-47
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
+        basis: omarchy
+        quote: "No sound from the speakers."
+        where: Vivobook S14 S3407QA, December 2026
       microphones:
         state: broken
         note: The built-in microphones record silence.
@@ -1469,14 +1491,14 @@ models:
         where: Listed as not done yet when the device tree was added, 2026-11
         quote: Wi-Fi only comes up on about three boots in five so far, and the microphones and webcam don't work yet.
       headphones:
-        state: works
-        note: On Ubuntu the device tree's author has the headset jack working.
-        version: Ubuntu
-        checked: 2026-11
-        source: https://github.com/omacom/omarchy-pkgs/pull/2315
-        basis: other-distro
-        where: Ubuntu, by the device tree's author, 2026-11
-        quote: He runs it on Ubuntu with the keyboard, touchpad, OLED panel, GPU, NVMe, USB-A and USB-C, HDMI, Bluetooth, speakers, headset jack, battery and suspend working.
+        state: broken
+        note: "The Omarchy owner heard no sound with wired headphones. The device tree author reported a working jack on Ubuntu."
+        version: Omarchy 7.3.6-47
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
+        basis: omarchy
+        quote: "With headphones plugged in, there is no sound at all."
+        where: Vivobook S14 S3407QA, December 2026
       battery:
         state: works
         note: On Ubuntu the device tree's author has the battery readings working.
@@ -1496,14 +1518,14 @@ models:
         where: Ubuntu, by the device tree's author, 2026-11
         quote: He runs it on Ubuntu with the keyboard, touchpad, OLED panel, GPU, NVMe, USB-A and USB-C, HDMI, Bluetooth, speakers, headset jack, battery and suspend working.
       usb:
-        state: works
-        note: On Ubuntu the device tree's author has the USB-A and USB-C ports working.
-        version: Ubuntu
-        checked: 2026-11
-        source: https://github.com/omacom/omarchy-pkgs/pull/2315
-        basis: other-distro
-        where: Ubuntu, by the device tree's author, 2026-11
-        quote: He runs it on Ubuntu with the keyboard, touchpad, OLED panel, GPU, NVMe, USB-A and USB-C, HDMI, Bluetooth, speakers, headset jack, battery and suspend working.
+        state: partial
+        note: "The same device reached full speed in one test and only USB 2 speed in another. The run does not isolate the port, cable or hub."
+        version: Omarchy 7.3.6-47
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
+        basis: omarchy
+        quote: "The same device ran at full speed in one plug-in and only at USB 2 speed in another"
+        where: Vivobook S14 S3407QA, December 2026
       external-display:
         state: works
         note: On Ubuntu the device tree's author has the HDMI port working.
@@ -2754,6 +2776,10 @@ models:
         quote: Two USB 3.2 Gen 2 Type-C ports with Power Delivery
   dell-inspiron-14-5441:
     links:
+      - title: Goodix touchpad and keyboard retest on a modified X1P-42-100 tree, with silent speakers and wired audio
+        url: https://arewearmyet.com/api/runs/RUN-P4AFXZNG2Q
+      - title: Proposed I2C change for the X1P-42-100 keyboard and touchpad
+        url: https://github.com/omacom/omarchy-pkgs/pull/5876
       - title: Device tree for the X1P-64-100 model posted to the kernel list
         url: https://lore.kernel.org/all/20260508050828.7442-1-adamszyma@wp.pl/
       - title: aarch64-laptops thread with an owner's boot attempt
