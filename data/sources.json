@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-16T05:30:12.754Z",
+  "collected": "2026-12-16T22:12:16.566Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -6391,6 +6391,30 @@
     {
       "folder": "hardware-reports/unknown/unknown/94bdf4be",
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/unknown/unknown/94bdf4be"
+    },
+    {
+      "folder": "hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/90",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "534d38d22cafd58b074867fccebebaf7a62723ad",
+      "dir": "reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7",
+      "pull": {
+        "number": 90,
+        "state": "open",
+        "by": "birkskyum"
+      }
+    },
+    {
+      "folder": "hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/89",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "d73f428013471583b43f02c3a1e1d6fd93d572d2",
+      "dir": "reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon/60d9e07d",
+      "pull": {
+        "number": 89,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
     },
     {
       "folder": "hardware-reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon",

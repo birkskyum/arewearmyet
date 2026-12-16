@@ -1855,6 +1855,7 @@ models:
     model_numbers: ["NP750XQA", "NT750XQA", "NP750XQB", "NT750XQB"]
     variants:
       - { chip: "X1P-42-100", compatible: "samsung,galaxy-book4-edge-15" }
+    acpi: ["hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7"]
     ids_collected: "https://github.com/anatase-org/kernel-anatase/blob/anatase-7.0/x1p42100-samsung-galaxy-book4-edge-15.json"
     devicetree_out_of_tree: "https://github.com/omacom/omarchy-pkgs/pull/2303"
     devicetree_files: ["https://raw.githubusercontent.com/omacom/omarchy-pkgs/f5e47d76/pkgbuilds/linux-omarchy-aarch64/2792-arm64-dts-qcom-Add-the-Samsung-Galaxy-Book4-Edge-15.patch#x1p42100-samsung-galaxy-book4-edge-15.dts"]

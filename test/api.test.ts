@@ -58,6 +58,21 @@ const machine = (token: string) => ({ 'x-machine-token': token });
 const tick = () => new Promise((resolve) => setTimeout(resolve, 5));
 const run = (results: unknown[], extra: Record<string, unknown> = {}) => ({ mode: 'agent', model: YOGA, kernel: '7.3.0-59-omarchy', results, ...extra });
 
+test('identifies the Galaxy Book4 Edge 15 and Surface Pro 12th Edition from installer IDs alone', async () => {
+  const reports = {
+    'samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7': 'samsung-galaxy-book4-edge-15',
+    'microsoft-corporation/surface-pro-13in-12th-ed-snapdragon/60d9e07d': 'microsoft-surface-pro-12th-edition',
+  };
+  for (const [dir, model] of Object.entries(reports)) {
+    const { chids } = JSON.parse(readFileSync(`reports/${dir}/report.json`, 'utf8'));
+    const query = new URLSearchParams();
+    for (const { type, value } of chids) query.append('chid', `${type}:${value}`);
+    const { body } = await call('GET', `/api/match?${query}`);
+    assert.equal(body.model, model, dir);
+    assert.equal(body.by, 'hardware IDs', dir);
+  }
+});
+
 test('says which system each result was seen on, so a result from another distro is not taken for Omarchy', async () => {
   const sent = await call('POST', '/api/runs', { mode: 'quick', model: 'hp-omnibook-x-14-fe', os: 'Ubuntu 25.10', kernel: '7.2.0-18-qcom-x1e', results: [{ check: 'wifi', state: 'works', how: 'measured' }] }, machine('machine-u-'.padEnd(40, 'u')));
   assert.equal(sent.status, 201);
