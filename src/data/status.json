@@ -1,23 +1,23 @@
 {
-  "collected": "2026-12-12T05:31:35.487Z",
+  "collected": "2026-12-16T05:30:12.754Z",
   "stale": [],
-  "linuxNext": "20261211",
+  "linuxNext": "20261215",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.8-8",
+    "kernel": "7.3.8-15",
     "systemd": "262.2-1",
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.12.11.538",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.11.538/omarchy-edge-2026.12.11.538-snapdragon.iso",
-      "kernel": "7.3.8-2-omarchy"
+      "version": "2026.12.15.542",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.15.542/omarchy-edge-2026.12.15.542-snapdragon.iso",
+      "kernel": "7.3.8-14-omarchy"
     },
     "armImage": {
-      "version": "2026.12.11.538",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.11.538/omarchy-edge-2026.12.11.538-aarch64.iso",
-      "kernel": "7.3.8-2-omarchy"
+      "version": "2026.12.15.542",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.15.542/omarchy-edge-2026.12.15.542-aarch64.iso",
+      "kernel": "7.3.8-14-omarchy"
     },
     "channels": [
       {
@@ -2559,7 +2559,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-8",
+        "kernel": "7.3.8-15",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -3674,7 +3674,8 @@
             "qcom/glymur/microsoft/mahua/adspua.jsn",
             "qcom/glymur/microsoft/mahua/cdsp_dtbs.elf",
             "qcom/glymur/microsoft/mahua/qcadsp8480.mbn",
-            "qcom/glymur/microsoft/mahua/qccdsp8480.mbn"
+            "qcom/glymur/microsoft/mahua/qccdsp8480.mbn",
+            "qcom/glymur/microsoft/mahua/qcvss8480-rel0048.mbn"
           ],
           "microsoft-surface-laptop-8-support": [
             "qcom/glymur/GLYMUR-Microsoft-Surface-Laptop-8-tplg.bin"
@@ -3843,9 +3844,9 @@
     "nvidia": 22,
     "nvidiaWorks": 7,
     "nvidiaExpected": 15,
-    "works": 32,
-    "should": 41,
-    "workaround": 6,
+    "works": 33,
+    "should": 39,
+    "workaround": 7,
     "problems": 3,
     "notYet": 6,
     "deviceTree": 84,
@@ -3857,8 +3858,8 @@
     "acpiWanted": 3,
     "machine": {
       "team": 8,
-      "omarchy": 36,
-      "linux": 39,
+      "omarchy": 38,
+      "linux": 37,
       "nobody": 5
     },
     "byPiece": {
@@ -7328,8 +7329,8 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.0-72. There, the installer from a USB stick works.",
-          "checked": "2026-11",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-12. There, the installer from a USB stick works.",
+          "checked": "2026-12",
           "from": "hw-test"
         }
       ],
@@ -7404,8 +7405,8 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.0-72. There, the installer from a USB stick works.",
-              "checked": "2026-11",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-12. There, the installer from a USB stick works.",
+              "checked": "2026-12",
               "from": "hw-test"
             }
           ]
@@ -8165,8 +8166,8 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-2. There, the installer from a USB stick works, and the disk password prompt works.",
-          "checked": "2026-11",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+          "checked": "2026-12",
           "from": "hw-test"
         }
       ],
@@ -8262,8 +8263,8 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-2. There, the installer from a USB stick works, and the disk password prompt works.",
-              "checked": "2026-11",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
               "from": "hw-test"
             }
           ]
@@ -8306,14 +8307,19 @@
               "file": "x1e80100-asus-zenbook-a14-oled.json",
               "state": "merged",
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1e80100-asus-zenbook-a14-oled.json"
+            },
+            {
+              "file": "x1e80100-asus-zenbook-a14-oled.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/132"
             }
           ],
           "outcome": "works",
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-2. There, the installer from a USB stick works, and the disk password prompt works.",
-              "checked": "2026-11",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
               "from": "hw-test"
             }
           ]
@@ -8367,8 +8373,8 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-2. There, the installer from a USB stick works, and the disk password prompt works.",
-              "checked": "2026-11",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
               "from": "hw-test"
             }
           ]
@@ -8400,10 +8406,17 @@
         "https://videocardz.com/newz/asus-launches-first-snapdragon-x2-elite-mini-pc-ascent-qn10-costs-1350"
       ],
       "notes": "Its device tree is Bjorn Andersson's, as posted to linux-arm-msm, and its hardware ID comes from the manufacturer and product name in an owner's boot log. ASUS publishes only a BIOS for it and Windows Update has no driver bundle, so its DSP firmware comes from its own Windows at install. Nobody has booted Omarchy on it yet.",
-      "outcome": "should",
+      "outcome": "works",
       "bootable": "stable",
-      "reports": [],
-      "machine": "linux",
+      "reports": [
+        {
+          "state": "works",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+          "checked": "2026-12",
+          "from": "hw-test"
+        }
+      ],
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "stable",
         "deviceTreePull": null,
@@ -8490,8 +8503,15 @@
               "url": "https://github.com/ubuntu/stubble/pull/116"
             }
           ],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -8635,10 +8655,17 @@
         "https://www.qualcomm.com/snapdragon/laptops-and-tablets/laptop-device-finder/asus-vivobook-s16"
       ],
       "notes": null,
-      "outcome": "should",
-      "bootable": "stable",
-      "reports": [],
-      "machine": "linux",
+      "outcome": "workaround",
+      "bootable": "workaround",
+      "reports": [
+        {
+          "state": "workaround",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick partly works, and the disk password prompt works.",
+          "checked": "2026-12",
+          "from": "hw-test"
+        }
+      ],
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "stable",
         "deviceTreePull": null,
@@ -8702,8 +8729,15 @@
           ],
           "ids": [],
           "stubble": [],
-          "outcome": "should",
-          "reports": []
+          "outcome": "workaround",
+          "reports": [
+            {
+              "state": "workaround",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick partly works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -8871,7 +8905,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -8966,7 +9000,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-29. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -10644,9 +10678,9 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner has Omarchy running on it, going by the 11 checks written up from it. There, the installer from a USB stick works.",
-          "checked": "2026-11",
-          "from": "findings"
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+          "checked": "2026-12",
+          "from": "hw-test"
         }
       ],
       "machine": "omarchy",
@@ -10720,9 +10754,9 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner has Omarchy running on it, going by the 11 checks written up from it. There, the installer from a USB stick works.",
-              "checked": "2026-11",
-              "from": "findings"
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
             }
           ]
         },
@@ -10756,9 +10790,9 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner has Omarchy running on it, going by the 11 checks written up from it. There, the installer from a USB stick works.",
-              "checked": "2026-11",
-              "from": "findings"
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
             }
           ]
         }
@@ -14062,7 +14096,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-34. There, the installer from a USB stick works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -14169,7 +14203,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-34. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -14220,7 +14254,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-34. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -17992,9 +18026,9 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner has Omarchy running on it, going by the 9 checks written up from it.",
-          "checked": "2026-11",
-          "from": "findings"
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
+          "checked": "2026-12",
+          "from": "hw-test"
         }
       ],
       "machine": "omarchy",
@@ -18106,9 +18140,9 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner has Omarchy running on it, going by the 9 checks written up from it.",
-              "checked": "2026-11",
-              "from": "findings"
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
+              "checked": "2026-12",
+              "from": "hw-test"
             }
           ]
         }
@@ -21297,7 +21331,9 @@
       "hp-omnibook-x-14-kr1xxx",
       "lenovo-thinkcentre-neo-50q-qc",
       "samsung-galaxy-book4-edge-16-np960xmb",
-      "samsung-galaxy-book6-edge-16"
+      "samsung-galaxy-book6-edge-16",
+      "hardware-reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon",
+      "hardware-reports/asus/vivobook-s16-s3607na"
     ]
   }
 }
