@@ -730,7 +730,8 @@ const (
 	DragonMsft   = "arm-dragon-msft"   // Snapdragon machines that came with Windows
 	DragonGoogle = "arm-dragon-google" // Snapdragon Chromebooks and Googlebooks
 	Nvidia       = "arm-nvidia"
-	Apple        = "arm-apple" // the Omarchy Mac team's
+	Apple        = "arm-apple"    // the Omarchy Mac team's
+	Rockchip     = "arm-rockchip" // Rockchip boards that boot from a device tree
 )
 
 // Platform names the kind of ARM machine this is, as Omarchy sorts them. It is "qualcomm", "n1x",
@@ -751,6 +752,8 @@ func Platform(sys machine.System) string {
 			return "gb10"
 		case "aarch64-apple":
 			return "apple"
+		case "aarch64-rockchip":
+			return "rockchip"
 		}
 	}
 	has := compatible(sys)
@@ -760,6 +763,9 @@ func Platform(sys machine.System) string {
 		return "apple"
 	case has("qcom"):
 		return "qualcomm"
+	}
+	if RockchipSoc(sys) != "" || has("rockchip") {
+		return "rockchip"
 	}
 	if id, _, found := nvidiaCard(sys); found {
 		switch id {
@@ -780,6 +786,28 @@ func Platform(sys machine.System) string {
 		return "qualcomm"
 	}
 	return ""
+}
+
+// RockchipSoc names the Rockchip SoC a device tree describes, "rk3576" or "rk3588",
+// from the device tree's compatible strings. It returns "" on other machines.
+func RockchipSoc(sys machine.System) string {
+	for _, name := range strings.Split(sys.ReadAll("/proc/device-tree/compatible"), "\n") {
+		name = strings.TrimSpace(name)
+		for _, soc := range []string{"rk3576", "rk3588", "rk3588s"} {
+			if strings.HasPrefix(name, "rockchip,"+soc) {
+				if soc == "rk3588s" {
+					return "rk3588"
+				}
+				return soc
+			}
+		}
+	}
+	return ""
+}
+
+// DeviceTreeModel returns the board model string from /proc/device-tree/model, or "".
+func DeviceTreeModel(sys machine.System) string {
+	return strings.TrimSpace(sys.Read("/proc/device-tree/model"))
 }
 
 // compatible says whether the device tree the machine started with names a maker.
@@ -809,6 +837,8 @@ func Family(sys machine.System) string {
 			return DragonGoogle
 		}
 		return DragonMsft
+	case "rockchip":
+		return Rockchip
 	}
 	return ""
 }
