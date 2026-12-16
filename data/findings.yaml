@@ -7428,6 +7428,8 @@ models:
         checked: 2026-12
   microsoft-surface-pro-12in-1st-edition:
     links:
+      - title: "Live USB with extra boot options on 7.3.6-47. Touch, speaker and microphone tones, 5 Gb/s USB and 1080p DisplayPort at 144 Hz worked. Wi-Fi, the compute DSP, TPM, camera and hardware decoding failed their checks."
+        url: https://arewearmyet.com/api/runs/RUN-XKDJPTMCDZ
       - title: "linux-surface issue on installing on the Surface Pro 12-inch"
         url: https://github.com/linux-surface/linux-surface/issues/1962
     checks:
@@ -7478,7 +7480,7 @@ models:
         quote: "Currently supported: - UFS - Touchscreen - Pen"
       wifi:
         state: works
-        note: The commit that added its device tree, tested on model 2110, lists Wi-Fi as supported.
+        note: The commit that added its device tree, tested on model 2110, lists Wi-Fi as supported. RUN-XKDJPTMCDZ found no Wi-Fi interface in a live session with extra boot options. An installed-system retest is needed.
         version: "7.3"
         checked: 2026-07
         source: https://github.com/torvalds/linux/commit/447f8053b184
@@ -7586,7 +7588,7 @@ models:
         quote: "Not currently supported: - Accelerometer - Front, Back and IR cameras - IRIS video decoder"
       cdsp:
         state: works
-        note: The commit that added its device tree, tested on model 2110, lists the compute DSP as supported.
+        note: The commit that added its device tree, tested on model 2110, lists the compute DSP as supported. RUN-XKDJPTMCDZ reported the compute DSP offline in the live session while the audio DSP was running.
         version: "7.3"
         checked: 2026-07
         source: https://github.com/torvalds/linux/commit/447f8053b184
