@@ -653,6 +653,8 @@ test('redirects /add-model to Models Discussions with allowlisted form params', 
 test("matches the installer's hardware reports without a model name or device tree", async () => {
   // Each report has a list of IDs in decreasing specificity. The last IDs often match other models.
   const examples = {
+    'asus/vivobook-s16-s3607na/0bbe273e': 'asus-vivobook-s16-s3607na',
+    'microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon/191a6471': 'microsoft-surface-pro-12th-edition',
     'dell-inc/inspiron-14-5441/a1c78b83': 'dell-inspiron-14-5441',
     'samsung-electronics-co-ltd/galaxy-book-go-lte/4338fec4': 'samsung-galaxy-book-go',
     'microsoft-corporation/microsoft-surface-pro-11th-edition/de0f362c': 'microsoft-surface-pro-11',

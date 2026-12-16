@@ -3854,7 +3854,7 @@
     "firmware": 72,
     "googlebooks": 2,
     "chromebooks": 10,
-    "acpi": 51,
+    "acpi": 52,
     "acpiWanted": 3,
     "machine": {
       "team": 8,
@@ -8700,9 +8700,10 @@
         "firmwareUpstream": "missing",
         "firmwareUpstreamMissing": [],
         "firmwareFolders": [],
-        "acpi": "firmware",
+        "acpi": "collected",
         "acpiUrls": [
-          "https://github.com/birkskyum/arewearmyet/tree/main/acpi/firmware/asus-vivobook-s16-s3607na"
+          "https://github.com/birkskyum/arewearmyet/tree/main/acpi/firmware/asus-vivobook-s16-s3607na",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/85"
         ]
       },
       "variants": [
@@ -9034,7 +9035,7 @@
         "https://www.notebookcheck.net/Dell-Inspiron-14-5441-now-available-for-899-with-new-Snapdragon-X-Plus-X1P-42-100-SoC.883655.0.html",
         "https://dl.dell.com/content/manual20917790-inspiron-14-5441-owner-s-manual.pdf"
       ],
-      "notes": "The X1P-42-100 has two reported boards. Omarchy carries hardware IDs for 0DGG6Y (CSW143D panel). The 0DM3W1 report has an LGD07a6 panel and different board IDs. Both share the 0C84 SKU with the X1P-64-100.",
+      "notes": "Omarchy carries hardware IDs for both reported X1P-42-100 boards, 0DGG6Y (CSW143D panel) and 0DM3W1 (LGD07a6 panel). Both share the 0C84 SKU with the X1P-64-100.",
       "outcome": "problems",
       "bootable": "problems",
       "reports": [
@@ -16630,6 +16631,7 @@
         "acpi": "collected",
         "acpiUrls": [
           "https://github.com/turbineBMW/omarchy-hardware-reports/pull/69",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/87",
           "https://github.com/birkskyum/arewearmyet/tree/main/acpi/firmware/microsoft-surface-pro-12th-edition"
         ]
       },
@@ -21331,9 +21333,7 @@
       "hp-omnibook-x-14-kr1xxx",
       "lenovo-thinkcentre-neo-50q-qc",
       "samsung-galaxy-book4-edge-16-np960xmb",
-      "samsung-galaxy-book6-edge-16",
-      "hardware-reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon",
-      "hardware-reports/asus/vivobook-s16-s3607na"
+      "samsung-galaxy-book6-edge-16"
     ]
   }
 }

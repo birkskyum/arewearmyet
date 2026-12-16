@@ -1292,6 +1292,8 @@ models:
         url: https://arewearmyet.com/api/runs/RUN-A75YY2Q8P2
       - title: HDMI retest
         url: https://arewearmyet.com/api/runs/RUN-DYG5JKGMXW
+      - title: Microphone retest on 7.3.8-15
+        url: https://arewearmyet.com/api/runs/RUN-63RAMH4RYT
       - title: Camera and video decoder on a modified device tree
         url: https://github.com/birkskyum/arewearmyet/blob/main/data/device-trees/asus-vivobook-14-x1407qa/owner-deseret-engineer/CHANGES.md
     checks:
@@ -1316,7 +1318,7 @@ models:
       battery: { state: works, checked: 2026-12 }
       lid: { state: works, checked: 2026-12 }
       camera: { state: broken, note: "The stock kernel exposed no camera in RUN-A75YY2Q8P2. Another owner captured frames with a modified device tree. The camera ISP and OV02C10 sensor block is still commented out in the shared Vivobook 16/14 device tree.", version: "7.3.6-42", checked: 2026-12, source: "https://github.com/birkskyum/arewearmyet/discussions/36", basis: omarchy, where: "Omarchy on 7.3.0-72 (RUN-TJBK9FKXN4) and 7.3.6-42 (RUN-A75YY2Q8P2)", quote: "Actually cam and mic are not working" }
-      microphones: { state: broken, note: "RUN-TJBK9FKXN4 and RUN-A75YY2Q8P2 both recorded silence at -100 dB. A separate report points to MIC BIAS3 for the two digital microphones. This still needs confirmation on a stock installation.", version: "7.3.6-42", checked: 2026-12, source: "https://github.com/birkskyum/arewearmyet/discussions/36", basis: omarchy, where: "Omarchy on 7.3.0-72 (RUN-TJBK9FKXN4) and 7.3.6-42 (RUN-A75YY2Q8P2)", quote: "Actually cam and mic are not working" }
+      microphones: { state: broken, note: "RUN-TJBK9FKXN4 and RUN-A75YY2Q8P2 both recorded silence at -100 dB. In RUN-63RAMH4RYT the owner marked the microphone as working, but the recording still measured -100 dB at full input volume. Clear speech from the built-in microphones still needs confirmation.", version: "7.3.6-42", checked: 2026-12, source: "https://github.com/birkskyum/arewearmyet/discussions/36", basis: omarchy, where: "Omarchy on 7.3.0-72 (RUN-TJBK9FKXN4) and 7.3.6-42 (RUN-A75YY2Q8P2)", quote: "Actually cam and mic are not working" }
       fans: { state: partial, note: "RUN-A75YY2Q8P2 saw 43 temperature sensors and a rise from 29 to 70 °C. No fan speed reading was available. The owner reports the fans run at a constant speed even under load and never go silent.", version: "7.3.6-42", checked: 2026-12, source: "https://github.com/birkskyum/arewearmyet/discussions/36", basis: omarchy, where: "Omarchy on 7.3.0-72 (RUN-TJBK9FKXN4) and 7.3.6-42 (RUN-A75YY2Q8P2)", quote: "The only annoying this is that fans are constantly running at the same(?) speed even under load, they never go full silent." }
   asus-vivobook-16-x1607qa:
     links:
@@ -2760,10 +2762,14 @@ models:
         url: https://github.com/turbineBMW/omarchy-hardware-reports/issues/82
       - title: Hardware report identifying the 0DM3W1 board
         url: https://github.com/turbineBMW/omarchy-hardware-reports/pull/83
+      - title: Hardware IDs for all three reported boards
+        url: https://github.com/omacom/omarchy-pkgs/pull/5560
+      - title: Keyboard and touchpad on a modified X1P-42-100 device tree
+        url: https://arewearmyet.com/api/notes/NOTE-Q6A2GAKCTD
     checks:
       installer:
         state: broken
-        note: The X1P-42-100 restarted before the installer on 4.6.0, 4.6.1 and edge. The attached report identifies board 0DM3W1, which has no match in the two packaged 5441 hardware ID files. The X1P-64-100 also restarted on a November edge image.
+        note: The X1P-42-100 restarted before the installer on 4.6.0, 4.6.1 and edge. The 0DM3W1 board in the report was missing from the packaged hardware IDs. Edge added the IDs in linux-omarchy-dtbs 7.3-163. A stock installer retest on that board is still needed. The X1P-64-100 also restarted on a November edge image.
         version: Omarchy 4.6.1 and edge 2026.12.08.535
         checked: 2026-12
         source: https://github.com/turbineBMW/omarchy-hardware-reports/issues/82

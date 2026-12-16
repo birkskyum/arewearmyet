@@ -607,7 +607,7 @@ models:
     devicetree_files:
       - "https://raw.githubusercontent.com/omacom/omarchy-pkgs/8bfbfd75/pkgbuilds/linux-omarchy-dtbs/0014-arm64-dts-qcom-Add-the-ASUS-Vivobook-S16-S360.patch#glymur-asus-vivobook-s16-s3607na.dts"
     model_numbers: ["S3607NA"]
-    acpi: ["firmware/asus-vivobook-s16-s3607na"]
+    acpi: ["firmware/asus-vivobook-s16-s3607na", "hardware-reports/asus/vivobook-s16-s3607na"]
     sources:
       - https://www.asus.com/laptops/for-home/vivobook/asus-vivobook-s16-s3607q/techspec/
       - https://www.qualcomm.com/snapdragon/laptops-and-tablets/laptop-device-finder/asus-vivobook-s16
@@ -657,7 +657,7 @@ models:
       - { chip: "X1P-42-100", compatible: "dell,purwa-inspiron-14-plus-5441" }
       - { chip: "X1P-64-100", compatible: "dell,inspiron-14-plus-5441" }
     acpi: ["dell-inspiron-14-5441-x1p-42-100", "dell-inspron-14-5441-x1p-64-100", "hardware-reports/dell-inc/inspiron-14-5441"]
-    notes: "The X1P-42-100 has two reported boards. Omarchy carries hardware IDs for 0DGG6Y (CSW143D panel). The 0DM3W1 report has an LGD07a6 panel and different board IDs. Both share the 0C84 SKU with the X1P-64-100."
+    notes: "Omarchy carries hardware IDs for both reported X1P-42-100 boards, 0DGG6Y (CSW143D panel) and 0DM3W1 (LGD07a6 panel). Both share the 0C84 SKU with the X1P-64-100."
     devicetree_posted: "https://patchwork.kernel.org/project/linux-arm-msm/patch/20260508050828.7442-1-adamszyma@wp.pl/"
     ids_collected: "https://github.com/aarch64-laptops/build/pull/170#issuecomment-6676285882"
     sources:
@@ -1781,7 +1781,7 @@ models:
     devicetree_files:
       - "https://raw.githubusercontent.com/omacom/omarchy-pkgs/100e338e/pkgbuilds/linux-omarchy-dtbs/0020-arm64-dts-qcom-Add-the-Microsoft-Surface-Pro-.patch#mahua-microsoft-surface-pro-12th-edition.dts"
     model_numbers: ["2076", "2140", "2085", "2141"]
-    acpi: ["hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon", "firmware/microsoft-surface-pro-12th-edition"]
+    acpi: ["hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon", "hardware-reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon", "firmware/microsoft-surface-pro-12th-edition"]
     reports:
       - { state: "works", note: "Installs cleanly from USB and boots to the desktop with Secure Boot enabled on stock Omarchy 7.3.6-50-omarchy, linux-omarchy-dtbs 7.3-145, linux-omarchy-efi-signed 7.3-18, and microsoft-surface-pro-12th-edition-support 1-6: LCD display, Adreno X2-45 GPU, Iris hardware video decode, WCN7850 Wi-Fi 7 and Bluetooth, Dolby-protected WSA8845 speakers and microphones, front IMX681 C-PHY and rear OV13858 cameras with privacy LEDs, Surface Pro Keyboard, touchpad, touchscreen/pen, deep sleep, and SPSS TPM 2.0 all work (RUN-P567SGWQTY, RUN-8ZA2SGVYQY, RUN-FMM6RKKGXE, RUN-BN8JSNBWKK).", checked: "2026-12" }
     sources:
