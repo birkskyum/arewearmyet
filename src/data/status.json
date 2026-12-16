@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-16T05:30:12.754Z",
+  "collected": "2026-12-16T22:12:16.566Z",
   "stale": [],
   "linuxNext": "20261215",
   "firmwareRelease": "20261124",
@@ -3854,7 +3854,7 @@
     "firmware": 72,
     "googlebooks": 2,
     "chromebooks": 10,
-    "acpi": 50,
+    "acpi": 51,
     "acpiWanted": 4,
     "machine": {
       "team": 8,
@@ -9083,7 +9083,8 @@
         "acpiUrls": [
           "https://github.com/aarch64-laptops/build/tree/HEAD/misc/dell-inspiron-14-5441-x1p-42-100",
           "https://github.com/aarch64-laptops/build/tree/HEAD/misc/dell-inspron-14-5441-x1p-64-100",
-          "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/dell-inc/inspiron-14-5441"
+          "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/dell-inc/inspiron-14-5441",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/83"
         ]
       },
       "variants": [
@@ -15884,7 +15885,8 @@
         "acpiUrls": [
           "https://github.com/aarch64-laptops/build/tree/HEAD/misc/microsoft-surface-pro-11",
           "https://github.com/linux-surface/acpidumps/tree/HEAD/surface_pro_11_qcom",
-          "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/microsoft-corporation/microsoft-surface-pro-11th-edition"
+          "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/microsoft-corporation/microsoft-surface-pro-11th-edition",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/79"
         ]
       },
       "variants": [
@@ -16605,6 +16607,7 @@
         "firmwareFolders": [],
         "acpi": "collected",
         "acpiUrls": [
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/89",
           "https://github.com/turbineBMW/omarchy-hardware-reports/pull/69",
           "https://github.com/birkskyum/arewearmyet/tree/main/acpi/firmware/microsoft-surface-pro-12th-edition"
         ]
@@ -17253,8 +17256,10 @@
         "firmwareUpstream": "missing",
         "firmwareUpstreamMissing": [],
         "firmwareFolders": [],
-        "acpi": "missing",
-        "acpiUrls": []
+        "acpi": "collected",
+        "acpiUrls": [
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/90"
+        ]
       },
       "variants": [
         {

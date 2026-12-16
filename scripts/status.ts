@@ -379,7 +379,8 @@ const rows = models.map((model) => {
   const omarchyFw = omarchyFirmware(fwFiles, download);
   const firmwareUpstream = upstreamFirmware(fwFiles, model.firmware_posted);
   firmware.forEach((folder) => used.firmware.add(folder.path));
-  const acpi = (model.acpi ?? []).map((folder) => acpiDumps.find((dump) => dump.folder === folder)).filter(Boolean) as typeof acpiDumps;
+  // Separate owners can submit the same model. Preserve the merged folder and every pending report.
+  const acpi = (model.acpi ?? []).flatMap((folder) => acpiDumps.filter((dump) => dump.folder === folder));
   acpi.forEach((dump) => used.acpi.add(dump.folder));
 
   const dts = variants.map((v) => v.deviceTree).filter(Boolean) as NonNullable<(typeof variants)[number]['deviceTree']>[];
@@ -458,7 +459,7 @@ const rows = models.map((model) => {
       firmwareUpstreamMissing: firmwareUpstream.missing,
       firmwareFolders: firmware.map((folder) => folder.path),
       acpi: acpi.some((dump) => !dump.folder.startsWith('firmware/')) ? 'collected' : acpi.length ? 'firmware' : 'missing',
-      acpiUrls: acpi.map((dump) => dump.url),
+      acpiUrls: [...new Set(acpi.map((dump) => dump.url))],
     },
     variants,
     boot: model.boot ?? 'uefi',
