@@ -72,7 +72,7 @@ func (h *headphones) keys() string {
 	switch h.phase {
 	case "socket":
 		return choiceKeys
-	case "intro":
+	case "intro", "play-error":
 		return "Enter once they're plugged in · s if you have none at hand · a if it has no headphone jack"
 	case "playing":
 		return "Playing…"
@@ -101,7 +101,14 @@ func (h *headphones) play() tea.Cmd {
 func (h *headphones) update(msg tea.Msg) tea.Cmd {
 	switch msg := msg.(type) {
 	case playedMsg:
-		h.phase = "ask"
+		if h.phase != "playing" {
+			return nil
+		}
+		if msg.err != nil {
+			h.phase = "play-error"
+		} else {
+			h.phase = "ask"
+		}
 	case tea.KeyPressMsg:
 		switch h.phase {
 		case "socket":
@@ -112,7 +119,7 @@ func (h *headphones) update(msg tea.Msg) tea.Cmd {
 			case 1:
 				h.phase = "intro"
 			}
-		case "intro":
+		case "intro", "play-error":
 			switch msg.String() {
 			case "enter", "space":
 				return h.play()
@@ -159,6 +166,8 @@ func (h *headphones) view(width, height int) string {
 	switch h.phase {
 	case "socket":
 		return wrap("Now the headphone jack. Linux offers no headphone output on this computer, as on laptops that have only USB-C ports. USB-C headphones and adapters are sound cards of their own and are not this test.", width) + "\n\n" + h.socket.view(width)
+	case "play-error":
+		return wrap(audioRetry, width)
 	case "intro":
 		return wrap("Now wired headphones on the 3.5 mm jack. Plug in wired headphones (3-ring TRS plug, without a microphone) and press Enter. A short tone plays on the left, then on the right. If you only have a headset with a microphone, press s to skip to the headset test. USB-C headphones and adapters are sound cards of their own and are not this test.", width)
 	case "playing":

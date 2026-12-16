@@ -120,11 +120,11 @@ func (h *headset) keys() string {
 	switch h.phase {
 	case "socket", "ask", "mic-missing", "mic-ask":
 		return choiceKeys
-	case "intro":
+	case "intro", "play-error":
 		return "Enter once it's plugged in · s if you have no wired headset at hand · a if it has no headphone jack"
 	case "playing":
 		return "Playing…"
-	case "mic-intro":
+	case "mic-intro", "mic-error":
 		return "Enter to record headset mic · s to skip the headset test"
 	case "mic-recording":
 		return "Recording…"
@@ -177,39 +177,11 @@ func (h *headset) playbackPrefix() string {
 func (h *headset) recordMic() tea.Cmd {
 	recording, err := recordAudio(filepath.Join(h.dir, "headset-mic.wav"))
 	if err != nil {
-		note := h.playbackPrefix() + ", and headset microphone recording did not start."
-		if h.playback == "works" {
-			note = "Headset playback works, but headset microphone recording did not start."
-		}
-		h.run.Set("headset", report.Partial, report.Owner, h.joinEvidence("headset microphone recording didn't start ("+err.Error()+")"), note)
-		h.over = true
+		h.phase = "mic-error"
 		return nil
 	}
 	h.recording, h.began, h.phase, h.level = recording, time.Now(), "mic-recording", 0
-	return h.tickMic()
-}
-
-type headsetRecErrMsg struct{ err error }
-
-func (h *headset) tickMic() tea.Cmd {
-	rec := h.recording
-	began := h.began
-	return tea.Tick(100*time.Millisecond, func(time.Time) tea.Msg {
-		if rec == nil {
-			return nil
-		}
-		if err := rec.EarlyError(); err != nil {
-			return headsetRecErrMsg{err: err}
-		}
-		if time.Since(began) >= recordFor {
-			return recordedMsg{samples: audio.Samples(rec.Stop())}
-		}
-		samples := audio.Samples(rec.SoFar())
-		if len(samples) > audio.Rate/5 {
-			samples = samples[len(samples)-audio.Rate/5:]
-		}
-		return meterMsg{level: audio.Level(samples)}
-	})
+	return tickRecording(h.recording, h.began)
 }
 
 func (h *headset) micSilent() bool { return audio.Decibels(h.loudest) < silentBelow }
@@ -262,17 +234,20 @@ func (h *headset) update(msg tea.Msg) tea.Cmd {
 	case meterMsg:
 		if h.phase == "mic-recording" {
 			h.level = msg.level
-			return h.tickMic()
+			return tickRecording(h.recording, h.began)
 		}
-	case headsetRecErrMsg:
+	case recordingErrorMsg:
 		if h.phase == "mic-recording" {
 			h.recording = nil
-			h.run.Set("headset", report.Partial, report.Owner, h.joinEvidence("headset microphone recording failed ("+msg.err.Error()+")"), h.combineNote("headset microphone recording failed."))
-			h.over = true
+			h.phase = "mic-error"
 		}
 	case recordedMsg:
 		if h.phase == "mic-recording" {
 			h.recording = nil
+			if len(msg.samples) < audio.Rate/5 {
+				h.phase = "mic-error"
+				return nil
+			}
 			h.loudest = audio.Loudest(msg.samples)
 			boosted, gain := audio.Boost(msg.samples)
 			h.gain = gain
@@ -283,9 +258,9 @@ func (h *headset) update(msg tea.Msg) tea.Cmd {
 					h.input += ", muted"
 				}
 			}
-			question := "That was your headset microphone recording. Is your voice clear?"
+			question := "Was your voice clear and coming from the headset microphone?"
 			if gain >= 1.5 {
-				question = fmt.Sprintf("That was your headset microphone recording, played %.0f times louder than it was recorded. Is your voice clear?", gain)
+				question = fmt.Sprintf("Playback was amplified %.0f times. Was your voice clear and coming from the headset microphone?", gain)
 			}
 			h.micAsk = choice{
 				question: question,
@@ -296,6 +271,9 @@ func (h *headset) update(msg tea.Msg) tea.Cmd {
 					"Record again",
 				},
 			}
+			if h.micSilent() {
+				h.micAsk = silentRecording()
+			}
 			h.phase = "mic-playing"
 			file := filepath.Join(h.dir, "headset-mic-played.wav")
 			if err := os.WriteFile(file, audio.WAV(boosted, 1), 0o600); err != nil {
@@ -305,9 +283,17 @@ func (h *headset) update(msg tea.Msg) tea.Cmd {
 		}
 	case playedMsg:
 		if h.phase == "mic-playing" {
-			h.phase = "mic-ask"
+			if msg.err != nil {
+				h.phase = "mic-error"
+			} else {
+				h.phase = "mic-ask"
+			}
 		} else if h.phase == "playing" {
-			h.phase = "ask"
+			if msg.err != nil {
+				h.phase = "play-error"
+			} else {
+				h.phase = "ask"
+			}
 		}
 	case tea.KeyPressMsg:
 		switch h.phase {
@@ -319,7 +305,7 @@ func (h *headset) update(msg tea.Msg) tea.Cmd {
 			case 1:
 				h.phase = "intro"
 			}
-		case "intro":
+		case "intro", "play-error":
 			switch msg.String() {
 			case "enter", "space":
 				return h.play()
@@ -363,7 +349,7 @@ func (h *headset) update(msg tea.Msg) tea.Cmd {
 			case 3:
 				h.over = true
 			}
-		case "mic-intro":
+		case "mic-intro", "mic-error":
 			switch msg.String() {
 			case "enter", "space":
 				return h.recordMic()
@@ -372,7 +358,20 @@ func (h *headset) update(msg tea.Msg) tea.Cmd {
 			}
 		case "mic-ask":
 			ev := h.joinEvidence(h.micMeasured())
-			switch h.micAsk.update(msg) {
+			answer := h.micAsk.update(msg)
+			if h.micSilent() {
+				switch answer {
+				case 0:
+					h.probeMic()
+				case 1:
+					h.over = true
+				case 2:
+					h.run.Set("headset", report.Partial, report.Owner, ev, h.combineNote("the headset microphone did not record a voice."))
+					h.over = true
+				}
+				return nil
+			}
+			switch answer {
 			case 0:
 				switch {
 				case h.micState.Known && !h.micState.Offered:
@@ -407,6 +406,10 @@ func (h *headset) view(width, height int) string {
 	switch h.phase {
 	case "socket":
 		return wrap("Now a wired headset on the 3.5 mm jack. Linux offers no headphone output on this computer, as on laptops that have only USB-C ports. USB-C and Bluetooth headsets are sound cards of their own and are not this test.", width) + "\n\n" + h.socket.view(width)
+	case "play-error":
+		return wrap(audioRetry, width)
+	case "mic-error":
+		return wrap("The microphone test could not record or play back the audio. Press Enter to retry or s to skip.", width)
 	case "intro":
 		return wrap("Now a wired headset on the 3.5 mm jack (a 4-ring TRRS plug with a built-in microphone). Plug in your wired headset and press Enter. First a short tone plays on the left, then on the right, and then the headset microphone is tested. USB-C and Bluetooth headsets are sound cards of their own and are not this test.", width)
 	case "playing":

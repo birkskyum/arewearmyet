@@ -840,3 +840,27 @@ func TestInstallHintMatchesDistroPackageManager(t *testing.T) {
 		}
 	}
 }
+
+func TestRecorderExitCanBeObservedByCleanupAndMeter(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "pw-record"), []byte("#!/bin/sh\nexit 1\n"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", dir)
+	r, err := Record(filepath.Join(dir, "test.wav"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case <-r.done:
+	case <-time.After(3 * time.Second):
+		t.Fatal("fixture did not exit")
+	}
+	if r.EarlyError() == nil {
+		t.Fatal("lost early recorder failure")
+	}
+	r.Stop()
+	if r.EarlyError() == nil {
+		t.Fatal("cleanup consumed the recorder's exit status")
+	}
+}

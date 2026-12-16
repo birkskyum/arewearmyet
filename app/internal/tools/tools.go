@@ -171,28 +171,31 @@ func Play(file string, limit time.Duration) error {
 type Recording struct {
 	File    string
 	command *exec.Cmd
-	done    chan error
+	done    chan struct{}
+	err     error
 	stderr  bytes.Buffer
 }
 
 // Record starts recording the default microphone to a mono WAV file.
 func Record(file string) (*Recording, error) {
 	command := exec.Command("pw-record", "--rate", "48000", "--channels", "1", "--format", "s16", file)
-	recording := &Recording{File: file, command: command, done: make(chan error, 1)}
+	recording := &Recording{File: file, command: command, done: make(chan struct{})}
 	command.Stderr = &recording.stderr
 	if err := command.Start(); err != nil {
 		return nil, err
 	}
-	go func() { recording.done <- command.Wait() }()
+	go func() {
+		recording.err = command.Wait()
+		close(recording.done)
+	}()
 	return recording, nil
 }
 
 // EarlyError reports whether the recorder exited prematurely with an error before Stop was called.
 func (r *Recording) EarlyError() error {
 	select {
-	case err := <-r.done:
-		// Put the error back so a later Stop doesn't block waiting for done.
-		r.done <- err
+	case <-r.done:
+		err := r.err
 		if err != nil {
 			if msg := strings.TrimSpace(r.stderr.String()); msg != "" {
 				return fmt.Errorf("%v: %s", err, lastLine(msg))

@@ -1336,6 +1336,7 @@ func TestHeadphonesAskForTheSocketWhereNoOutputIsOffered(t *testing.T) {
 	if jack.done() || jack.phase != "intro" {
 		t.Fatalf("with a socket the tone test should follow, at %q", jack.phase)
 	}
+	jack.update(press(tea.KeyEnter))
 	jack.update(playedMsg{})
 	jack.update(press('4'))
 	if result, _ := run.Get("headphones"); result.State != report.Broken || result.Evidence != noOutput {
@@ -1356,6 +1357,7 @@ func TestHeadphonesAskOnlyAfterPlaying(t *testing.T) {
 	if jack.done() || jack.phase != "intro" {
 		t.Fatal("an answer was taken before anything played")
 	}
+	jack.update(press(tea.KeyEnter))
 	jack.update(playedMsg{})
 	jack.update(press('4'))
 	if result, _ := run.Get("headphones"); !jack.done() || result.State != report.Broken || result.Note != "With headphones plugged in, the sound stays on the speakers." {
@@ -1372,6 +1374,7 @@ func TestHeadphonesSwappedChannels(t *testing.T) {
 	// Swapped L/R channels with TRS headphones records partial immediately, leaving headset untested
 	run := &report.Run{}
 	jack := newHeadphones(run, t.TempDir())
+	jack.update(press(tea.KeyEnter))
 	jack.update(playedMsg{})
 	jack.update(press('2'))
 	if result, _ := run.Get("headphones"); !jack.done() || result.State != report.Partial || !strings.Contains(result.Note, "swapped") {
@@ -1402,7 +1405,7 @@ func TestHeadsetSeparatePlaybackAndMicDetection(t *testing.T) {
 		t.Fatalf("expected mic-intro when headset mic is available, got %q", hs.phase)
 	}
 	hs.phase = "mic-recording"
-	hs.update(recordedMsg{samples: []int16{8000, -8000, 8000, -8000}})
+	hs.update(recordedMsg{samples: speech(8000)})
 	hs.update(playedMsg{})
 	if hs.phase != "mic-ask" {
 		t.Fatalf("expected mic-ask, got %q", hs.phase)
@@ -1491,7 +1494,7 @@ func TestHeadsetSeparatePlaybackAndMicDetection(t *testing.T) {
 		t.Fatalf("expected mic-intro on try-anyway, got %q", hs.phase)
 	}
 	hs.phase = "mic-recording"
-	hs.update(recordedMsg{samples: []int16{8000, -8000, 8000, -8000}})
+	hs.update(recordedMsg{samples: speech(8000)})
 	hs.update(playedMsg{})
 	hs.update(press('1'))
 	if result, _ := run.Get("headset"); !hs.done() || result.State != report.Partial || !strings.Contains(result.Evidence, noHeadsetMic) {
@@ -1714,6 +1717,7 @@ func TestMicrophoneLevelIsMeasuredSoQuietIsNotBlamedOnTheSpeakers(t *testing.T) 
 	record := func(level float64) (*microphones, *report.Run) {
 		run := &report.Run{}
 		m := newMicrophones(run, t.TempDir())
+		m.phase = "recording"
 		m.update(recordedMsg{samples: speech(level)})
 		m.update(playedMsg{})
 		return m, run
@@ -2254,6 +2258,111 @@ func TestRebootWithHDMIStepOpen(t *testing.T) {
 		}
 		if found && (hdmi.How != report.Owner || hdmi.State != report.Broken) {
 			t.Fatalf("HDMI: %+v", hdmi)
+		}
+	}
+}
+
+func TestSilentRecordingsRequireAnExplicitAnswer(t *testing.T) {
+	for _, samples := range [][]int16{speech(0), speech(8)} {
+		for _, answer := range []rune{tea.KeyEnter, '2', '3'} {
+			run := &report.Run{}
+			mic := newMicrophones(run, t.TempDir())
+			mic.phase = "recording"
+			mic.update(recordedMsg{samples: samples})
+			mic.update(playedMsg{})
+			mic.update(press(answer))
+			hs := newHeadset(run, t.TempDir())
+			hs.phase, hs.playback = "mic-recording", "works"
+			hs.update(recordedMsg{samples: samples})
+			hs.update(playedMsg{})
+			hs.update(press(answer))
+			if answer == '3' {
+				if run.State("microphones") != report.Broken || run.State("headset") != report.Partial {
+					t.Fatalf("confirmed silence: %+v", run.Results)
+				}
+			} else if len(run.Results) != 0 || mic.done() != (answer == '2') || hs.done() != (answer == '2') {
+				t.Fatalf("silent answer %v: voice=%s headset=%s results=%+v", answer, mic.phase, hs.phase, run.Results)
+			}
+		}
+	}
+}
+
+func TestMissingSamplesAndFailedPlaybackDoNotRateTheHardware(t *testing.T) {
+	run := &report.Run{}
+	failed := playedMsg{err: fmt.Errorf("no player")}
+	mic := newMicrophones(run, t.TempDir())
+	mic.phase = "recording"
+	mic.update(recordedMsg{})
+	if mic.phase != "record-error" {
+		t.Fatal("accepted empty voice recording")
+	}
+	mic.phase = "recording"
+	mic.update(recordingErrorMsg{})
+	if mic.phase != "record-error" {
+		t.Fatal("ignored early recorder exit")
+	}
+	mic.phase = "playing"
+	mic.update(failed)
+	jack := newHeadphones(run, t.TempDir())
+	jack.update(playedMsg{})
+	if jack.phase == "ask" {
+		t.Fatal("accepted playback from the previous step")
+	}
+	jack.phase = "playing"
+	jack.update(failed)
+	hs := newHeadset(run, t.TempDir())
+	hs.phase = "mic-recording"
+	hs.update(recordedMsg{samples: []int16{1}})
+	if hs.phase != "mic-error" {
+		t.Fatal("accepted truncated headset recording")
+	}
+	hs.phase = "mic-playing"
+	hs.update(failed)
+	tone := newHeadset(run, t.TempDir())
+	tone.phase = "playing"
+	tone.update(failed)
+	for _, s := range []step{mic, jack, hs, tone} {
+		s.update(press('1'))
+		if s.done() {
+			t.Fatalf("%s accepted a rating without playback", s.name())
+		}
+		s.update(press('s'))
+		if !s.done() || len(run.Results) != 0 {
+			t.Fatalf("%s skip: %+v", s.name(), run.Results)
+		}
+	}
+}
+
+func TestSilentVoiceCanBeRetriedWithSpeech(t *testing.T) {
+	run := &report.Run{}
+	mic := newMicrophones(run, t.TempDir())
+	for _, level := range []float64{0, 8000} {
+		mic.phase = "recording"
+		mic.update(recordedMsg{samples: speech(level)})
+		mic.update(playedMsg{})
+		mic.update(press(tea.KeyEnter))
+	}
+	if run.State("microphones") != report.Works {
+		t.Fatalf("retry: %+v", run.Results)
+	}
+}
+
+func TestUnavailableRecorderOffersRetryWithoutRatingEitherMicrophone(t *testing.T) {
+	old := recordAudio
+	t.Cleanup(func() { recordAudio = old })
+	recordAudio = func(string) (*tools.Recording, error) { return nil, fmt.Errorf("recorder unavailable") }
+	run := &report.Run{}
+	mic := newMicrophones(run, t.TempDir())
+	hs := newHeadset(run, t.TempDir())
+	hs.phase = "mic-intro"
+	for _, s := range []step{mic, hs} {
+		s.update(press(tea.KeyEnter))
+		if s.done() || !strings.Contains(s.view(110, 40), "retry") {
+			t.Fatalf("%s did not offer a retry", s.name())
+		}
+		s.update(press('s'))
+		if !s.done() || len(run.Results) != 0 {
+			t.Fatalf("%s skip recorded %+v", s.name(), run.Results)
 		}
 	}
 }
