@@ -1282,6 +1282,8 @@ models:
         quote: 2x USB 4.0 Gen 3 Type-C with support for display / power delivery (data speed up to 40Gbps), SD Express 7.0 card reader
   asus-vivobook-14-x1407qa:
     links:
+      - title: "Headphones and wired headset routing on 7.3.6-29"
+        url: https://arewearmyet.com/api/runs/RUN-XM24EF6JFV
       - title: Owner's discussion (X1407QA)
         url: https://github.com/birkskyum/arewearmyet/discussions/36
       - title: Owner's discussion (X1407QA, second thread)
@@ -1320,6 +1322,24 @@ models:
       camera: { state: broken, note: "The stock kernel exposed no camera in RUN-A75YY2Q8P2. Another owner captured frames with a modified device tree. The camera ISP and OV02C10 sensor block is still commented out in the shared Vivobook 16/14 device tree.", version: "7.3.6-42", checked: 2026-12, source: "https://github.com/birkskyum/arewearmyet/discussions/36", basis: omarchy, where: "Omarchy on 7.3.0-72 (RUN-TJBK9FKXN4) and 7.3.6-42 (RUN-A75YY2Q8P2)", quote: "Actually cam and mic are not working" }
       microphones: { state: broken, note: "RUN-TJBK9FKXN4 and RUN-A75YY2Q8P2 both recorded silence at -100 dB. In RUN-63RAMH4RYT the owner marked the microphone as working, but the recording still measured -100 dB at full input volume. Clear speech from the built-in microphones still needs confirmation.", version: "7.3.6-42", checked: 2026-12, source: "https://github.com/birkskyum/arewearmyet/discussions/36", basis: omarchy, where: "Omarchy on 7.3.0-72 (RUN-TJBK9FKXN4) and 7.3.6-42 (RUN-A75YY2Q8P2)", quote: "Actually cam and mic are not working" }
       fans: { state: partial, note: "RUN-A75YY2Q8P2 saw 43 temperature sensors and a rise from 29 to 70 °C. No fan speed reading was available. The owner reports the fans run at a constant speed even under load and never go silent.", version: "7.3.6-42", checked: 2026-12, source: "https://github.com/birkskyum/arewearmyet/discussions/36", basis: omarchy, where: "Omarchy on 7.3.0-72 (RUN-TJBK9FKXN4) and 7.3.6-42 (RUN-A75YY2Q8P2)", quote: "The only annoying this is that fans are constantly running at the same(?) speed even under load, they never go full silent." }
+      headphones:
+        state: broken
+        note: "Two owners heard sound through the speakers with headphones plugged in (RUN-TJBK9FKXN4 and RUN-XM24EF6JFV)."
+        version: "7.3.6-29"
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-XM24EF6JFV
+        basis: omarchy
+        where: Omarchy 7.3.6-29, 2026-12-07
+        quote: "With headphones plugged in, the sound stays on the speakers."
+      headset:
+        state: broken
+        note: "Plugging in a wired headset did not move playback off the speakers. The microphone port also appeared unavailable."
+        version: "7.3.6-29"
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-XM24EF6JFV
+        basis: omarchy
+        where: Omarchy 7.3.6-29, 2026-12-07
+        quote: "With a headset plugged in, the sound stays on the speakers."
   asus-vivobook-16-x1607qa:
     links:
       - title: Ubuntu concept bug for the ASUS Vivobook 16
@@ -1392,7 +1412,15 @@ models:
         where: kernel list patch (v4) of 14 November 2026, by the tree's author
         quote: "- the ADSP and CDSP remote processors with the ASUS firmware paths"
   asus-vivobook-s14-s3407qa:
+    details: |
+      **Audio depends on the software tested.** Two owners heard silence with `alsa-ucm-conf` releases 6 and 11. Edge added the S3407QA profile in release 13. On the LCD device tree with release 13, the microphones picked up both speakers. The right side measured 7 dB lower at the microphones. The panel, kernel and device tree also differ between runs. A listening and voice test on the affected machines with the new profile would confirm how much this fixes.
     links:
+      - title: "2560×1600 panel and the earlier audio checks on 7.3.0-72"
+        url: https://arewearmyet.com/api/runs/RUN-BGHKHECXAN
+      - title: "LCD speaker and microphone measurements with the S14 audio profile"
+        url: https://arewearmyet.com/api/runs/RUN-WKKJ8B29TH
+      - title: "LCD backlight, digital microphones and the S14 audio profile"
+        url: https://github.com/omacom/omarchy-pkgs/pull/4915
       - title: Omarchy audio, input and USB checks on 7.3.6-47
         url: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
       - title: HDMI at 1920×1080 and 60 Hz on the same kernel
@@ -1402,13 +1430,13 @@ models:
     checks:
       video-decode:
         state: broken
-        note: "The hardware video decoder returned no frames in this run."
-        version: Omarchy 7.3.6-47
+        note: "The H.264 hardware decoder returned no frames on 7.3.6-47 or in the LCD retest on 7.3.8-12."
+        version: "7.3.6-47"
         checked: 2026-12
         source: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
         basis: omarchy
+        where: Omarchy 7.3.6-47, 2026-12-16
         quote: "the hardware decoder gave no frames"
-        where: Vivobook S14 S3407QA, December 2026
       headset:
         state: broken
         note: "The Omarchy owner heard no sound with a wired headset. This result does not establish whether the headset microphone works."
@@ -1420,22 +1448,22 @@ models:
         where: Vivobook S14 S3407QA, December 2026
       display:
         state: works
-        note: On Ubuntu the device tree's author has the OLED screen working.
-        version: Ubuntu
-        checked: 2026-11
-        source: https://github.com/omacom/omarchy-pkgs/pull/2315
-        basis: other-distro
-        where: Ubuntu, by the device tree's author, 2026-11
-        quote: He runs it on Ubuntu with the keyboard, touchpad, OLED panel, GPU, NVMe, USB-A and USB-C, HDMI, Bluetooth, speakers, headset jack, battery and suspend working.
+        note: "The two panels reported 1920×1200 and 2560×1600. The latter was seen in RUN-BGHKHECXAN. Brightness control depends on the panel."
+        version: "7.3.6-47"
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
+        basis: omarchy
+        where: Omarchy 7.3.6-47, 2026-12-16
+        quote: '"evidence":"eDP-1 connected, 1920x1200"'
       gpu:
         state: works
-        note: On Ubuntu the device tree's author has the GPU working.
-        version: Ubuntu
-        checked: 2026-11
-        source: https://github.com/omacom/omarchy-pkgs/pull/2315
-        basis: other-distro
-        where: Ubuntu, by the device tree's author, 2026-11
-        quote: He runs it on Ubuntu with the keyboard, touchpad, OLED panel, GPU, NVMe, USB-A and USB-C, HDMI, Bluetooth, speakers, headset jack, battery and suspend working.
+        note: "Both machines exposed an Adreno render node. Chrome also rendered WebGL on the Adreno X1-45."
+        version: "7.3.6-47"
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
+        basis: omarchy
+        where: Omarchy 7.3.6-47, 2026-12-16
+        quote: "adreno bound to 3d00000.gpu, render node from msm_dpu"
       keyboard:
         state: works
         note: On Ubuntu the device tree's author has the keyboard working.
@@ -1447,22 +1475,22 @@ models:
         quote: He runs it on Ubuntu with the keyboard, touchpad, OLED panel, GPU, NVMe, USB-A and USB-C, HDMI, Bluetooth, speakers, headset jack, battery and suspend working.
       touchpad:
         state: works
-        note: On Ubuntu the device tree's author has the touchpad working.
-        version: Ubuntu
-        checked: 2026-11
-        source: https://github.com/omacom/omarchy-pkgs/pull/2315
-        basis: other-distro
-        where: Ubuntu, by the device tree's author, 2026-11
-        quote: He runs it on Ubuntu with the keyboard, touchpad, OLED panel, GPU, NVMe, USB-A and USB-C, HDMI, Bluetooth, speakers, headset jack, battery and suspend working.
+        note: "Both touchpads registered clicking, pointer movement and two-finger scrolling. The reports identify 093A:3020 and 04F3:3313."
+        version: "7.3.6-47"
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
+        basis: omarchy
+        where: Omarchy 7.3.6-47, 2026-12-16
+        quote: "moving the pointer, clicking and two-finger scrolling both ways registered"
       wifi:
-        state: partial
-        note: Wi-Fi comes up on about three boots in five, because the Wi-Fi card's PCIe link sometimes times out.
-        version: Ubuntu
-        checked: 2026-11
-        source: https://github.com/omacom/omarchy-pkgs/pull/2315
-        basis: other-distro
-        where: Listed as not done yet when the device tree was added, 2026-11
-        quote: Wi-Fi only comes up on about three boots in five so far, and the microphones and webcam don't work yet.
+        state: works
+        note: "Both machines connected on the 5 GHz band. The tree author reported intermittent startup on Ubuntu. These runs do not measure reliability across cold boots."
+        version: "7.3.6-47"
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
+        basis: omarchy
+        where: Omarchy 7.3.6-47, 2026-12-16
+        quote: "connected at 5220 MHz, signal -77 dBm, sending at 175.6 Mb/s"
       bluetooth:
         state: works
         note: On Ubuntu the device tree's author has Bluetooth working.
@@ -1473,23 +1501,23 @@ models:
         where: Ubuntu, by the device tree's author, 2026-11
         quote: He runs it on Ubuntu with the keyboard, touchpad, OLED panel, GPU, NVMe, USB-A and USB-C, HDMI, Bluetooth, speakers, headset jack, battery and suspend working.
       speakers:
-        state: broken
-        note: "The Omarchy owner heard no sound from the speakers. The device tree author had working speakers on Ubuntu."
-        version: Omarchy 7.3.6-47
+        state: partial
+        note: "Owners reported silence on the older profiles. Both speakers produced measurable tones on the LCD run with alsa-ucm-conf release 13. Balance and normal playback still need a listening test."
+        version: "7.3.8-12"
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-WKKJ8B29TH
+        basis: omarchy
+        where: Omarchy 7.3.8-12, 2026-12-13
+        quote: "left speaker heard at -45 dB, right speaker heard at -52 dB"
+      microphones:
+        state: partial
+        note: "Two voice tests recorded silence at −100 dB. The LCD retest captured speaker tones on release 13. Clear speech still needs confirmation."
+        version: "7.3.6-47"
         checked: 2026-12
         source: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
         basis: omarchy
-        quote: "No sound from the speakers."
-        where: Vivobook S14 S3407QA, December 2026
-      microphones:
-        state: broken
-        note: The built-in microphones record silence.
-        version: Ubuntu
-        checked: 2026-11
-        source: https://github.com/omacom/omarchy-pkgs/pull/2315
-        basis: other-distro
-        where: Listed as not done yet when the device tree was added, 2026-11
-        quote: Wi-Fi only comes up on about three boots in five so far, and the microphones and webcam don't work yet.
+        where: Omarchy 7.3.6-47, 2026-12-16
+        quote: "speech recorded at -100 dB, where the test tone plays at -12 dB"
       headphones:
         state: broken
         note: "The Omarchy owner heard no sound with wired headphones. The device tree author reported a working jack on Ubuntu."
@@ -1501,13 +1529,13 @@ models:
         where: Vivobook S14 S3407QA, December 2026
       battery:
         state: works
-        note: On Ubuntu the device tree's author has the battery readings working.
-        version: Ubuntu
-        checked: 2026-11
-        source: https://github.com/omacom/omarchy-pkgs/pull/2315
-        basis: other-distro
-        where: Ubuntu, by the device tree's author, 2026-11
-        quote: He runs it on Ubuntu with the keyboard, touchpad, OLED panel, GPU, NVMe, USB-A and USB-C, HDMI, Bluetooth, speakers, headset jack, battery and suspend working.
+        note: "Both machines reported charge level and battery status."
+        version: "7.3.6-47"
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
+        basis: omarchy
+        where: Omarchy 7.3.6-47, 2026-12-16
+        quote: "qcom-battmgr-bat at 87%, Discharging"
       suspend:
         state: works
         note: On Ubuntu the device tree's author has sleep working.
@@ -1537,13 +1565,86 @@ models:
         quote: He runs it on Ubuntu with the keyboard, touchpad, OLED panel, GPU, NVMe, USB-A and USB-C, HDMI, Bluetooth, speakers, headset jack, battery and suspend working.
       camera:
         state: broken
-        note: The webcam does not work yet.
-        version: Ubuntu
-        checked: 2026-11
-        source: https://github.com/omacom/omarchy-pkgs/pull/2315
-        basis: other-distro
-        where: Listed as not done yet when the device tree was added, 2026-11
-        quote: Wi-Fi only comes up on about three boots in five so far, and the microphones and webcam don't work yet.
+        note: "Neither machine exposed a webcam in the two full runs."
+        version: "7.3.6-47"
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
+        basis: omarchy
+        where: Omarchy 7.3.6-47, 2026-12-16
+        quote: "no camera device"
+      installer:
+        state: works
+        note: "Both owners reported that the installer started (RUN-BGHKHECXAN and RUN-6HGQ37SMSV)."
+        version: "7.3.6-47"
+        checked: 2026-12
+      wifi-address:
+        state: works
+        note: "Both runs reported a system-assigned address. Persistence across restarts was not tested."
+        version: "7.3.6-47"
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
+        basis: omarchy
+        where: Omarchy 7.3.6-47, 2026-12-16
+        quote: "ath11k_pci) has an address set by the system"
+      adsp:
+        state: works
+        note: "Both runs found the audio DSP running, including the run with silent speakers."
+        version: "7.3.6-47"
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
+        basis: omarchy
+        where: Omarchy 7.3.6-47, 2026-12-16
+        quote: "adsp running (qcom/x1p42100/ASUSTeK/vivobook-s14/qcadsp8380.mbn)"
+      cdsp:
+        state: works
+        note: "Both runs found the compute DSP running. No inference workload was tested."
+        version: "7.3.6-47"
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
+        basis: omarchy
+        where: Omarchy 7.3.6-47, 2026-12-16
+        quote: "cdsp running (qcom/x1p42100/ASUSTeK/vivobook-s14/qccdsp8380.mbn)"
+      lid:
+        state: works
+        note: "The lid switch registered both closing and opening. Resume behavior varied."
+        version: "7.3.6-47"
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
+        basis: omarchy
+        where: Omarchy 7.3.6-47, 2026-12-16
+        quote: "the lid switch reported closed and then open again"
+      charging:
+        state: works
+        note: "Both owners marked USB-C charging as working (RUN-BGHKHECXAN and RUN-6HGQ37SMSV). Neither run gives a charging rate."
+        version: "7.3.6-47"
+        checked: 2026-12
+      webgl:
+        state: works
+        note: "Chrome rendered WebGL 2 on the Adreno X1-45."
+        version: "7.3.6-47"
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
+        basis: omarchy
+        where: Omarchy 7.3.6-47, 2026-12-16
+        quote: "Adreno X1-45, OpenGL ES 3.2), WebGL 2.0"
+      webgpu:
+        state: partial
+        note: "Chrome exposed a hardware WebGPU adapter only when the test supplied extra browser flags."
+        version: "7.3.6-47"
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-6HGQ37SMSV
+        basis: omarchy
+        where: Omarchy 7.3.6-47, 2026-12-16
+        quote: "Chrome doesn't offer WebGPU by itself here."
+      hdmi:
+        state: works
+        note: "HDMI reconnected at 1920×1080 and 60 Hz. An older run reported a flickering or incorrectly sized 720×480 picture."
+        version: "7.3.6-47"
+        checked: 2026-12
+        source: https://arewearmyet.com/api/runs/RUN-PRDA924R9V
+        basis: omarchy
+        where: Omarchy 7.3.6-47, 2026-12-16
+        quote: "1920x1080 at 60 Hz, and it came back 7 s after plugging it in again"
   asus-vivobook-s15-s5507:
     links:
       - title: "postmarketOS wiki page for the ASUS Vivobook S 15"
@@ -2776,6 +2877,10 @@ models:
         quote: Two USB 3.2 Gen 2 Type-C ports with Power Delivery
   dell-inspiron-14-5441:
     links:
+      - title: "Clear, balanced playback on board 0DGG6Y with a test tree and a local two-speaker UCM profile"
+        url: https://arewearmyet.com/api/runs/RUN-5PV4M9EPCA
+      - title: "Proposed two-speaker profile for the Inspiron 14 5441"
+        url: https://github.com/omacom/omarchy-pkgs/pull/5926
       - title: Goodix touchpad and keyboard retest on a modified X1P-42-100 tree, with silent speakers and wired audio
         url: https://arewearmyet.com/api/runs/RUN-P4AFXZNG2Q
       - title: Proposed I2C change for the X1P-42-100 keyboard and touchpad
@@ -2812,7 +2917,7 @@ models:
         quote: nodes from x1-dell-thena.dtsi are deleted. There is no touchscreen.
       speakers:
         state: broken
-        note: An owner of the X1P-42-100 model wrote a device tree for it and reports that it boots with everything working except sound. Shutdown also had problems.
+        note: An earlier custom tree had no audio. On Omarchy 7.3.6-29 with a test device tree, the owner reported silence in RUN-P4AFXZNG2Q and balanced playback with a local two-speaker UCM profile in RUN-5PV4M9EPCA. The latter covered speakers only.
         checked: 2026-04
         source: https://discourse.ubuntu.com/t/faq-ubuntu-25-04-25-10-on-snapdragon-x-elite/61016/275
         basis: other-distro
@@ -9248,6 +9353,8 @@ models:
         quote: 2 USB Type-A 5Gbps signaling rate; 1 HDMI-out 1.4b; 1 headphone/microphone combo; 2 USB Type-C® 10Gbps signaling rate
   hp-omnibook-5-14-he0:
     links:
+      - title: "WebGPU with custom Chrome flags on a test device tree"
+        url: https://arewearmyet.com/api/runs/RUN-SPXTCN9MP3
       - title: Disk unlock timing corrected after identifying a virtual keyboard
         url: https://arewearmyet.com/api/runs/RUN-G6H3DNTAW9
       - title: Owner run with working speaker playback on a test device tree
@@ -9273,7 +9380,7 @@ models:
       backlight: { state: works, note: "Both brightness keys changed the backlight level (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
       gpu: { state: works, note: "Adreno X1-45 hardware acceleration (msm + Mesa/Turnip) works out of the box (RUN-A7KQ49E6T8, RUN-JKWQWCAYHH).", version: "7.3.6-47", checked: 2026-12 }
       webgl: { state: works, note: "Chrome ran WebGL 2 on the Adreno X1-45 (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
-      webgpu: { state: partial, note: "Chrome required command-line overrides for WebGPU (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
+      webgpu: { state: partial, note: "Chrome required overrides in RUN-A7KQ49E6T8. The pass in RUN-SPXTCN9MP3 used a test tree and local Chrome Vulkan flags on the same kernel.", version: "7.3.6-28", checked: 2026-12 }
       keyboard: { state: works, note: "The owner confirmed the built-in keyboard at unlock (RUN-G6H3DNTAW9). Function keys were tested separately with a test device tree (RUN-ZYMMEVHABZ).", version: "7.3.6-47", checked: 2026-12 }
       touchpad: { state: works, note: "Built-in I2C-HID touchpad (04F3:32ED) pointer, click, and two-finger scrolling work (RUN-A7KQ49E6T8).", version: "7.3.6-28", checked: 2026-12 }
       touchscreen:
