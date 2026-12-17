@@ -1,23 +1,23 @@
 {
-  "collected": "2026-12-16T05:30:12.754Z",
+  "collected": "2026-12-17T05:28:20.631Z",
   "stale": [],
-  "linuxNext": "20261215",
+  "linuxNext": "20261216",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.8-15",
+    "kernel": "7.3.8-18",
     "systemd": "262.2-1",
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.12.15.542",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.15.542/omarchy-edge-2026.12.15.542-snapdragon.iso",
-      "kernel": "7.3.8-14-omarchy"
+      "version": "2026.12.17.544",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.17.544/omarchy-edge-2026.12.17.544-snapdragon.iso",
+      "kernel": "7.3.8-18-omarchy"
     },
     "armImage": {
-      "version": "2026.12.15.542",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.15.542/omarchy-edge-2026.12.15.542-aarch64.iso",
-      "kernel": "7.3.8-14-omarchy"
+      "version": "2026.12.17.544",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.17.544/omarchy-edge-2026.12.17.544-aarch64.iso",
+      "kernel": "7.3.8-18-omarchy"
     },
     "channels": [
       {
@@ -2559,7 +2559,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-15",
+        "kernel": "7.3.8-18",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -3844,8 +3844,8 @@
     "nvidia": 22,
     "nvidiaWorks": 7,
     "nvidiaExpected": 15,
-    "works": 33,
-    "should": 39,
+    "works": 34,
+    "should": 38,
     "workaround": 7,
     "problems": 2,
     "notYet": 7,
@@ -3858,8 +3858,8 @@
     "acpiWanted": 4,
     "machine": {
       "team": 8,
-      "omarchy": 37,
-      "linux": 37,
+      "omarchy": 38,
+      "linux": 36,
       "nobody": 6
     },
     "byPiece": {
@@ -6895,7 +6895,7 @@
       "reports": [
         {
           "state": "workaround",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-42. There, the installer from a USB stick partly works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-15. There, the installer from a USB stick partly works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -6979,7 +6979,7 @@
           "reports": [
             {
               "state": "workaround",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-42. There, the installer from a USB stick partly works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-15. There, the installer from a USB stick partly works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -7329,7 +7329,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-12. There, the installer from a USB stick works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -7405,7 +7405,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-12. There, the installer from a USB stick works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -16030,10 +16030,17 @@
         "https://learn.microsoft.com/en-us/surface/surface-system-sku-reference"
       ],
       "notes": null,
-      "outcome": "should",
+      "outcome": "works",
       "bootable": "stable",
-      "reports": [],
-      "machine": "linux",
+      "reports": [
+        {
+          "state": "works",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
+          "checked": "2026-12",
+          "from": "hw-test"
+        }
+      ],
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "stable",
         "deviceTreePull": null,
@@ -16113,8 +16120,15 @@
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1p42100-microsoft-surface-pro-12in.json"
             }
           ],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -16603,7 +16617,7 @@
         "firmwareFolders": [],
         "acpi": "collected",
         "acpiUrls": [
-          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/69",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/89",
           "https://github.com/birkskyum/arewearmyet/tree/main/acpi/firmware/microsoft-surface-pro-12th-edition"
         ]
       },
@@ -20254,9 +20268,9 @@
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261112-book2go-v2-1-12691134e34e@fairphone.com/",
         "devicetreeOutOfTree": null,
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/samsung-galaxy-book2-go",
-        "ids": "collected",
+        "ids": "posted",
         "idsCollected": "https://github.com/ubuntu/stubble/issues/32",
-        "idsStubble": null,
+        "idsStubble": "https://github.com/ubuntu/stubble/pull/133",
         "firmware": "download",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
@@ -20297,7 +20311,13 @@
             "qcom/sc7280/Samsung/galaxy-book2-go/qcvss7280.mbn"
           ],
           "ids": [],
-          "stubble": [],
+          "stubble": [
+            {
+              "file": "sc7280-samsung-galaxy-book2-go.json",
+              "state": "open",
+              "url": "https://github.com/ubuntu/stubble/pull/133"
+            }
+          ],
           "outcome": "should",
           "reports": []
         }
@@ -21303,6 +21323,7 @@
       "lenovo-thinkcentre-neo-50q-qc",
       "samsung-galaxy-book4-edge-16-np960xmb",
       "samsung-galaxy-book6-edge-16",
+      "hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7",
       "hardware-reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon",
       "hardware-reports/asus/vivobook-s16-s3607na",
       "hardware-reports/samsung-electronics-co-ltd/galaxy-book-go-lte",
