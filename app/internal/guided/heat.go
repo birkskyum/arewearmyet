@@ -287,7 +287,7 @@ func (h *heat) readings(width int) string {
 		lines = append(lines, wrap(fmt.Sprintf("The fan (%s) runs at %d rpm, from %d at rest.", found.Fan, h.now.Fan, found.FanRest), width))
 	}
 	if found.Kicked != nil {
-		lines = append(lines, good.Render(wrap(fmt.Sprintf("✓ A fan started, as the temperature fell from %.0f to %.0f °C while the processor worked on at the same rate.", found.Kicked.From, found.Kicked.To), width)))
+		lines = append(lines, wrap(fmt.Sprintf("The temperature fell from %.0f to %.0f °C while the processor worked on at the same rate.", found.Kicked.From, found.Kicked.To), width))
 	}
 	if found.Heard != nil {
 		lines = append(lines, good.Render(wrap(fmt.Sprintf("✓ You heard the fan at %.0f °C, %.0f s in.", found.Heard.Hot, found.Heard.At.Seconds()), width)))

@@ -16601,7 +16601,14 @@
       "reports": [
         {
           "state": "works",
+          "variant": "LCD",
           "note": "Installs cleanly from USB and boots to the desktop with Secure Boot enabled on stock Omarchy 7.3.6-50-omarchy, linux-omarchy-dtbs 7.3-145, linux-omarchy-efi-signed 7.3-18, and microsoft-surface-pro-12th-edition-support 1-6: LCD display, Adreno X2-45 GPU, Iris hardware video decode, WCN7850 Wi-Fi 7 and Bluetooth, Dolby-protected WSA8845 speakers and microphones, front IMX681 C-PHY and rear OV13858 cameras with privacy LEDs, Surface Pro Keyboard, touchpad, touchscreen/pen, deep sleep, and SPSS TPM 2.0 all work (RUN-P567SGWQTY, RUN-8ZA2SGVYQY, RUN-FMM6RKKGXE, RUN-BN8JSNBWKK).",
+          "checked": "2026-12"
+        },
+        {
+          "state": "works",
+          "variant": "OLED",
+          "note": "The owner reported a successful Omarchy install. The attached keyboard came up after 0.8 seconds and the encrypted disk opened on linux-omarchy 7.3.8-18 with linux-omarchy-dtbs 7.3-176 (RUN-3RKNDC6E6H).",
           "checked": "2026-12"
         }
       ],
@@ -16683,7 +16690,8 @@
           "reports": [
             {
               "state": "works",
-              "note": "Installs cleanly from USB and boots to the desktop with Secure Boot enabled on stock Omarchy 7.3.6-50-omarchy, linux-omarchy-dtbs 7.3-145, linux-omarchy-efi-signed 7.3-18, and microsoft-surface-pro-12th-edition-support 1-6: LCD display, Adreno X2-45 GPU, Iris hardware video decode, WCN7850 Wi-Fi 7 and Bluetooth, Dolby-protected WSA8845 speakers and microphones, front IMX681 C-PHY and rear OV13858 cameras with privacy LEDs, Surface Pro Keyboard, touchpad, touchscreen/pen, deep sleep, and SPSS TPM 2.0 all work (RUN-P567SGWQTY, RUN-8ZA2SGVYQY, RUN-FMM6RKKGXE, RUN-BN8JSNBWKK).",
+              "variant": "OLED",
+              "note": "The owner reported a successful Omarchy install. The attached keyboard came up after 0.8 seconds and the encrypted disk opened on linux-omarchy 7.3.8-18 with linux-omarchy-dtbs 7.3-176 (RUN-3RKNDC6E6H).",
               "checked": "2026-12"
             }
           ]
@@ -16724,6 +16732,7 @@
           "reports": [
             {
               "state": "works",
+              "variant": "LCD",
               "note": "Installs cleanly from USB and boots to the desktop with Secure Boot enabled on stock Omarchy 7.3.6-50-omarchy, linux-omarchy-dtbs 7.3-145, linux-omarchy-efi-signed 7.3-18, and microsoft-surface-pro-12th-edition-support 1-6: LCD display, Adreno X2-45 GPU, Iris hardware video decode, WCN7850 Wi-Fi 7 and Bluetooth, Dolby-protected WSA8845 speakers and microphones, front IMX681 C-PHY and rear OV13858 cameras with privacy LEDs, Surface Pro Keyboard, touchpad, touchscreen/pen, deep sleep, and SPSS TPM 2.0 all work (RUN-P567SGWQTY, RUN-8ZA2SGVYQY, RUN-FMM6RKKGXE, RUN-BN8JSNBWKK).",
               "checked": "2026-12"
             }
