@@ -1336,6 +1336,7 @@ func TestHeadphonesAskForTheSocketWhereNoOutputIsOffered(t *testing.T) {
 	if jack.done() || jack.phase != "intro" {
 		t.Fatalf("with a socket the tone test should follow, at %q", jack.phase)
 	}
+	jack.update(press(tea.KeyEnter))
 	jack.update(playedMsg{})
 	jack.update(press('4'))
 	if result, _ := run.Get("headphones"); result.State != report.Broken || result.Evidence != noOutput {
@@ -1356,6 +1357,7 @@ func TestHeadphonesAskOnlyAfterPlaying(t *testing.T) {
 	if jack.done() || jack.phase != "intro" {
 		t.Fatal("an answer was taken before anything played")
 	}
+	jack.update(press(tea.KeyEnter))
 	jack.update(playedMsg{})
 	jack.update(press('4'))
 	if result, _ := run.Get("headphones"); !jack.done() || result.State != report.Broken || result.Note != "With headphones plugged in, the sound stays on the speakers." {
@@ -1372,6 +1374,7 @@ func TestHeadphonesSwappedChannels(t *testing.T) {
 	// Swapped L/R channels with TRS headphones records partial immediately, leaving headset untested
 	run := &report.Run{}
 	jack := newHeadphones(run, t.TempDir())
+	jack.update(press(tea.KeyEnter))
 	jack.update(playedMsg{})
 	jack.update(press('2'))
 	if result, _ := run.Get("headphones"); !jack.done() || result.State != report.Partial || !strings.Contains(result.Note, "swapped") {
@@ -1386,7 +1389,9 @@ func TestHeadsetSeparatePlaybackAndMicDetection(t *testing.T) {
 	defer func() { headsetMicInput = func() tools.HeadsetMicState { return tools.HeadsetMicState{} } }()
 
 	// 1. Working TRRS headset: playback + detected headset mic + clear voice -> works
-	headsetMicInput = func() tools.HeadsetMicState { return tools.HeadsetMicState{Known: true, Offered: true, Available: true} }
+	headsetMicInput = func() tools.HeadsetMicState {
+		return tools.HeadsetMicState{Known: true, Offered: true, Available: true}
+	}
 	run := &report.Run{}
 	hs := newHeadset(run, t.TempDir())
 	hs.update(press('1'))
@@ -1400,7 +1405,7 @@ func TestHeadsetSeparatePlaybackAndMicDetection(t *testing.T) {
 		t.Fatalf("expected mic-intro when headset mic is available, got %q", hs.phase)
 	}
 	hs.phase = "mic-recording"
-	hs.update(recordedMsg{samples: []int16{8000, -8000, 8000, -8000}})
+	hs.update(recordedMsg{samples: speech(8000)})
 	hs.update(playedMsg{})
 	if hs.phase != "mic-ask" {
 		t.Fatalf("expected mic-ask, got %q", hs.phase)
@@ -1447,7 +1452,9 @@ func TestHeadsetSeparatePlaybackAndMicDetection(t *testing.T) {
 	}
 
 	// 3. Unavailable headset mic -> user records partial without needing to fake-record
-	headsetMicInput = func() tools.HeadsetMicState { return tools.HeadsetMicState{Known: true, Offered: true, Unavailable: true} }
+	headsetMicInput = func() tools.HeadsetMicState {
+		return tools.HeadsetMicState{Known: true, Offered: true, Unavailable: true}
+	}
 	run = &report.Run{}
 	hs = newHeadset(run, t.TempDir())
 	hs.phase = "playing"
@@ -1487,7 +1494,7 @@ func TestHeadsetSeparatePlaybackAndMicDetection(t *testing.T) {
 		t.Fatalf("expected mic-intro on try-anyway, got %q", hs.phase)
 	}
 	hs.phase = "mic-recording"
-	hs.update(recordedMsg{samples: []int16{8000, -8000, 8000, -8000}})
+	hs.update(recordedMsg{samples: speech(8000)})
 	hs.update(playedMsg{})
 	hs.update(press('1'))
 	if result, _ := run.Get("headset"); !hs.done() || result.State != report.Partial || !strings.Contains(result.Evidence, noHeadsetMic) {
@@ -1710,6 +1717,7 @@ func TestMicrophoneLevelIsMeasuredSoQuietIsNotBlamedOnTheSpeakers(t *testing.T) 
 	record := func(level float64) (*microphones, *report.Run) {
 		run := &report.Run{}
 		m := newMicrophones(run, t.TempDir())
+		m.phase = "recording"
 		m.update(recordedMsg{samples: speech(level)})
 		m.update(playedMsg{})
 		return m, run
@@ -2178,5 +2186,183 @@ func TestALongSummaryScrollsAndKeepsThePromptInView(t *testing.T) {
 	_ = m.View()
 	if last.wantsMouse() || last.maxScroll != 0 {
 		t.Errorf("scrolling stayed on after sending: maxScroll=%d", last.maxScroll)
+	}
+}
+
+func TestPortugueseKeyboard(t *testing.T) {
+	t.Setenv("XKB_DEFAULT_LAYOUT", "pt")
+	t.Setenv("XKB_DEFAULT_VARIANT", "")
+	active := func(output string) bool {
+		return portuguese(machine.System{Command: func(name string, args ...string) (string, error) {
+			if name != "hyprctl" || strings.Join(args, " ") != "devices -j" {
+				t.Fatalf("command %s %v", name, args)
+			}
+			return output, nil
+		}})
+	}
+	if !active(`{"keyboards":[{"active_keymap":"English (US)"},{"main":true,"active_keymap":"Portuguese"}]}`) ||
+		active(`{"keyboards":[{"active_keymap":"Portuguese"},{"main":true,"active_keymap":"Portuguese (Brazil)"}]}`) ||
+		!active("") {
+		t.Fatal("wrong main keyboard or XKB fallback")
+	}
+	t.Setenv("XKB_DEFAULT_LAYOUT", "us,pt")
+	if active("") {
+		t.Fatal("guessed the current group from multiple layouts")
+	}
+
+	k := newKeyboard(&report.Run{})
+	k.rows = portugueseLayout()
+	for _, label := range []string{"Ç", "º", "«", "<", "+", "´"} {
+		if !strings.Contains(k.view(100, 40), label) {
+			t.Fatalf("missing key %s", label)
+		}
+	}
+	if strings.Contains(newKeyboard(&report.Run{}).view(100, 40), "Ç") {
+		t.Fatal("the Portuguese layout changed the default")
+	}
+	for typed, base := range map[rune]rune{'ç': ';', 'º': '\'', '«': '=', '+': '[', '\\': '`', '\'': '-', '-': '/', '<': '<'} {
+		k.update(tea.KeyPressMsg{Code: typed})
+		if !k.lit[base] {
+			t.Fatalf("%c did not light %c", typed, base)
+		}
+		k.update(tea.KeyPressMsg{Code: typed, BaseCode: base})
+	}
+	if k.count() != 8 {
+		t.Fatalf("pressed keys counted twice: %v", k.lit)
+	}
+	k = newKeyboard(&report.Run{})
+	k.rows = portugueseLayout()
+	typeAll(k, "")
+	if strings.Join(k.unlit(), "") != "Ç" {
+		t.Fatalf("remaining keys: %v", k.unlit())
+	}
+	k.update(tea.KeyPressMsg{Code: 'Ç'})
+	k.update(press(tea.KeyEnter))
+	if got, _ := k.run.Get("keyboard"); got.State != report.Works || strings.Contains(got.Evidence, "Ç") {
+		t.Fatalf("keyboard: %+v", got)
+	}
+}
+
+func TestRebootWithHDMIStepOpen(t *testing.T) {
+	for _, key := range []rune{tea.KeyEnter, '3', '2', '1'} {
+		run := &report.Run{}
+		saved := report.Pending{Boot: "before", Step: "HDMI port", Results: []report.Result{{Check: "external-display", State: report.Works, How: report.Owner}}}
+		opening, steps := resume(run, saved, "later", nil, []step{newHDMI(run, machine.System{})})
+		if !strings.Contains(opening.view(110, 35), "built-in HDMI port") {
+			t.Fatal("the owner needs to confirm which port was in use")
+		}
+		opening.update(press(key))
+		hdmi, found := run.Get("hdmi")
+		if run.State("external-display") != report.Works || steps[0].done() != (key != '2') || found != (key == '1') {
+			t.Fatalf("choice %q: results %+v, skipped %v", key, run.Results, steps[0].done())
+		}
+		if found && (hdmi.How != report.Owner || hdmi.State != report.Broken) {
+			t.Fatalf("HDMI: %+v", hdmi)
+		}
+	}
+}
+
+func TestSilentRecordingsRequireAnExplicitAnswer(t *testing.T) {
+	for _, samples := range [][]int16{speech(0), speech(8)} {
+		for _, answer := range []rune{tea.KeyEnter, '2', '3'} {
+			run := &report.Run{}
+			mic := newMicrophones(run, t.TempDir())
+			mic.phase = "recording"
+			mic.update(recordedMsg{samples: samples})
+			mic.update(playedMsg{})
+			mic.update(press(answer))
+			hs := newHeadset(run, t.TempDir())
+			hs.phase, hs.playback = "mic-recording", "works"
+			hs.update(recordedMsg{samples: samples})
+			hs.update(playedMsg{})
+			hs.update(press(answer))
+			if answer == '3' {
+				if run.State("microphones") != report.Broken || run.State("headset") != report.Partial {
+					t.Fatalf("confirmed silence: %+v", run.Results)
+				}
+			} else if len(run.Results) != 0 || mic.done() != (answer == '2') || hs.done() != (answer == '2') {
+				t.Fatalf("silent answer %v: voice=%s headset=%s results=%+v", answer, mic.phase, hs.phase, run.Results)
+			}
+		}
+	}
+}
+
+func TestMissingSamplesAndFailedPlaybackDoNotRateTheHardware(t *testing.T) {
+	run := &report.Run{}
+	failed := playedMsg{err: fmt.Errorf("no player")}
+	mic := newMicrophones(run, t.TempDir())
+	mic.phase = "recording"
+	mic.update(recordedMsg{})
+	if mic.phase != "record-error" {
+		t.Fatal("accepted empty voice recording")
+	}
+	mic.phase = "recording"
+	mic.update(recordingErrorMsg{})
+	if mic.phase != "record-error" {
+		t.Fatal("ignored early recorder exit")
+	}
+	mic.phase = "playing"
+	mic.update(failed)
+	jack := newHeadphones(run, t.TempDir())
+	jack.update(playedMsg{})
+	if jack.phase == "ask" {
+		t.Fatal("accepted playback from the previous step")
+	}
+	jack.phase = "playing"
+	jack.update(failed)
+	hs := newHeadset(run, t.TempDir())
+	hs.phase = "mic-recording"
+	hs.update(recordedMsg{samples: []int16{1}})
+	if hs.phase != "mic-error" {
+		t.Fatal("accepted truncated headset recording")
+	}
+	hs.phase = "mic-playing"
+	hs.update(failed)
+	tone := newHeadset(run, t.TempDir())
+	tone.phase = "playing"
+	tone.update(failed)
+	for _, s := range []step{mic, jack, hs, tone} {
+		s.update(press('1'))
+		if s.done() {
+			t.Fatalf("%s accepted a rating without playback", s.name())
+		}
+		s.update(press('s'))
+		if !s.done() || len(run.Results) != 0 {
+			t.Fatalf("%s skip: %+v", s.name(), run.Results)
+		}
+	}
+}
+
+func TestSilentVoiceCanBeRetriedWithSpeech(t *testing.T) {
+	run := &report.Run{}
+	mic := newMicrophones(run, t.TempDir())
+	for _, level := range []float64{0, 8000} {
+		mic.phase = "recording"
+		mic.update(recordedMsg{samples: speech(level)})
+		mic.update(playedMsg{})
+		mic.update(press(tea.KeyEnter))
+	}
+	if run.State("microphones") != report.Works {
+		t.Fatalf("retry: %+v", run.Results)
+	}
+}
+
+func TestUnavailableRecorderOffersRetryWithoutRatingEitherMicrophone(t *testing.T) {
+	old := recordAudio
+	t.Cleanup(func() { recordAudio = old })
+	recordAudio = func(string) (*tools.Recording, error) { return nil, fmt.Errorf("recorder unavailable") }
+	run := &report.Run{}
+	mic := newMicrophones(run, t.TempDir())
+	hs := newHeadset(run, t.TempDir())
+	hs.phase = "mic-intro"
+	for _, s := range []step{mic, hs} {
+		s.update(press(tea.KeyEnter))
+		if s.done() || !strings.Contains(s.view(110, 40), "retry") {
+			t.Fatalf("%s did not offer a retry", s.name())
+		}
+		s.update(press('s'))
+		if !s.done() || len(run.Results) != 0 {
+			t.Fatalf("%s skip recorded %+v", s.name(), run.Results)
+		}
 	}
 }

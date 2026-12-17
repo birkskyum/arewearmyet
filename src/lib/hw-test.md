@@ -75,7 +75,11 @@ Every check ends in one of five states.
 
 A result that works but looks off (one speaker much quieter than the other) is marked as worth a look, and can be handed to an agent like a failing one. The quick check only sees that a part is there and its driver came up, so its result never replaces what a closer test found, on the computer or on the site. A part the quick check finds gone does replace it. The disk password prompt is the exception. On a laptop with an encrypted disk the quick check reads from the kernel's log when the built-in screen and keyboard came up at this boot and when the disk opened. A screen that was up first showed the prompt, and one that came up afterwards left it dark. That is a measurement of what happened, so it counts as a test, and it is taken again at every run.
 
-The keyboard step lets you go on without pressing every key. When you pressed fewer than half of them, it records nothing, and what was found before stands.
+On Hyprland the keyboard step recognises the main keyboard's Portuguese (Portugal) layout, including Ç and the extra ISO key. A single default XKB layout of `pt` also works. Other layouts use the US picture and the physical positions the terminal reports. Accent keys may wait for another key, so they are optional. The keyboard step lets you go on without pressing every key. When you pressed fewer than half of them, it records nothing, and what was found before stands.
+
+After a restart, choose whether to retry the interrupted step, skip it, or report that the computer crashed while you tested that part. For example, if you were still adjusting a USB-C display when the HDMI step opened, skip or retry HDMI.
+
+When the battery driver supplies full and design capacities in the same unit, the quick check reports both and any available cycle count. These are driver readings. A discrepancy alone cannot establish battery wear.
 
 ## Letting your agent work on its own
 

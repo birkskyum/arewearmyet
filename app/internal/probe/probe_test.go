@@ -676,3 +676,21 @@ func TestProbesExternalDisplayAndHDMIIndependently(t *testing.T) {
 	})
 	expect(t, run, map[string]string{"external-display": report.Works, "hdmi": report.Works})
 }
+
+func TestBatteryCapacityPairs(t *testing.T) {
+	for _, tc := range []struct{ design, want string }{
+		{"84152000", "full 70.016 Wh, design 84.152 Wh, cycles 1"},
+		{"0", "full 4.250 Ah, design 4.500 Ah, cycles 1"},
+		{"missing", "full 4.250 Ah, design 4.500 Ah, cycles 1"},
+	} {
+		run, _ := fixture(t, func(root string) {
+			for name, value := range map[string]string{"capacity": "75", "energy_full": "70016000", "energy_full_design": tc.design, "charge_full": "4250000", "charge_full_design": "4500000", "cycle_count": "1"} {
+				write(t, root, "sys/class/power_supply/qcom-battmgr-bat/"+name, value+"\n")
+			}
+		})
+		got, _ := run.Get("battery")
+		if got.State != report.Works || !strings.Contains(got.Evidence, "75%") || !strings.Contains(got.Evidence, tc.want) || strings.Contains(got.Evidence, "83%") || strings.Count(got.Evidence, "design") != 1 {
+			t.Errorf("capacity %s: %+v", tc.design, got)
+		}
+	}
+}
