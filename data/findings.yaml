@@ -9532,7 +9532,15 @@ models:
   microsoft-surface-pro-12th-edition:
     details: |
       Verified on a Microsoft Surface Pro 13-inch 12th Edition LCD (model 2076, Snapdragon X2 Plus X2P-64-100, Mahua, panel LGD07cf) running stock Omarchy with Secure Boot enabled (`linux-omarchy 7.3.6-50`, `linux-omarchy-dtbs 7.3-145`, `linux-omarchy-efi-signed 7.3-18`, `microsoft-surface-pro-12th-edition-support 1-6`, and `microsoft-surface-pro-12th-edition-firmware`). Display, Adreno X2-45 GPU, Iris hardware video decoding, WCN7850 Wi-Fi 7 and Bluetooth, Dolby-protected WSA8845 speakers and dual microphones, front IMX681 (1-trio C-PHY via `phy-qcom-mipi-csi2`), rear OV13858, and front IR VD55G0 (hidden from desktop pickers) with privacy LEDs, keyboard, touchpad, touchscreen/pen (`iptsd`), s2idle sleep, USB-C DisplayPort, and SPSS TPM 2.0 all work out of the box.
+
+      On the 13-inch OLED, the owner reported a successful install. The guided run RUN-3RKNDC6E6H on linux-omarchy 7.3.8-18 and linux-omarchy-dtbs 7.3-176 recorded disk unlock, a 2880×1920 display, brightness keys, keyboard, touchpad, touch (04F3:4504), Wi-Fi, Bluetooth discovery, speakers, microphones and TPM 2.0. WebGL 2 worked on Adreno X2-85 and hardware decoding handled 720p H.264. Chrome needed flags for WebGPU. USB reached 5 Gb/s twice on the same path. A 4096×2160 display at 30 Hz returned 42 seconds after reconnecting over USB-C.
+
+      The OLED owner marked charging and camera as working. The camera test took no picture because cam was missing. Sleep and wake were untested. The battery reading came from a touch device and surface_fan stayed at 0 rpm, so this run cannot confirm system battery reporting or fan response. The earlier checks in the Notes column cover the LCD.
     links:
+      - title: "Surface Pro OLED guided run (RUN-3RKNDC6E6H)"
+        url: https://arewearmyet.com/api/runs/RUN-3RKNDC6E6H
+      - title: "Surface Pro OLED live USB boot with the Qualcomm USB-C switch driver (omarchy-iso#742)"
+        url: https://github.com/omacom/omarchy-iso/pull/742
       - title: "SPSS TPM 2.0 probe ordering and LCD EDID hardware IDs (omarchy-pkgs#5120)"
         url: https://github.com/omacom/omarchy-pkgs/pull/5120
       - title: "Iris hardware video decoding firmware (omarchy-pkgs#5166)"
@@ -9569,18 +9577,18 @@ models:
         where: Microsoft Learn tech specs, Surface Pro for Business, 13-inch, 12th Edition, Snapdragon, updated 2026-10
         quote: 2 × USB-C® / USB4® ports with support for charging and data transfer DisplayPort 1.4a with support for up to three 4K monitors at 60 Hz Surface Thunderbolt™ 4 Dock and accessory support Fast charging with a minimum 65W Surface Power Supply or minimum 60W USB-C® PD charger Surface Pro 13-inch Keyboard port Surface Connect port
       headset: { state: absent, note: "No 3.5 mm headset jack on this model (RUN-QQ6GJ8XG27).", checked: 2026-12 }
-      battery: { state: works, note: "Battery charge and status report cleanly through qcom-battmgr (RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
-      charging: { state: works, note: "USB-C Power Delivery charging works on both USB-C ports (RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
+      battery: { state: works, note: "On the LCD, qcom-battmgr reports battery charge and status (RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
+      charging: { state: works, note: "USB-C Power Delivery charging works on both USB-C ports on the LCD model (RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
       lid: { state: works, note: "Keyboard cover lid switch reports close and open events cleanly and sleeps while closed (RUN-ZTACPSVSPQ).", version: "7.3.6-47", checked: 2026-12 }
-      suspend: { state: works, note: "Suspends and resumes cleanly in s2idle with Wi-Fi, Bluetooth, ADSP, and touchscreen (iptsd) intact (RUN-HWKVXHNNS8).", version: "7.3.6-47", checked: 2026-12 }
-      usb: { state: works, note: "Both USB-C ports detect 5 Gb/s SuperSpeed USB devices cleanly (RUN-PGH94TWFEJ).", version: "7.3.6-47", checked: 2026-12 }
+      suspend: { state: works, note: "The LCD model suspends and resumes cleanly in s2idle with Wi-Fi, Bluetooth, ADSP, and touchscreen (iptsd) intact (RUN-HWKVXHNNS8).", version: "7.3.6-47", checked: 2026-12 }
+      usb: { state: works, note: "Both USB-C ports on the LCD detect 5 Gb/s SuperSpeed USB devices (RUN-PGH94TWFEJ).", version: "7.3.6-47", checked: 2026-12 }
       external-display: { state: works, note: "DisplayPort over USB-C drives 3840x2160 at 60 Hz and recovers cleanly after replug (RUN-ERNRJHZ6D5).", version: "7.3.6-47", checked: 2026-12 }
       hdmi: { state: absent, note: "No built-in HDMI port; external displays connect via USB-C / USB4 (RUN-C54NJKDNE8).", checked: 2026-12 }
       ethernet: { state: absent, note: "No built-in Ethernet port (RUN-GTYPKNESXP).", checked: 2026-12 }
-      camera: { state: works, note: "Front Sony IMX681 (1-trio C-PHY via phy-qcom-mipi-csi2), rear OmniVision OV13858, and front IR ST VD55G0 (hidden from desktop pickers by WirePlumber) with PM8010 PMIC and per-camera privacy LEDs all work since linux-omarchy 7.3.6-49, linux-omarchy-dtbs 7.3-143, and microsoft-surface-pro-12th-edition-support 1-6 (omarchy-pkgs#5188, RUN-8ZA2SGVYQY).", version: "7.3.6-50", checked: 2026-12 }
+      camera: { state: works, note: "On the LCD, front Sony IMX681 (1-trio C-PHY via phy-qcom-mipi-csi2), rear OmniVision OV13858, and front IR ST VD55G0 (hidden from desktop pickers by WirePlumber) with PM8010 PMIC and per-camera privacy LEDs all work since linux-omarchy 7.3.6-49, linux-omarchy-dtbs 7.3-143, and microsoft-surface-pro-12th-edition-support 1-6 (omarchy-pkgs#5188, RUN-8ZA2SGVYQY).", version: "7.3.6-50", checked: 2026-12 }
       video-decode: { state: works, note: "Qualcomm Iris hardware video decoding works out of the box since microsoft-surface-pro-12th-edition-firmware 20261208-1 (omarchy-pkgs#5166), decoding 60 frames of 720p H.264 in 0.1 s (RUN-FMM6RKKGXE).", version: "7.3.6-47", checked: 2026-12 }
       cdsp: { state: works, note: "CDSP (Hexagon NPU) runs cleanly from microsoft-surface-pro-12th-edition-firmware (qccdsp8480.mbn, RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
-      fans: { state: works, note: "76 temperature sensors respond to load and surface_fan ramps cleanly from 0 to 1543 rpm under load (RUN-P36WAHKF2C, RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
+      fans: { state: works, note: "On the LCD, 76 temperature sensors respond to load and surface_fan ramps from 0 to 1543 rpm under load (RUN-P36WAHKF2C, RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
       fingerprint: { state: absent, note: "No fingerprint reader on this model (RUN-GGW2KSC34T).", checked: 2026-12 }
       tpm: { state: works, note: "Qualcomm SPSS TPM 2.0 (/dev/tpm0, MSFT Pluton.TPM.Q) works cleanly since linux-omarchy 7.3.6-47 and linux-omarchy-dtbs 7.3-140 (omarchy-pkgs#5120, RUN-P567SGWQTY).", version: "7.3.6-50", checked: 2026-12 }
   acer-swift-spin-14-ai-sfsp14-q51t:
