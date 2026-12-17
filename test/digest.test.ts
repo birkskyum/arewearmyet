@@ -146,6 +146,53 @@ test('working results with a modified setup need review before changing stock fi
     camera: check({ works: 1 }, { latest: [modified] }),
     speakers: check({ works: 2 }, { latest: [modified, modified] }),
   } } }, unmatched: [] }, findings, known);
-  assert.match(result.contradictions[0], /1 working result uses a modified setup/);
+  assert.match(result.contradictions[0], /includes modified setup/);
   assert.equal(result.ready.length, 0);
+  assert.match(result.first[0], /modified setup.*speakers/);
+});
+
+test('a silent voice recording cannot establish a fix or a consensus', () => {
+  const fixed = { machines: 1, from: '7.3.6-42-omarchy', to: '7.3.8-15-omarchy', since: '2026-12-16' };
+  const pass = { state: 'works', kernel: fixed.to, note: null };
+  const silent = { ...pass, run: 'RUN-63RAMH4RYT', evidence: 'speech recorded at -100 dB, where the test tone plays at -12 dB, input volume 100%' };
+  const headset = { ...pass, evidence: 'headphones working, headset mic recorded at -100 dB, where the test tone plays at -12 dB' };
+  const owners = { models: { yoga: { machines: 2, checks: {
+    microphones: check({ works: 1 }, { latest: [silent], fixed }),
+    headset: check({ works: 2 }, { latest: [pass, headset] }),
+    speakers: check({ works: 2 }, { latest: [pass, { ...pass, evidence: 'noise with nothing playing -100 dB' }] }),
+  } } }, unmatched: [] };
+  const result = digest(owners, { models: { yoga: { checks: { microphones: { state: 'broken' } } } } }, known);
+  assert.equal(result.fixed.length, 0);
+  assert.equal(result.review.length, 2);
+  assert.match(result.review[0], /RUN-63RAMH4RYT.*silent microphone/);
+  assert.equal(result.ready.length, 1);
+  assert.match(result.ready[0], /Speakers/);
+  assert.equal(silent.state, 'works');
+});
+
+test('live failures and test-tree fixes carry their context into the digest', () => {
+  const fixed = { machines: 1, from: '7.3.6-28-omarchy', to: '7.3.6-28-omarchy', since: '2026-12-03' };
+  const live = { state: 'broken', kernel: fixed.to, setup: { live: true }, note: null };
+  const changed = { state: 'works', kernel: fixed.to, setup: { testTree: true }, needs: { text: 'Local browser flags' }, note: null };
+  const result = digest({ models: {
+    yoga: { machines: 1, checks: { camera: check({ works: 1 }, { latest: [changed], fixed }) } },
+    omnibook: { machines: 2, checks: { camera: check({ broken: 2 }, { latest: [live, live] }) } },
+  }, unmatched: [] }, findings, known);
+  assert.equal(result.fixed.length, 0);
+  assert.match(result.review[0], /test device tree, local change/);
+  assert.equal(result.ready.length, 0);
+  assert.match(result.elsewhere[0], /live session/);
+  assert.match(result.first[0], /live session.*webcam/);
+});
+
+test('a contradictory note comes from the failure, even if a pass is newer', () => {
+  const latest = [
+    { state: 'works', kernel: '7.3.8-15-omarchy', note: 'Works for me' },
+    { state: 'broken', kernel: '7.3.6-47-omarchy', note: 'No interface' },
+  ];
+  const result = digest({ models: { yoga: { machines: 2, checks: {
+    wifi: check({ works: 1, broken: 1 }, { latest }),
+  } } }, unmatched: [] }, findings, known);
+  assert.match(result.contradictions[0], /No interface/);
+  assert.doesNotMatch(result.contradictions[0], /Works for me/);
 });

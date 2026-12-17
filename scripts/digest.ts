@@ -17,7 +17,12 @@ const SITE = 'https://arewearmyet.com';
 const REPO = 'birkskyum/arewearmyet';
 
 type Change = { machines: number; from: string | null; to: string | null; since: string };
-type OwnerCheck = { machines: number; states: Record<string, number>; how: Record<string, number>; latest: { state: string; note: string | null; kernel: string | null; os?: string | null; setup?: unknown; needs?: unknown }[]; regressed?: Change; fixed?: Change };
+type Result = {
+  state: string; note: string | null; kernel: string | null; os?: string | null;
+  run?: string; evidence?: string | null; needs?: unknown;
+  setup?: { live?: boolean; testTree?: boolean; [key: string]: unknown };
+};
+type OwnerCheck = { machines: number; states: Record<string, number>; how: Record<string, number>; latest: Result[]; regressed?: Change; fixed?: Change };
 export type Owners = {
   models: Record<string, { machines: number; checks: Record<string, OwnerCheck> }>;
   unmatched: { hardware: Record<string, string>; compatible: string | null; chids?: string[]; machines: number; runs: number; latest: string }[];
@@ -34,6 +39,7 @@ export type Digest = {
   models: number;
   regressions: string[];
   contradictions: string[];
+  review: string[];
   fixed: string[];
   elsewhere: string[];
   ready: string[];
@@ -56,6 +62,24 @@ const kernels = (change: Change) => {
   return `from ${change.from ?? 'an unknown kernel'} to ${change.to ?? 'an unknown kernel'}`;
 };
 
+// Older hw-test versions could accept a pass on a silent recording. Decibels(0)
+// in app/internal/audio returns -100. Ignore unrelated readings such as noise.
+function silentPass(id: string, result: Result) {
+  if (result.state !== 'works') return false;
+  const evidence = result.evidence ?? '';
+  return (id === 'microphones' && evidence.startsWith('speech recorded at -100 dB')) ||
+    (id === 'headset' && evidence.includes('headset mic recorded at -100 dB'));
+}
+
+function context(result: Result): string {
+  const labels = [];
+  if (result.setup?.live) labels.push('live session');
+  if (result.setup?.testTree) labels.push('test device tree');
+  if (result.needs) labels.push('local change');
+  if (result.setup && !labels.length) labels.push('modified setup');
+  return labels.join(', ');
+}
+
 // Keep unlinked threads in view. Once linked, the thread can still get new reports.
 export function discussionsForReview(discussions: ModelDiscussion[], linkedText: string, now = Date.now()): ModelDiscussion[] {
   const linked = new Set(linkedText.match(/https:\/\/github\.com\/birkskyum\/arewearmyet\/discussions\/\d+/g));
@@ -75,7 +99,7 @@ export function installerReports(dumps: HardwareReport[], models: { acpi?: strin
 
 export function digest(owners: Owners, findings: Findings, known: Known, modelDiscussions: ModelDiscussion[] = []): Digest {
   const title = new Map(known.checks.map((check) => [check.id, check.title]));
-  const out: Digest = { machines: 0, models: 0, regressions: [], contradictions: [], fixed: [], elsewhere: [], ready: [], first: [], unmatched: [], discussions: [], installer: [] };
+  const out: Digest = { machines: 0, models: 0, regressions: [], contradictions: [], review: [], fixed: [], elsewhere: [], ready: [], first: [], unmatched: [], discussions: [], installer: [] };
 
   for (const model of known.models) {
     const reported = owners.models[model.id];
@@ -86,7 +110,7 @@ export function digest(owners: Owners, findings: Findings, known: Known, modelDi
     out.models++;
     const name = `[${model.vendor} ${model.name}](${SITE}/models/${model.id})`;
     const own = findings.models?.[model.id]?.checks ?? {};
-    const firsts: string[] = [];
+    const firsts = new Map<string, string[]>();
 
     for (const [id, check] of Object.entries(reported.checks)) {
       const what = title.get(id) ?? id;
@@ -95,27 +119,45 @@ export function digest(owners: Owners, findings: Findings, known: Known, modelDi
       if (!here.length) continue;
       const states: Record<string, number> = {};
       for (const result of here) states[result.state] = (states[result.state] ?? 0) + 1;
-      const modified = here.filter((r) => r.state === 'works' && (r.setup || r.needs)).length;
-      const caveat = modified ? `. ${modified} working result${modified === 1 ? ' uses' : 's use'} a modified setup` : '';
+      const setups = [...new Set(here.map(context).filter(Boolean))];
+      const scope = setups.join(' / ');
+      const caveat = scope ? ` (includes ${scope})` : '';
       const finding = status(own[id]);
       const hint = lead(own[id]);
 
       if (check.regressed) out.regressions.push(`- ${name}, **${what}** stopped fully working ${kernels(check.regressed)} on ${check.regressed.machines} machine${check.regressed.machines === 1 ? '' : 's'} (${check.regressed.since.slice(0, 10)})`);
-      if (check.fixed && finding && finding.state !== 'works') out.fixed.push(`- ${name}, **${what}** returned to working ${kernels(check.fixed)} on ${check.fixed.machines} machine${check.fixed.machines === 1 ? '' : 's'}, but its finding still says ${finding.state}${caveat}`);
+      // The API's change summary spans machines. It cannot identify which
+      // machine improved when the visible passes have different setups.
+      const passes = here.filter((r) => r.state === 'works');
+      const uncertain = passes.filter((r) => silentPass(id, r) || (check.fixed && finding?.state !== 'works' && context(r)));
+      for (const result of uncertain) {
+        const run = result.run ? ` in [${result.run}](${SITE}/api/runs/${result.run})` : '';
+        const reason = silentPass(id, result) ? 'silent microphone recording at −100 dB' : context(result);
+        out.review.push(`- ${name}, **${what}** marked working${run} (${reason})`);
+      }
+      if (check.fixed && finding && finding.state !== 'works' && passes.length && !uncertain.length) out.fixed.push(`- ${name}, **${what}** returned to working ${kernels(check.fixed)} on ${check.fixed.machines} machine${check.fixed.machines === 1 ? '' : 's'}, but its finding still says ${finding.state}`);
 
       if (finding) {
         // A finding and the owners disagree. It says works and someone has it broken, or it says broken and it works for them
-        if (finding.state === 'works' && bad(states) > 0) out.contradictions.push(`- ${name}, **${what}** is written up as working, owners report ${counts(states)}${here[0]?.note ? ` ("${here[0].note}")` : ''}`);
-        else if (finding.state === 'broken' && (states.works ?? 0) > 0 && !check.fixed) out.contradictions.push(`- ${name}, **${what}** is written up as broken, owners report ${counts(states)}${caveat}`);
+        const problem = here.find((r) => r.state === 'broken' || r.state === 'partial');
+        if (finding.state === 'works' && problem) out.contradictions.push(`- ${name}, **${what}** is written up as working, owners report ${counts(states)}${problem.note ? ` ("${problem.note}")` : ''}${caveat}`);
+        else if (finding.state === 'broken' && passes.length > uncertain.length && !check.fixed) out.contradictions.push(`- ${name}, **${what}** is written up as broken, owners report ${counts(states)}${caveat}`);
         continue;
       }
       // Working somewhere else and not here is where a fix to bring over may be
-      if (hint?.state === 'works' && bad(states) > 0) out.elsewhere.push(`- ${name}, **${what}** works elsewhere (${hint.where ?? (hint.basis === 'tree-author' ? "the device tree author's machine" : 'another distro')}), and owners on Omarchy report ${counts(states)}`);
+      if (hint?.state === 'works' && bad(states) > 0) out.elsewhere.push(`- ${name}, **${what}** works elsewhere (${hint.where ?? (hint.basis === 'tree-author' ? "the device tree author's machine" : 'another distro')}), and owners on Omarchy report ${counts(states)}${caveat}`);
       // Nothing written up for the model on Omarchy yet
-      if (here.length >= 2 && !modified && Object.keys(states).length === 1) out.ready.push(`- ${name}, **${what}** ${here[0].state} on ${here.length} machines. \`${id}: { state: ${here[0].state}, checked: ${new Date().toISOString().slice(0, 7)} }\``);
-      else firsts.push(`${what.toLowerCase()} (${counts(states)})`);
+      if (here.length >= 2 && !setups.length && !uncertain.length && Object.keys(states).length === 1) out.ready.push(`- ${name}, **${what}** ${here[0].state} on ${here.length} machines. \`${id}: { state: ${here[0].state}, checked: ${new Date().toISOString().slice(0, 7)} }\``);
+      else if (here.length > uncertain.length) {
+        const group = firsts.get(scope) ?? [];
+        group.push(`${what.toLowerCase()} (${counts(states)})`);
+        firsts.set(scope, group);
+      }
     }
-    if (firsts.length) out.first.push(`- ${name} (${tested} machine${tested === 1 ? '' : 's'}) with ${firsts.join(', ')}`);
+    for (const [scope, group] of firsts) {
+      const label = scope ? `includes ${scope}` : `${tested} machine${tested === 1 ? '' : 's'}`;
+      out.first.push(`- ${name} (${label}) with ${group.join(', ')}`);
+    }
   }
 
   for (const machine of owners.unmatched) {
@@ -132,6 +174,7 @@ export function digest(owners: Owners, findings: Findings, known: Known, modelDi
 const SECTIONS: [keyof Digest, string, string][] = [
   ['regressions', 'Possible regressions', 'A later test on the same machine changed the result. The cause is still unknown.'],
   ['contradictions', 'Findings owners contradict', 'What `data/findings.yaml` says and what owners report disagree.'],
+  ['review', 'Retests to verify', 'Check the recording or reproduce the result on an unmodified installation before changing a finding.'],
   ['fixed', 'Working on retest', 'Check what changed before updating a finding. A retest can use the same kernel or a modified setup.'],
   ['elsewhere', 'Working elsewhere, not on Omarchy', "Someone has it working on another distro or on the device tree author's machine, and owners on Omarchy don't. A fix may exist to bring over."],
   ['ready', 'Ready to write up', 'Two or more machines agree and the model has no finding from Omarchy for the check. The line is ready for `data/findings.yaml`.'],
