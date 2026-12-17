@@ -950,6 +950,8 @@ models:
     devicetree_files:
       - "https://raw.githubusercontent.com/jglathe/linux_ms_dev_kit/35e73a004cbe4eaa238b10e43ddd611ebb660868/arch/arm64/boot/dts/qcom/x1p42100-hp-omnibook-5.dts"
     ids_collected: "https://github.com/aarch64-laptops/build/blob/master/misc/hp-omnibook-5-14-he0xxx/HWiNFO-ARM64.LOG"
+    reports:
+      - { state: "works", note: "Installation, disk unlock and the desktop worked on the 14-he0 (RUN-A7KQ49E6T8, RUN-G6H3DNTAW9). The owner confirmed the virtual keyboard had skewed the earlier unlock timing. Hardware video decode passed on 7.3.6-40 and the TPM answered on 7.3.6-47. Stereo playback, headphone output, webcam and overnight drain were reported with a test device tree.", checked: "2026-12" }
     sources:
       - https://www.energystar.gov/productfinder/product/certified-computers/details/4021617
       - https://www.qualcomm.com/snapdragon/laptops-and-tablets/laptop-device-finder/hp-omnibook-5
