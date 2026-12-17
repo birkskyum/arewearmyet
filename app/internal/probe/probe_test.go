@@ -694,3 +694,32 @@ func TestBatteryCapacityPairs(t *testing.T) {
 		}
 	}
 }
+
+func TestBatteryIgnoresPeripheralCharge(t *testing.T) {
+	for _, tc := range []struct{ name, scope string }{
+		{"hid-0018:04F3:4504.0005-battery-7", "Device"},
+		{"hid-0018:04F3:4504.0005-battery-7", ""},
+		{"wireless-keyboard", "Device"},
+	} {
+		for _, laptop := range []bool{true, false} {
+			run, _ := fixture(t, func(root string) {
+				// The accessory sorts after BAT1 and used to replace its reading.
+				if err := os.RemoveAll(filepath.Join(root, "sys/class/power_supply/qcom-battmgr-bat")); err != nil {
+					t.Fatal(err)
+				}
+				if laptop {
+					for k, v := range map[string]string{"type": "Battery", "capacity": "64", "status": "Discharging"} {
+						write(t, root, "sys/class/power_supply/BAT1/"+k, v+"\n")
+					}
+				}
+				for k, v := range map[string]string{"type": "Battery", "capacity": "0", "status": "Unknown", "scope": tc.scope} {
+					write(t, root, "sys/class/power_supply/"+tc.name+"/"+k, v+"\n")
+				}
+			})
+			got, _ := run.Get("battery")
+			if laptop && (got.State != report.Works || got.Evidence != "BAT1 at 64%, Discharging") || !laptop && got.State != report.Broken {
+				t.Errorf("%s scope %q with system battery %t: %+v", tc.name, tc.scope, laptop, got)
+			}
+		}
+	}
+}

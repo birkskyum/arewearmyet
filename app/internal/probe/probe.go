@@ -455,6 +455,9 @@ func sound(sys machine.System, facts *Facts, measured set) {
 func power(sys machine.System, facts *Facts, measured set) {
 	battery, charging, chargingState := "", "", ""
 	for _, supply := range sys.Glob("/sys/class/power_supply/*") {
+		if sys.PeripheralSupply(supply) {
+			continue
+		}
 		name := filepath.Base(supply)
 		switch sys.Read(supply + "/type") {
 		case "Battery":

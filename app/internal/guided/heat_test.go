@@ -252,3 +252,13 @@ func TestAWarmComputerCoolsBeforeTheLoadAndAFanlessOneIsNotKeptWaiting(t *testin
 		t.Error("the load runs on after the step was skipped")
 	}
 }
+
+func TestTemperatureDropDoesNotAnnounceFanOverZeroRPM(t *testing.T) {
+	h, o := warmed(&report.Run{}, 3, 60, 93, 90)
+	o.found.Fan = "surface_fan"
+	h.start()
+	seconds(h, 3)
+	if got := h.readings(120); strings.Contains(got, "A fan started") || !strings.Contains(got, "93 to 90") {
+		t.Errorf("misleading temperature reading: %s", got)
+	}
+}
