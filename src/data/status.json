@@ -8663,6 +8663,12 @@
       "reports": [
         {
           "state": "workaround",
+          "distro": "Omarchy",
+          "note": "On BIOS 313, correcting the live USB clock let keyring setup finish (NOTE-NPMYDJM3PR). Disk unlock and desktop startup worked on 7.3.6-47-omarchy. Both DSPs ran. A Hexagon v81 compute test matched all 4,096 CPU results (NOTE-N5HXB4HBGB). Vulkan and WebGL 2 used the Adreno X2-90. WebGPU worked only in tests with a Chrome or Chromium override, withdrawn for everyday use pending Turnip fixes (NOTE-X3NPG27FK4). Local fixes enabled HDMI hotplug, speakers, built-in mics and stereo wired headphones. Headset mic untested. With both USB4 hosts, router firmware and redriver support, a TS4 on the original long cable reached 40 Gb/s on each port. DisplayPort, keyboard and mouse worked on both. The external panel needed a software cursor (NOTE-QE6GY57XXX). Two short suspend-to-idle cycles completed after deep sleep failed.",
+          "checked": "2026-12"
+        },
+        {
+          "state": "workaround",
           "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick partly works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
@@ -8735,6 +8741,12 @@
           "stubble": [],
           "outcome": "workaround",
           "reports": [
+            {
+              "state": "workaround",
+              "distro": "Omarchy",
+              "note": "On BIOS 313, correcting the live USB clock let keyring setup finish (NOTE-NPMYDJM3PR). Disk unlock and desktop startup worked on 7.3.6-47-omarchy. Both DSPs ran. A Hexagon v81 compute test matched all 4,096 CPU results (NOTE-N5HXB4HBGB). Vulkan and WebGL 2 used the Adreno X2-90. WebGPU worked only in tests with a Chrome or Chromium override, withdrawn for everyday use pending Turnip fixes (NOTE-X3NPG27FK4). Local fixes enabled HDMI hotplug, speakers, built-in mics and stereo wired headphones. Headset mic untested. With both USB4 hosts, router firmware and redriver support, a TS4 on the original long cable reached 40 Gb/s on each port. DisplayPort, keyboard and mouse worked on both. The external panel needed a software cursor (NOTE-QE6GY57XXX). Two short suspend-to-idle cycles completed after deep sleep failed.",
+              "checked": "2026-12"
+            },
             {
               "state": "workaround",
               "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick partly works, and the disk password prompt works.",
