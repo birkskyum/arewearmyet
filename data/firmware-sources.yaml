@@ -25,6 +25,9 @@
 # that starts N bytes into that file. The SoC control processor images sit like that inside the
 # BIOS images in HP's and ASUS's packages. The files were matched byte for byte to the ones in
 # the linux-firmware merge requests (!1331 to !1338 and !1341).
+# A member ending in !bytes@N+L is L bytes starting at
+# byte offset N (both decimal). The S3607NA USB4 router images are embedded in the USB4 filter
+# driver and match the two hashes used by Omarchy's Surface Laptop 8 extractor.
 
 folders:
   - path: "qcom/glymur/ACER/SFSP14-Q51T"
@@ -188,6 +191,16 @@ folders:
           - { package: "asus-socpackage-50616", member: "QualcommBSP/NPU/qcnspmcdm8480/qccdsp8480.mbn" }
           - { package: "asus-socpackage-51123", member: "QualcommBSP/NPU/qcnspmcdm8480/qccdsp8480.mbn" }
           - { package: "asus-socpackage-52286", member: "QualcommBSP/qcnspmcdm8480/qccdsp8480.mbn" }
+      - name: "usb4-router-legacy.bin"
+        size: 39152
+        sha256: "0f2eb991490ce26b7d3932f2af44987f61e033f5b689e5bf7642f457a13cbb1d"
+        from:
+          - { package: "asus-socpackage-48976", member: "QualcommBSP/USB/QcUsb4Filter8480/QcUsb4Filter8480.sys!bytes@478672+39152" }
+      - name: "usb4-router-v2.bin"
+        size: 48268
+        sha256: "2fc59d3dba382135defd85dc303052c85aefb22001f675f33ade0b7f6a52963f"
+        from:
+          - { package: "asus-socpackage-48976", member: "QualcommBSP/USB/QcUsb4Filter8480/QcUsb4Filter8480.sys!bytes@382192+48268" }
   - path: "qcom/glymur/ASUSTeK/UX3407NA"
     models: ["asus-zenbook-a14-ux3407na"]
     files:
