@@ -481,6 +481,41 @@ func (s System) Patch(dir, subject, body string) (Patched, error) {
 	return patched, os.WriteFile(patched.File, text, 0o644)
 }
 
+// Systemd-boot reads images from XBOOTLDR when there is one. Only the ESP
+// can be used for the direct firmware fallback. Resolve both the same way
+// when installing and removing an entry.
+const bootPaths = `backend=""
+if command -v omarchy-boot-backend >/dev/null; then
+  backend=$(omarchy-boot-backend)
+elif command -v limine-entry-tool >/dev/null; then
+  backend=limine
+elif command -v bootctl >/dev/null; then
+  backend=systemd-boot
+fi
+
+if [ "$backend" = "systemd-boot" ]; then
+  if command -v omarchy-boot-partitions >/dev/null; then
+    layout=$(omarchy-boot-partitions)
+  else
+    # Older installations without Omarchy's partition resolver.
+    esp=$(bootctl --print-esp-path)
+    boot=$(bootctl --print-boot-path)
+    layout="$esp"$'\t'"$boot"
+  fi
+  case "$layout" in
+    $'/boot\t/boot'|$'/efi\t/efi'|$'/efi\t/boot') IFS=$'\t' read -r esp boot <<<"$layout" ;;
+    *) echo "Cannot determine where systemd-boot reads boot images." >&2; exit 1 ;;
+  esac
+else
+  # Limine's entry tool writes to the ESP.
+  esp=/boot
+  if [ "$(findmnt -no FSTYPE --mountpoint /efi 2>/dev/null || true)" = vfat ]; then
+    esp=/efi
+  fi
+  boot=$esp
+fi
+`
+
 // Script is what the owner runs, with their password, to put a compiled tree into a boot
 // image and a menu entry of its own. It is written out for them to read first. It builds an
 // initramfs for the running kernel, packs the stock kernel with it and the changed tree, and
@@ -497,30 +532,22 @@ dtb=` + quote(dtb) + `
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-backend=""
-if command -v omarchy-boot-backend >/dev/null; then
-  backend=$(omarchy-boot-backend)
-elif command -v limine-entry-tool >/dev/null; then
-  backend=limine
-elif command -v bootctl >/dev/null; then
-  backend=systemd-boot
-fi
-
+` + bootPaths + `
 if [ "$backend" != "systemd-boot" ] && [ "$backend" != "limine" ]; then
   echo "No supported boot menu (systemd-boot or limine) was found." >&2
   exit 1
 fi
 
-esp=/boot
-if [ "$(findmnt -no FSTYPE --mountpoint /efi 2>/dev/null || true)" = vfat ]; then
-  esp=/efi
+if [ "$boot" != "$esp" ] && [ -f "$esp/EFI/Linux/` + ukiName + `" ]; then
+  echo "An older test entry is on $esp. Run hw-test tree remove first." >&2
+  exit 1
 fi
 
 # A boot image is about as large as the kernel and its initramfs together. A full boot
 # partition is what breaks a later, ordinary update, so stop well short of it.
-free=$(df --output=avail -m "$esp" | tail -1)
+free=$(df --output=avail -m "$boot" | tail -1)
 if (( free < 400 )); then
-  echo "The boot partition ($esp) has only ${free} MB free. Free some first, like old test entries or old kernels." >&2
+  echo "The boot partition ($boot) has only ${free} MB free. Free some first, like old test entries or old kernels." >&2
   exit 1
 fi
 
@@ -558,12 +585,12 @@ echo "Adding the entry to the boot menu..."
 touch "$work/before"
 armed=0
 if [ "$backend" = "systemd-boot" ]; then
-  mkdir -p "$esp/EFI/Linux"
-  cp "$work/` + Entry + `.efi" "$esp/EFI/Linux/` + ukiName + `.new"
-  mv -f "$esp/EFI/Linux/` + ukiName + `.new" "$esp/EFI/Linux/` + ukiName + `"
+  mkdir -p "$boot/EFI/Linux"
+  cp "$work/` + Entry + `.efi" "$boot/EFI/Linux/` + ukiName + `.new"
+  mv -f "$boot/EFI/Linux/` + ukiName + `.new" "$boot/EFI/Linux/` + ukiName + `"
   if command -v bootctl >/dev/null && bootctl set-oneshot ` + quote(ukiName) + ` 2>/dev/null; then
     armed=1
-  elif once "$esp"; then
+  elif [ "$boot" = "$esp" ] && once "$esp"; then
     armed=1
   fi
 else
@@ -616,17 +643,16 @@ func RemoveScript() string {
 	return `#!/bin/bash
 # Written by hw-test tree remove. Takes the test entry "` + Entry + `" and its boot image away.
 set -euo pipefail
-esp=/boot
-if [ "$(findmnt -no FSTYPE --mountpoint /efi 2>/dev/null || true)" = vfat ]; then
-  esp=/efi
-fi
-uki="$esp/EFI/Linux/` + ukiName + `"
-if [ -f "$uki" ]; then
-  rm -f "$uki" "$uki.new"
-  if command -v bootctl >/dev/null; then
+` + bootPaths + `
+# Older hw-test versions could leave the same entry on the ESP.
+for partition in "$boot" "$esp"; do
+  uki="$partition/EFI/Linux/` + ukiName + `"
+  if [ -f "$uki" ] && command -v bootctl >/dev/null; then
     bootctl set-oneshot "" 2>/dev/null || true
   fi
-fi
+  rm -f "$uki" "$uki.new"
+  [ "$boot" != "$esp" ] || break
+done
 if command -v limine-entry-tool >/dev/null; then
   limine-entry-tool --remove-uki '` + Entry + `' || true
 fi
