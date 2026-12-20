@@ -147,7 +147,7 @@ func TestAFanThatShowedNowhereIsAskedAboutOnlyWithSomeoneThere(t *testing.T) {
 		h, _ := warmed(run, 0, 50, 60, 68)
 		h.start()
 		seconds(h, 3+int(deep.CoolAfter.Seconds()))
-		if h.phase != "ask" || !strings.Contains(h.view(90, 30), "up to 68 °C. Did you hear one?") {
+		if h.phase != "ask" || !strings.Contains(h.view(90, 30), "up to 68 °C. What did you hear?") {
 			t.Fatalf("phase %q:\n%s", h.phase, h.view(90, 30))
 		}
 		// The clock doesn't answer for the owner
@@ -167,6 +167,9 @@ func TestAFanThatShowedNowhereIsAskedAboutOnlyWithSomeoneThere(t *testing.T) {
 	}
 	if fanless := answer('3'); fanless.State != report.Works || !strings.Contains(fanless.Note, "no fan") {
 		t.Errorf("no fan: %+v", fanless)
+	}
+	if steady := answer('5'); steady.State != report.Partial || steady.How != report.Owner || !strings.Contains(steady.Note, "steady speed") || !strings.Contains(steady.Evidence, "No fan speed reading") {
+		t.Errorf("steady fan: %+v", steady)
 	}
 	if unknown := answer('4'); unknown.State != report.Partial || unknown.How != report.Measured {
 		t.Errorf("don't know: %+v", unknown)
@@ -247,5 +250,15 @@ func TestAWarmComputerCoolsBeforeTheLoadAndAFanlessOneIsNotKeptWaiting(t *testin
 	m.Update(tea.KeyPressMsg{Code: 'n', Mod: tea.ModCtrl})
 	if o.stopped == 0 {
 		t.Error("the load runs on after the step was skipped")
+	}
+}
+
+func TestTemperatureDropDoesNotAnnounceFanOverZeroRPM(t *testing.T) {
+	h, o := warmed(&report.Run{}, 3, 60, 93, 90)
+	o.found.Fan = "surface_fan"
+	h.start()
+	seconds(h, 3)
+	if got := h.readings(120); strings.Contains(got, "A fan started") || !strings.Contains(got, "93 to 90") {
+		t.Errorf("misleading temperature reading: %s", got)
 	}
 }

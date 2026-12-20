@@ -537,12 +537,14 @@ type Heat struct {
 	// FanRest and FanPeak are the fan's speed before the load and its highest under it.
 	FanRest, FanPeak int64
 	// Kicked is set when the temperature fell while the processor went on working at the same rate.
-	// More heat was being carried off, which is a fan starting.
+	// This can suggest a fan starting when there is no speed sensor.
 	Kicked *Kick
 	// Slowest is the lowest rate of work under load, as a share of the first seconds.
 	Slowest float64
 	// Heard is set when the owner said they heard the fan speed up, with the reading then.
 	Heard *Sample
+	// SteadyByEar means the owner heard the fan running without a change in speed.
+	SteadyByEar bool
 	// NoFan is set when the owner said the computer has no fan.
 	NoFan bool
 	// TooHot is set when the load was ended because a sensor came close to its shutdown temperature.
@@ -787,12 +789,12 @@ func watts(sys machine.System) float64 {
 	// With a charger in, the battery only makes up what the charger lacks, which says nothing
 	// of what the computer draws
 	for _, online := range sys.Glob("/sys/class/power_supply/*/online") {
-		if sys.Read(online) == "1" {
+		if sys.Read(online) == "1" && !sys.PeripheralSupply(filepath.Dir(online)) {
 			return 0
 		}
 	}
 	for _, supply := range sys.Glob("/sys/class/power_supply/*/power_now") {
-		if sys.Read(filepath.Dir(supply)+"/status") != "Discharging" {
+		if sys.Read(filepath.Dir(supply)+"/status") != "Discharging" || sys.PeripheralSupply(filepath.Dir(supply)) {
 			continue
 		}
 		if value, ok := sys.Int(supply); ok {
@@ -960,11 +962,14 @@ func (h Heat) Report() []report.Result {
 	case h.Fan != "":
 		evidence += fmt.Sprintf(". The fan (%s) went from %d to %d rpm", h.Fan, h.FanRest, h.FanPeak)
 	default:
-		evidence += ". No fan speed sensor"
-		unread = " The fan's speed can't be read, for want of a sensor."
+		evidence += ". No fan speed reading available"
+		unread = " The fan's speed can't be read."
 	}
 	if h.Kicked != nil {
-		evidence += fmt.Sprintf(". After %.0f s the temperature fell from %.0f to %.0f °C while the processor worked on at the same rate, as when a fan starts", h.Kicked.At.Seconds(), h.Kicked.From, h.Kicked.To)
+		evidence += fmt.Sprintf(". After %.0f s the temperature fell from %.0f to %.0f °C while the processor worked on at the same rate", h.Kicked.At.Seconds(), h.Kicked.From, h.Kicked.To)
+		if h.Fan == "" {
+			evidence += ", as when a fan starts"
+		}
 	}
 	if h.Heard != nil {
 		evidence += fmt.Sprintf(". The owner heard the fan speed up at %.0f °C, %.0f s in", h.Heard.Hot, h.Heard.At.Seconds())
@@ -972,10 +977,12 @@ func (h Heat) Report() []report.Result {
 	switch {
 	case !responds:
 		return []report.Result{result("fans", report.Partial, evidence, "The temperature sensors can be read, but barely moved between rest and full load.")}
-	case rose || h.Kicked != nil:
+	case rose || (h.Fan == "" && h.Kicked != nil):
 		return []report.Result{result("fans", report.Works, evidence, strings.TrimSpace(unread))}
 	case h.Heard != nil:
 		return []report.Result{{Check: "fans", State: report.Works, How: report.Owner, Evidence: report.Scrub(evidence, 380), Note: strings.TrimSpace(unread)}}
+	case h.SteadyByEar:
+		return []report.Result{{Check: "fans", State: report.Partial, How: report.Owner, Evidence: report.Scrub(evidence, 380), Note: "The owner heard the fan running at a steady speed. Its RPM could not be measured."}}
 	case h.NoFan:
 		return []report.Result{{Check: "fans", State: report.Works, How: report.Owner, Evidence: report.Scrub(evidence, 380), Note: "This computer has no fan, by its owner's word. Its temperatures can be read and answer to load."}}
 	case h.Fan != "":
@@ -986,7 +993,7 @@ func (h Heat) Report() []report.Result {
 
 // FanUnseen is the fans check's note when the temperatures answer to load and nothing showed
 // a fan starting. Whether the computer has a fan at all is then for its owner to say.
-const FanUnseen = "The temperatures can be read and answer to load. No fan was seen starting, and there is no sensor for its speed."
+const FanUnseen = "The temperatures can be read and answer to load. Fan speed could not be measured. The test could not tell whether it changed."
 
 // Test is one of the tests, as the app offers it, with its name, what it says while it runs and
 // what it measures.

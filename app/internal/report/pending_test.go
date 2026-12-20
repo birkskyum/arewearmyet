@@ -52,7 +52,7 @@ func TestACrashInAnyStepIsThatStepsResult(t *testing.T) {
 	run := &Run{}
 	Pending{Step: "Camera"}.Crashed(run, "camera")
 	camera, _ := run.Get("camera")
-	if camera.State != Broken || camera.Evidence != "the computer restarted by itself during the test's Camera step, before the step finished" {
+	if camera.State != Broken || camera.How != Measured || camera.Evidence != "the computer restarted by itself during the test's Camera step, before the step finished" {
 		t.Errorf("camera: %+v", camera)
 	}
 }

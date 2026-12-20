@@ -806,3 +806,30 @@ func TestTheNetworkCableIsTestedByReachingTheRouterThroughIt(t *testing.T) {
 		t.Errorf("offered: %+v", offered)
 	}
 }
+
+func TestCoolingDoesNotOverrideSteadyFanReadings(t *testing.T) {
+	for _, rpm := range []int64{0, 1800} {
+		h := Heat{Sensors: 76, Rest: 42, Peak: 93, After: 51, Loaded: 33 * time.Second, Fan: "surface_fan", FanRest: rpm, FanPeak: rpm,
+			Kicked: &Kick{At: 25 * time.Second, From: 93, To: 90}}
+		got := one(t, h.Report(), "fans")
+		if got.State != report.Partial || !strings.Contains(got.Evidence, "fell from 93 to 90") || strings.Contains(got.Evidence, "as when a fan starts") {
+			t.Errorf("%d rpm: %+v", rpm, got)
+		}
+	}
+}
+
+func TestAccessoryPowerDoesNotCountAsSystemDraw(t *testing.T) {
+	root := t.TempDir()
+	dir := filepath.Join(root, "sys/class/power_supply/accessory")
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for k, v := range map[string]string{"scope": "Device", "status": "Discharging", "power_now": "250000"} {
+		if err := os.WriteFile(filepath.Join(dir, k), []byte(v+"\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if got := watts(machine.Fixture(root)); got != 0 {
+		t.Errorf("counted peripheral power: %v W", got)
+	}
+}

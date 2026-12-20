@@ -35,6 +35,19 @@ func (s System) Read(p string) string {
 	return strings.TrimSpace(line)
 }
 
+// PeripheralSupply identifies power supplies that belong to a device, such as a
+// pen or keyboard. Older fixtures may lack scope, so also recognize HID batteries.
+func (s System) PeripheralSupply(supply string) bool {
+	switch s.Read(supply + "/scope") {
+	case "Device":
+		return true
+	case "System":
+		return false
+	}
+	hid, _ := filepath.Match("hid-*-battery-*", filepath.Base(supply))
+	return hid
+}
+
 // readLimit is how long one file may take. A file under /sys is answered by a driver, and a
 // driver whose hardware or firmware is broken can leave a read hanging for good.
 const readLimit = 2 * time.Second

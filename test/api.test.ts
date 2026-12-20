@@ -58,21 +58,6 @@ const machine = (token: string) => ({ 'x-machine-token': token });
 const tick = () => new Promise((resolve) => setTimeout(resolve, 5));
 const run = (results: unknown[], extra: Record<string, unknown> = {}) => ({ mode: 'agent', model: YOGA, kernel: '7.3.0-59-omarchy', results, ...extra });
 
-test('identifies the Galaxy Book4 Edge 15 and Surface Pro 12th Edition from installer IDs alone', async () => {
-  const reports = {
-    'samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7': 'samsung-galaxy-book4-edge-15',
-    'microsoft-corporation/surface-pro-13in-12th-ed-snapdragon/60d9e07d': 'microsoft-surface-pro-12th-edition',
-  };
-  for (const [dir, model] of Object.entries(reports)) {
-    const { chids } = JSON.parse(readFileSync(`reports/${dir}/report.json`, 'utf8'));
-    const query = new URLSearchParams();
-    for (const { type, value } of chids) query.append('chid', `${type}:${value}`);
-    const { body } = await call('GET', `/api/match?${query}`);
-    assert.equal(body.model, model, dir);
-    assert.equal(body.by, 'hardware IDs', dir);
-  }
-});
-
 test('says which system each result was seen on, so a result from another distro is not taken for Omarchy', async () => {
   const sent = await call('POST', '/api/runs', { mode: 'quick', model: 'hp-omnibook-x-14-fe', os: 'Ubuntu 25.10', kernel: '7.2.0-18-qcom-x1e', results: [{ check: 'wifi', state: 'works', how: 'measured' }] }, machine('machine-u-'.padEnd(40, 'u')));
   assert.equal(sent.status, 201);
@@ -663,4 +648,33 @@ test('redirects /add-model to Models Discussions with allowlisted form params', 
   assert.equal(location.searchParams.get('hwids'), 'abc');
   assert.equal(location.searchParams.get('probe'), null);
   assert.equal(location.searchParams.get('ignored'), null);
+});
+
+test("matches the installer's hardware reports without a model name or device tree", async () => {
+  // Each report has a list of IDs in decreasing specificity. The last IDs often match other models.
+  const examples = {
+    'samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7': 'samsung-galaxy-book4-edge-15',
+    'microsoft-corporation/surface-pro-13in-12th-ed-snapdragon/60d9e07d': 'microsoft-surface-pro-12th-edition',
+    'asus/vivobook-s16-s3607na/0bbe273e': 'asus-vivobook-s16-s3607na',
+    'microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon/191a6471': 'microsoft-surface-pro-12th-edition',
+    'dell-inc/inspiron-14-5441/a1c78b83': 'dell-inspiron-14-5441',
+    'samsung-electronics-co-ltd/galaxy-book-go-lte/4338fec4': 'samsung-galaxy-book-go',
+    'microsoft-corporation/microsoft-surface-pro-11th-edition/de0f362c': 'microsoft-surface-pro-11',
+    'lenovo/21n1001qus/8698a18f': 'lenovo-thinkpad-t14s-gen-6-snapdragon',
+    'lenovo/83ed/a6d8d41f': YOGA,
+    'fujitsu-client-computing-limited/fmvuh09001/5742c5b1': 'fujitsu-fmv-note-u-snapdragon',
+    'lenovo/83hl/f270f779': 'lenovo-ideapad-slim-5x-14q8x9',
+    'microsoft-corporation/surface-pro-13in-12th-ed-snapdragon/18e69f34': 'microsoft-surface-pro-12th-edition',
+    'hp/hp-omnibook-ultra-laptop-14-kg0xxx/37bd9560': 'hp-omnibook-ultra-14-kg0',
+    'asus/zenbook-a14-ux3407na/32666605': 'asus-zenbook-a14-ux3407na',
+    'asustek-computer-inc/asus-vivobook-s-15-s5507qa-s5507qad/facf4b5e': 'asus-vivobook-s15-s5507',
+  };
+  for (const [dir, expected] of Object.entries(examples)) {
+    const report = JSON.parse(readFileSync(`reports/${dir}/report.json`, 'utf8'));
+    const query = new URLSearchParams();
+    for (const { type, value } of report.chids) query.append('chid', `${type}:${value}`);
+    const { body } = await call('GET', `/api/match?${query}`);
+    assert.equal(body.model, expected, dir);
+    assert.equal(body.by, 'hardware IDs', dir);
+  }
 });

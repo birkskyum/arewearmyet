@@ -126,7 +126,8 @@ func TestFrameSkipsIRCameraAndStopsEarlyOnNonPPM(t *testing.T) {
 	os.WriteFile(filepath.Join(dir, "raw.bin"), []byte("RAW-GREYSCALE-NON-PPM-PIXELS-0123456789"), 0o600)
 
 	// Camera 1 is an IR camera listed first; camera 2 is the RGB webcam.
-	fakeCam(t, `if [ "$1" = "-l" ]; then
+	fakeCam(t, `[ "$3" = "-I" ] && exit 0
+if [ "$1" = "-l" ]; then
   echo "Available cameras:"
   echo "1: Internal IR camera (/base/soc@0/camera@10)"
   echo "2: Internal front camera (/base/soc@0/camera@36)"
@@ -156,7 +157,8 @@ exit 1
 	}
 
 	// Single camera that negotiates raw non-PPM frames stops quickly and surfaces stream hint.
-	fakeCam(t, `if [ "$1" = "-l" ]; then
+	fakeCam(t, `[ "$3" = "-I" ] && exit 0
+if [ "$1" = "-l" ]; then
   echo "Available cameras:"
   echo "1: Internal front camera"
   exit 0
@@ -836,5 +838,29 @@ func TestInstallHintMatchesDistroPackageManager(t *testing.T) {
 		if got := InstallHint("libcamera-tools"); got != tc.want {
 			t.Errorf("with %s: InstallHint = %q, want %q", tc.bin, got, tc.want)
 		}
+	}
+}
+
+func TestRecorderExitCanBeObservedByCleanupAndMeter(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "pw-record"), []byte("#!/bin/sh\nexit 1\n"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", dir)
+	r, err := Record(filepath.Join(dir, "test.wav"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case <-r.done:
+	case <-time.After(3 * time.Second):
+		t.Fatal("fixture did not exit")
+	}
+	if r.EarlyError() == nil {
+		t.Fatal("lost early recorder failure")
+	}
+	r.Stop()
+	if r.EarlyError() == nil {
+		t.Fatal("cleanup consumed the recorder's exit status")
 	}
 }

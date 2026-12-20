@@ -676,3 +676,50 @@ func TestProbesExternalDisplayAndHDMIIndependently(t *testing.T) {
 	})
 	expect(t, run, map[string]string{"external-display": report.Works, "hdmi": report.Works})
 }
+
+func TestBatteryCapacityPairs(t *testing.T) {
+	for _, tc := range []struct{ design, want string }{
+		{"84152000", "full 70.016 Wh, design 84.152 Wh, cycles 1"},
+		{"0", "full 4.250 Ah, design 4.500 Ah, cycles 1"},
+		{"missing", "full 4.250 Ah, design 4.500 Ah, cycles 1"},
+	} {
+		run, _ := fixture(t, func(root string) {
+			for name, value := range map[string]string{"capacity": "75", "energy_full": "70016000", "energy_full_design": tc.design, "charge_full": "4250000", "charge_full_design": "4500000", "cycle_count": "1"} {
+				write(t, root, "sys/class/power_supply/qcom-battmgr-bat/"+name, value+"\n")
+			}
+		})
+		got, _ := run.Get("battery")
+		if got.State != report.Works || !strings.Contains(got.Evidence, "75%") || !strings.Contains(got.Evidence, tc.want) || strings.Contains(got.Evidence, "83%") || strings.Count(got.Evidence, "design") != 1 {
+			t.Errorf("capacity %s: %+v", tc.design, got)
+		}
+	}
+}
+
+func TestBatteryIgnoresPeripheralCharge(t *testing.T) {
+	for _, tc := range []struct{ name, scope string }{
+		{"hid-0018:04F3:4504.0005-battery-7", "Device"},
+		{"hid-0018:04F3:4504.0005-battery-7", ""},
+		{"wireless-keyboard", "Device"},
+	} {
+		for _, laptop := range []bool{true, false} {
+			run, _ := fixture(t, func(root string) {
+				// The accessory sorts after BAT1 and used to replace its reading.
+				if err := os.RemoveAll(filepath.Join(root, "sys/class/power_supply/qcom-battmgr-bat")); err != nil {
+					t.Fatal(err)
+				}
+				if laptop {
+					for k, v := range map[string]string{"type": "Battery", "capacity": "64", "status": "Discharging"} {
+						write(t, root, "sys/class/power_supply/BAT1/"+k, v+"\n")
+					}
+				}
+				for k, v := range map[string]string{"type": "Battery", "capacity": "0", "status": "Unknown", "scope": tc.scope} {
+					write(t, root, "sys/class/power_supply/"+tc.name+"/"+k, v+"\n")
+				}
+			})
+			got, _ := run.Get("battery")
+			if laptop && (got.State != report.Works || got.Evidence != "BAT1 at 64%, Discharging") || !laptop && got.State != report.Broken {
+				t.Errorf("%s scope %q with system battery %t: %+v", tc.name, tc.scope, laptop, got)
+			}
+		}
+	}
+}

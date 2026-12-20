@@ -455,20 +455,38 @@ func sound(sys machine.System, facts *Facts, measured set) {
 func power(sys machine.System, facts *Facts, measured set) {
 	battery, charging, chargingState := "", "", ""
 	for _, supply := range sys.Glob("/sys/class/power_supply/*") {
+		if sys.PeripheralSupply(supply) {
+			continue
+		}
 		name := filepath.Base(supply)
 		switch sys.Read(supply + "/type") {
 		case "Battery":
 			percent, ok := sys.Int(supply + "/capacity")
+			capacity := ""
 			// Qualcomm's battery manager gives energy or charge, not always a percentage
 			for _, kind := range []string{"energy", "charge"} {
 				now, hasNow := sys.Int(supply + "/" + kind + "_now")
 				full, hasFull := sys.Int(supply + "/" + kind + "_full")
+				// A driver can report a design capacity that differs from the
+				// specification. Keep comparable readings together without inferring wear.
+				if capacity == "" && hasFull && full > 0 {
+					if design, found := sys.Int(supply + "/" + kind + "_full_design"); found && design > 0 {
+						unit := "Wh"
+						if kind == "charge" {
+							unit = "Ah"
+						}
+						capacity = fmt.Sprintf(", full %.3f %s, design %.3f %s", float64(full)/1e6, unit, float64(design)/1e6, unit)
+						if cycles, found := sys.Int(supply + "/cycle_count"); found && cycles >= 0 {
+							capacity += fmt.Sprintf(", cycles %d", cycles)
+						}
+					}
+				}
 				if !ok && hasNow && hasFull && full > 0 {
 					percent, ok = now*100/full, true
 				}
 			}
 			if ok {
-				battery = fmt.Sprintf("%s at %d%%, %s", name, percent, sys.Read(supply+"/status"))
+				battery = fmt.Sprintf("%s at %d%%, %s", name, percent, sys.Read(supply+"/status")) + capacity
 			}
 		case "USB", "Mains", "USB_PD", "USB_C":
 			if sys.Read(supply+"/online") != "1" {

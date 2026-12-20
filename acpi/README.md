@@ -9,7 +9,7 @@ values and can differ from a running machine where the firmware fills fields in 
 dumps published here first. Each folder's SOURCE.md says where its tables came from. The SoC serial number (SOSN)
 is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. Disassemble a table with `iasl -d`.
 
-98 of 118 models have at least one dump.
+99 of 118 models have at least one dump.
 
 | Model | Dumps |
 | --- | --- |
@@ -33,8 +33,8 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 | ASUS Zenbook A14 | [asus-zenbook-a14-ux3407q](aarch64-laptops/asus-zenbook-a14-ux3407q) |
 | ASUS Ascent QN10 | [asus-qn10-16e](aarch64-laptops/asus-qn10-16e) |
 | ASUS ProArt PZ14 | [hardware-reports/asus/proart-pz14-ht7407na](../reports/asus/proart-pz14-ht7407na), [firmware/asus-proart-pz14-ht7407](firmware/asus-proart-pz14-ht7407) |
-| ASUS Vivobook S16 (S3607NA) | [firmware/asus-vivobook-s16-s3607na](firmware/asus-vivobook-s16-s3607na) |
-| ASUS Zenbook A14 (X2) | [asus-zenbook-a14-ux3407na](aarch64-laptops/asus-zenbook-a14-ux3407na) |
+| ASUS Vivobook S16 (S3607NA) | [firmware/asus-vivobook-s16-s3607na](firmware/asus-vivobook-s16-s3607na), [hardware-reports/asus/vivobook-s16-s3607na](../reports/asus/vivobook-s16-s3607na) |
+| ASUS Zenbook A14 (X2) | [asus-zenbook-a14-ux3407na](aarch64-laptops/asus-zenbook-a14-ux3407na), [hardware-reports/asus/zenbook-a14-ux3407na](../reports/asus/zenbook-a14-ux3407na) |
 | ASUS Zenbook A16 | [asus-zenbook-a16-ux3607oa](aarch64-laptops/asus-zenbook-a16-ux3607oa) |
 | Dell Inspiron 14 5441 | [dell-inspiron-14-5441-x1p-42-100](aarch64-laptops/dell-inspiron-14-5441-x1p-42-100), [dell-inspron-14-5441-x1p-64-100](aarch64-laptops/dell-inspron-14-5441-x1p-64-100), [hardware-reports/dell-inc/inspiron-14-5441](../reports/dell-inc/inspiron-14-5441) |
 | Dell Inspiron 14 Plus 7441 | [dell-inspiron-14-7441-x1e-80-100](aarch64-laptops/dell-inspiron-14-7441-x1e-80-100) |
@@ -42,6 +42,7 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 | Dell Latitude 7455 | [dell-latitude-7455](aarch64-laptops/dell-latitude-7455) |
 | Dell XPS 13 9345 | [dell-xps-9345](aarch64-laptops/dell-xps-9345) |
 | Dynabook XD5 | [firmware/dynabook-xd5](firmware/dynabook-xd5) |
+| Fujitsu FMV Note U | [hardware-reports/fujitsu-client-computing-limited/fmvuh09001](../reports/fujitsu-client-computing-limited/fmvuh09001) |
 | Honor MagicBook Art 14 | [honor-mro-521](aarch64-laptops/honor-mro-521), [honor-magicbook-art-14](aarch64-laptops/honor-magicbook-art-14) |
 | HP EliteBook 6 G1q | [hp-elitebook-6-g1q](aarch64-laptops/hp-elitebook-6-g1q) |
 | HP EliteBook Ultra G1q | [hp-elitebook-ultra-g1q](aarch64-laptops/hp-elitebook-ultra-g1q) |
@@ -52,20 +53,20 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 | HP OmniBook X 14 | [hp-omnibook-x14-fe0xxx](aarch64-laptops/hp-omnibook-x14-fe0xxx), [hardware-reports/hp/hp-omnibook-x-laptop-14-fe0xxx](../reports/hp/hp-omnibook-x-laptop-14-fe0xxx) |
 | HP EliteBook 6 G2q | [firmware/hp-elitebook-6-g2q](firmware/hp-elitebook-6-g2q) |
 | HP OmniBook 5 14 (2026) | [firmware/hp-omnibook-5-14-he1](firmware/hp-omnibook-5-14-he1) |
-| HP OmniBook Ultra 14 | [arewearmyet/hp-omnibook-ultra-14-kg0](hp-omnibook-ultra-14-kg0) |
+| HP OmniBook Ultra 14 | [arewearmyet/hp-omnibook-ultra-14-kg0](hp-omnibook-ultra-14-kg0), [hardware-reports/hp/hp-omnibook-ultra-laptop-14-kg0xxx](../reports/hp/hp-omnibook-ultra-laptop-14-kg0xxx) |
 | HP OmniBook X 14 (14-kr0) | [firmware/hp-omnibook-x-14-kr0](firmware/hp-omnibook-x-14-kr0) |
 | HP OmniBook X 16 (16-cp0) | [firmware/hp-omnibook-x-14-kr0](firmware/hp-omnibook-x-14-kr0) |
 | HP OmniBook X 14 (2026) | [hardware-reports/hp/hp-omnibook-x-laptop-14-kr1xxx](../reports/hp/hp-omnibook-x-laptop-14-kr1xxx) |
 | Lenovo IdeaCentre Mini x | [lenovo-ideacentre-01q8x10](aarch64-laptops/lenovo-ideacentre-01q8x10) |
 | Lenovo IdeaPad 5x 2-in-1 | [lenovo-ideapad-5-2in1-83GH-14Q8X9](aarch64-laptops/lenovo-ideapad-5-2in1-83GH-14Q8X9) |
 | Lenovo IdeaPad Slim 3x | [lenovo-ideapad-slim3x-15q8x10-WCN7850](aarch64-laptops/lenovo-ideapad-slim3x-15q8x10-WCN7850), [hardware-reports/lenovo/83n3](../reports/lenovo/83n3) |
-| Lenovo IdeaPad Slim 5x | [lenovo-ideapad-5-slim-14Q8X9](aarch64-laptops/lenovo-ideapad-5-slim-14Q8X9), [lenovo-xiaoxin-14-q8x9](aarch64-laptops/lenovo-xiaoxin-14-q8x9) |
+| Lenovo IdeaPad Slim 5x | [lenovo-ideapad-5-slim-14Q8X9](aarch64-laptops/lenovo-ideapad-5-slim-14Q8X9), [lenovo-xiaoxin-14-q8x9](aarch64-laptops/lenovo-xiaoxin-14-q8x9), [hardware-reports/lenovo/83hl](../reports/lenovo/83hl) |
 | Lenovo IdeaPad Vibe | [firmware/lenovo-ideapad-vibe-14q8x12](firmware/lenovo-ideapad-vibe-14q8x12) |
 | Lenovo IdeaPad Vibe 15 | [firmware/lenovo-ideapad-vibe-14q8x12](firmware/lenovo-ideapad-vibe-14q8x12) |
 | Lenovo ThinkBook 16 G7 QOY | [lenovo-thinkbook-16-g7-qoy](aarch64-laptops/lenovo-thinkbook-16-g7-qoy) |
 | Lenovo ThinkCentre neo 50q QC | [firmware/lenovo-thinkcentre-neo-50q-qc](firmware/lenovo-thinkcentre-neo-50q-qc), [hardware-reports/lenovo/13c8cto1ww](../reports/lenovo/13c8cto1ww) |
-| Lenovo ThinkPad T14s Gen 6 | [lenovo-thinkpad-t14s](aarch64-laptops/lenovo-thinkpad-t14s), [lenovo-thinkpad-t14s-120hz-64gb](aarch64-laptops/lenovo-thinkpad-t14s-120hz-64gb) |
-| Lenovo Yoga Slim 7x | [lenovo-yoga-slim-7x](aarch64-laptops/lenovo-yoga-slim-7x) |
+| Lenovo ThinkPad T14s Gen 6 | [lenovo-thinkpad-t14s](aarch64-laptops/lenovo-thinkpad-t14s), [lenovo-thinkpad-t14s-120hz-64gb](aarch64-laptops/lenovo-thinkpad-t14s-120hz-64gb), [hardware-reports/lenovo/21n1001qus](../reports/lenovo/21n1001qus) |
+| Lenovo Yoga Slim 7x | [lenovo-yoga-slim-7x](aarch64-laptops/lenovo-yoga-slim-7x), [hardware-reports/lenovo/83ed](../reports/lenovo/83ed) |
 | Lenovo IdeaPad 5x 2-in-1 Gen 11 | [firmware/lenovo-ideapad-5x-2-in-1-14q8y11](firmware/lenovo-ideapad-5x-2-in-1-14q8y11) |
 | Lenovo IdeaPad Slim 5x 13 Gen 11 | [firmware/lenovo-ideapad-slim-5x-13q8y11](firmware/lenovo-ideapad-slim-5x-13q8y11) |
 | Lenovo IdeaPad Slim 5x 15 Gen 11 | [firmware/lenovo-ideapad-slim-5x-15q8y11](firmware/lenovo-ideapad-slim-5x-15q8y11) |
@@ -80,7 +81,7 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 | Microsoft Surface Laptop 8 (13.8") | [microsoft-surface-8-x2e-80-100](aarch64-laptops/microsoft-surface-8-x2e-80-100) |
 | Microsoft Surface Laptop 8 (15") | [hardware-reports/unknown/unknown/94bdf4be](../reports/unknown/unknown/94bdf4be) |
 | Microsoft Surface Pro 12-inch (2nd Edition) | [firmware/microsoft-surface-pro-12in-2nd-edition](firmware/microsoft-surface-pro-12in-2nd-edition) |
-| Microsoft Surface Pro 12th Edition | [hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon](../reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon), [firmware/microsoft-surface-pro-12th-edition](firmware/microsoft-surface-pro-12th-edition) |
+| Microsoft Surface Pro 12th Edition | [hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon](../reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon), [hardware-reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon](../reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon), [firmware/microsoft-surface-pro-12th-edition](firmware/microsoft-surface-pro-12th-edition) |
 | Qualcomm Snapdragon Dev Kit for Windows | [qualcomm-snapdragon-dev-kit](aarch64-laptops/qualcomm-snapdragon-dev-kit) |
 | Samsung Galaxy Book4 Edge 16 | [hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/a220b319](../reports/samsung-electronics-co-ltd/galaxy-book4-edge/a220b319) |
 | Samsung Galaxy Book4 Edge 14 | [samsung-galaxybook4-edge](aarch64-laptops/samsung-galaxybook4-edge) |
@@ -106,7 +107,7 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 | Microsoft Surface Pro X | [microsoft-surface-prox](aarch64-laptops/microsoft-surface-prox), [linux-surface/surface_pro_x_sq1](linux-surface/surface_pro_x_sq1), [linux-surface/surface_pro_x_sq2](linux-surface/surface_pro_x_sq2), [hardware-reports/microsoft-corporation/surface-pro-x](../reports/microsoft-corporation/surface-pro-x) |
 | Samsung Galaxy Book2 | [samsung-galaxybook2](aarch64-laptops/samsung-galaxybook2) |
 | Samsung Galaxy Book2 Go | [samsung-galaxybook2-go](aarch64-laptops/samsung-galaxybook2-go) |
-| Samsung Galaxy Book Go | [samsung-galaxy-book-go](aarch64-laptops/samsung-galaxy-book-go) |
+| Samsung Galaxy Book Go | [samsung-galaxy-book-go](aarch64-laptops/samsung-galaxy-book-go), [hardware-reports/samsung-electronics-co-ltd/galaxy-book-go-lte](../reports/samsung-electronics-co-ltd/galaxy-book-go-lte) |
 | Samsung Galaxy Book Go 5G | [samsung-galaxy-book-go-5g](aarch64-laptops/samsung-galaxy-book-go-5g), [hardware-reports/samsung-electronics-co-ltd/galaxy-book-go-5g](../reports/samsung-electronics-co-ltd/galaxy-book-go-5g) |
 | Samsung Galaxy Book S | [samsung-galaxy-book-s](aarch64-laptops/samsung-galaxy-book-s) |
 | TCL Book 14 Go | [tcl-book-14-go](aarch64-laptops/tcl-book-14-go) |
@@ -119,7 +120,6 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 - Acer Swift Go 14 AI
 - ASUS ProArt PZ13
 - ASUS Vivobook 16
-- Fujitsu FMV Note U
 - HP OmniBook 5 16
 - HP ProBook 4 G1q
 - HP EliteBook X G2q
@@ -153,12 +153,5 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 - [lenovo-thinkcentre-neo-50q-qc](aarch64-laptops/lenovo-thinkcentre-neo-50q-qc)
 - [samsung-galaxy-book4-edge-16-np960xmb](aarch64-laptops/samsung-galaxy-book4-edge-16-np960xmb)
 - [samsung-galaxy-book6-edge-16](aarch64-laptops/samsung-galaxy-book6-edge-16)
-- [hardware-reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon](../reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon)
-- [hardware-reports/asus/vivobook-s16-s3607na](../reports/asus/vivobook-s16-s3607na)
-- [hardware-reports/samsung-electronics-co-ltd/galaxy-book-go-lte](../reports/samsung-electronics-co-ltd/galaxy-book-go-lte)
-- [hardware-reports/lenovo/21n1001qus](../reports/lenovo/21n1001qus)
-- [hardware-reports/lenovo/83ed](../reports/lenovo/83ed)
-- [hardware-reports/fujitsu-client-computing-limited/fmvuh09001](../reports/fujitsu-client-computing-limited/fmvuh09001)
-- [hardware-reports/lenovo/83hl](../reports/lenovo/83hl)
-- [hardware-reports/hp/hp-omnibook-ultra-laptop-14-kg0xxx](../reports/hp/hp-omnibook-ultra-laptop-14-kg0xxx)
-- [hardware-reports/asus/zenbook-a14-ux3407na](../reports/asus/zenbook-a14-ux3407na)
+- [hardware-reports/asustek-computer-inc/asus-vivobook-s-15-s5507qa-s5507qad](../reports/asustek-computer-inc/asus-vivobook-s-15-s5507qa-s5507qad)
+- [hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7](../reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7)

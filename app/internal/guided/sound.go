@@ -389,6 +389,18 @@ type meterMsg struct{ level int }
 type recordedMsg struct{ samples []int16 }
 
 type playedMsg struct{ err error }
+type recordingErrorMsg struct{}
+
+// Without a usable signal there is no evidence for a pass, even if Enter is
+// pressed during playback. Let the owner retry, skip, or confirm silence.
+func silentRecording() choice {
+	return choice{
+		question: "The recording was almost silent. Check the selected microphone, mute and input level.",
+		options:  []string{"Try again", "Skip this test", "I couldn't hear my voice"},
+	}
+}
+
+const audioRetry = "Playback failed. Press Enter to retry or s to skip."
 
 // microphones records a few seconds, measures how loud the recording is, and plays it back made as
 // loud as the test tone. A recording is numbers, so its level is the microphone's doing alone. A
@@ -398,7 +410,7 @@ type microphones struct {
 	run       *report.Run
 	dir       string
 	speakers  *speakers
-	phase     string // intro, recording, playing, ask, note
+	phase     string // intro, recording, playing, ask, note, record-error, play-error
 	recording *tools.Recording
 	began     time.Time
 	level     int
@@ -433,7 +445,7 @@ func (m *microphones) done() bool     { return m.over }
 
 func (m *microphones) keys() string {
 	switch m.phase {
-	case "intro":
+	case "intro", "record-error", "play-error":
 		return "Enter to start recording · s to skip"
 	case "recording":
 		return "Recording…"
@@ -446,23 +458,34 @@ func (m *microphones) keys() string {
 }
 
 func (m *microphones) record() tea.Cmd {
-	recording, err := tools.Record(filepath.Join(m.dir, "voice.wav"))
+	recording, err := recordAudio(filepath.Join(m.dir, "voice.wav"))
 	if err != nil {
-		m.run.Set("microphones", report.Broken, report.Measured, "recording didn't start ("+err.Error()+")", "")
-		m.over = true
+		m.phase = "record-error"
 		return nil
 	}
 	m.recording, m.began, m.phase, m.level = recording, time.Now(), "recording", 0
-	return m.tick()
+	return tickRecording(m.recording, m.began)
 }
 
-func (m *microphones) tick() tea.Cmd {
+func (m *microphones) cleanup() {
+	if m.recording != nil {
+		m.recording.Stop()
+		m.recording = nil
+	}
+}
+
+// Capture the current recording before scheduling the tick. Skipping a step
+// can clear the reference while an outstanding tick is still running.
+func tickRecording(rec *tools.Recording, began time.Time) tea.Cmd {
 	return tea.Tick(100*time.Millisecond, func(time.Time) tea.Msg {
-		if time.Since(m.began) >= recordFor {
-			return recordedMsg{samples: audio.Samples(m.recording.Stop())}
+		if rec.EarlyError() != nil {
+			return recordingErrorMsg{}
+		}
+		if time.Since(began) >= recordFor {
+			return recordedMsg{samples: audio.Samples(rec.Stop())}
 		}
 		// The loudness of the last fifth of a second written so far
-		samples := audio.Samples(m.recording.SoFar())
+		samples := audio.Samples(rec.SoFar())
 		if len(samples) > audio.Rate/5 {
 			samples = samples[len(samples)-audio.Rate/5:]
 		}
@@ -497,10 +520,26 @@ func (m *microphones) verdict() string {
 
 func (m *microphones) update(msg tea.Msg) tea.Cmd {
 	switch msg := msg.(type) {
+	case recordingErrorMsg:
+		if m.phase == "recording" {
+			m.recording = nil
+			m.phase = "record-error"
+		}
 	case meterMsg:
+		if m.phase != "recording" {
+			return nil
+		}
 		m.level = msg.level
-		return m.tick()
+		return tickRecording(m.recording, m.began)
 	case recordedMsg:
+		if m.phase != "recording" {
+			return nil
+		}
+		m.recording = nil
+		if len(msg.samples) < audio.Rate/5 {
+			m.phase = "record-error"
+			return nil
+		}
 		m.loudest = audio.Loudest(msg.samples)
 		boosted, gain := audio.Boost(msg.samples)
 		m.gain = gain
@@ -516,6 +555,9 @@ func (m *microphones) update(msg tea.Msg) tea.Cmd {
 			question = fmt.Sprintf("That was your recording, played %.0f times louder than it was recorded. Is your voice clear?", gain)
 		}
 		m.ask = choice{question: question, options: []string{"Yes, clear", "Muffled, distorted or noisy", "I can't make out my voice", "Something else", "Record again"}}
+		if m.silent() {
+			m.ask = silentRecording()
+		}
 		m.phase = "playing"
 		file := filepath.Join(m.dir, "voice-played.wav")
 		if err := os.WriteFile(file, audio.WAV(boosted, 1), 0o600); err != nil {
@@ -523,10 +565,17 @@ func (m *microphones) update(msg tea.Msg) tea.Cmd {
 		}
 		return func() tea.Msg { return playedMsg{err: tools.Play(file, recordFor+3*time.Second)} }
 	case playedMsg:
-		m.phase = "ask"
+		if m.phase != "playing" {
+			return nil
+		}
+		if msg.err != nil {
+			m.phase = "play-error"
+		} else {
+			m.phase = "ask"
+		}
 	case tea.KeyPressMsg:
 		switch m.phase {
-		case "intro":
+		case "intro", "record-error", "play-error":
 			switch msg.String() {
 			case "enter", "space":
 				return m.record()
@@ -538,7 +587,19 @@ func (m *microphones) update(msg tea.Msg) tea.Cmd {
 				m.run.Set("microphones", state, report.Owner, m.measured(), note)
 				m.over = true
 			}
-			switch m.ask.update(msg) {
+			answer := m.ask.update(msg)
+			if m.silent() {
+				switch answer {
+				case 0:
+					m.phase = "intro"
+				case 1:
+					m.over = true
+				case 2:
+					set(report.Broken, "No voice can be made out in the recording.")
+				}
+				return nil
+			}
+			switch answer {
 			case 0:
 				// Clear, but a quiet recording is still a microphone that needs its level raised
 				if m.quiet() {
@@ -577,6 +638,10 @@ func meter(level, width int) string {
 
 func (m *microphones) view(width, height int) string {
 	switch m.phase {
+	case "record-error":
+		return wrap("Recording failed. Check the microphone input. Press Enter to retry or s to skip.", width)
+	case "play-error":
+		return wrap(audioRetry, width)
 	case "intro":
 		text := "Your own voice through the microphone. Press Enter, then say a few words in your normal voice. It records four seconds, measures how loud the recording is, and plays it back, so you can hear how clear it is."
 		if m.speakers != nil && m.speakers.phase != "intro" && !m.speakers.heardTone() {

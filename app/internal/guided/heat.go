@@ -41,6 +41,7 @@ type heat struct {
 	waited   int
 	results  []report.Result
 	handsOff bool
+	steady   bool
 	// byEar is set on a computer with no fan speed sensor, where only the owner can say when
 	// the fan starts. The step is then one of those done with the owner, under its own name.
 	// sensor is set where the fan's speed can be read, and nothing is asked.
@@ -129,7 +130,9 @@ func sawFan(found deep.Heat) bool {
 
 // conclude writes the result and shows it.
 func (h *heat) conclude() tea.Cmd {
-	h.results = h.warming.Heat().Report()
+	found := h.warming.Heat()
+	found.SteadyByEar = h.steady
+	h.results = found.Report()
 	for _, result := range h.results {
 		keep(h.run, result)
 	}
@@ -164,8 +167,8 @@ func (h *heat) update(msg tea.Msg) tea.Cmd {
 				// Only a person can say whether a fan that showed in no reading ran, or isn't there
 				if found := h.warming.Heat(); !sawFan(found) && found.Sensors > 0 && !h.handsOff {
 					h.phase = "ask"
-					h.ask = choice{question: fmt.Sprintf("Nothing in the readings showed a fan starting, up to %.0f °C. Did you hear one?", found.Peak),
-						options: []string{"Yes, it sped up", "No, I heard no fan", "This computer has no fan", "I don't know"}}
+					h.ask = choice{question: fmt.Sprintf("No fan speed reading was available up to %.0f °C. What did you hear?", found.Peak),
+						options: []string{"Yes, it sped up", "No, I heard no fan", "This computer has no fan", "I don't know", "The fan ran at a steady speed"}}
 					return nil
 				}
 				return h.conclude()
@@ -207,6 +210,8 @@ func (h *heat) update(msg tea.Msg) tea.Cmd {
 				h.warming.Heard()
 			case 2:
 				h.warming.NoFan()
+			case 4:
+				h.steady = true
 			}
 			return h.conclude()
 		case "shown":
@@ -282,7 +287,7 @@ func (h *heat) readings(width int) string {
 		lines = append(lines, wrap(fmt.Sprintf("The fan (%s) runs at %d rpm, from %d at rest.", found.Fan, h.now.Fan, found.FanRest), width))
 	}
 	if found.Kicked != nil {
-		lines = append(lines, good.Render(wrap(fmt.Sprintf("✓ A fan started, as the temperature fell from %.0f to %.0f °C while the processor worked on at the same rate.", found.Kicked.From, found.Kicked.To), width)))
+		lines = append(lines, wrap(fmt.Sprintf("The temperature fell from %.0f to %.0f °C while the processor worked on at the same rate.", found.Kicked.From, found.Kicked.To), width))
 	}
 	if found.Heard != nil {
 		lines = append(lines, good.Render(wrap(fmt.Sprintf("✓ You heard the fan at %.0f °C, %.0f s in.", found.Heard.Hot, found.Heard.At.Seconds()), width)))
