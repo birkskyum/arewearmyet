@@ -4,7 +4,6 @@ import Legend from '../components/Legend.astro';
 import Family from '../components/Family.astro';
 import Progress from '../components/Progress';
 import StatusTable from '../components/StatusTable';
-import OmarchyIcon from '../assets/omarchy-icon.svg';
 import status from '../data/status.json';
 import { ANNOUNCED, CHROMEBOOK_OMARCHY_LEGEND, FILTERS, GOOGLEBOOK_OMARCHY_LEGEND, GOOGLEBOOK_UPSTREAM_LEGEND, NVIDIA_OMARCHY_LEGEND, NVIDIA_UPSTREAM_LEGEND, OMARCHY_LEGEND, TONE, UPSTREAM_LEGEND } from '../lib/labels';
 import { PILL } from '../lib/tones';
@@ -327,7 +326,7 @@ import { SHELL } from '../lib/shell';
             {stale.map((entry) => `${STALE_NAME[entry.part] ?? entry.part} couldn't be reached and is from ${entry.since.slice(0, 10)}`).join('; ')}.
           </p>
         )}
-        <p class="mt-2">Made by the <a class={`${LINK} whitespace-nowrap`} href="https://omarchy.org"><OmarchyIcon class="mr-1 inline h-3.5 w-3.5 align-[-2px] text-[#9ece6a]" aria-hidden="true" />Omarchy</a> team. The code and data are <a class={LINK} href={REPO}>on GitHub</a>.</p>
+        <p class="mt-2">Made by <a class={`${LINK} whitespace-nowrap`} href="https://github.com/birkskyum">Birk Skyum</a>. The code and data are <a class={LINK} href={REPO}>on GitHub</a>.</p>
         <div class="mt-4 flex flex-wrap gap-3">
           <a href={`${REPO}/discussions/new?category=models`} class="rounded-md px-3 py-1.5 text-zinc-200 ring-1 ring-zinc-700 hover:bg-zinc-800">Add your model</a>
           <a href={`${REPO}/blob/main/data/models.yaml`} class="rounded-md px-3 py-1.5 text-zinc-200 ring-1 ring-zinc-700 hover:bg-zinc-800">Edit the model list</a>
