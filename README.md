@@ -81,5 +81,3 @@ Owners' reports go under the model, one per report. A report applies to every va
     - { state: "works", distro: "Ubuntu 26.10", note: "Boots cleanly with stubble and linux-firmware.", checked: "2026-11" }
     - { state: "problems", variant: "LCD", note: "The screen stays dark after install.", checked: "2026-10" }
 ```
-
-The page is Astro with Tailwind; the tables are a Solid component on TanStack Table, which keeps its filters and sort in the page address.
