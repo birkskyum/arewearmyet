@@ -57,3 +57,33 @@ test('titles are distinct and structured data points to canonical URLs', () => {
     }
   }
 });
+
+test('every page describes itself in its own words, short enough for a search result', () => {
+  const seen = new Map<string, string>();
+  for (const path of paths) {
+    const description = read(path + 'index.html').match(/<meta name="description" content="([^"]+)"/)?.[1].replaceAll('&#34;', '"').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&amp;', '&');
+    assert.ok(description, `No description on ${path}`);
+    assert.ok(!seen.has(description), `${path} is described like ${seen.get(description)}`);
+    seen.set(description, path);
+    if (models.includes(path)) assert.ok(description.length <= 160, `${path} has ${description.length} characters`);
+  }
+});
+
+test('the sitemap says the day each model last changed, and none for pages nothing keeps a day for', () => {
+  const entries = [...read('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?/g)];
+  const days = new Map(entries.map(([, url, day]) => [url.slice(origin.length), day]));
+  const today = new Date().toISOString().slice(0, 10);
+  for (const path of models) assert.ok(/^\d{4}-\d\d-\d\d$/.test(days.get(path) ?? '') && days.get(path)! <= today, `${path} has the day ${days.get(path)}`);
+  const newest = models.map((path) => days.get(path)!).sort().at(-1);
+  assert.equal(days.get('/'), newest);
+  assert.equal(days.get('/models/'), newest);
+  assert.equal(days.get('/firmware/'), undefined);
+});
+
+test('only files with a hash in their name are used without asking first, and a 404 is not kept for long', () => {
+  const headers = read('/_headers');
+  for (const [, age] of headers.matchAll(/max-age=(\d+)/g)) assert.ok(Number(age) <= 600, 'The rule also applies to a 404');
+  const rules = headers.split('\n').filter((line) => line.startsWith('/'));
+  assert.deepEqual(rules, ['/_astro/*', '/data/board-*']);
+  for (const file of globSync('_astro/**/*.*', { cwd: 'dist' })) assert.match(file, /\.[\w-]{8,}\.\w+$/, file);
+});

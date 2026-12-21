@@ -1,0 +1,610 @@
+{
+  "acer-aspire-14-ai-a14-11m": {
+    "hash": "78bd0fe6d525",
+    "date": "2026-12-11"
+  },
+  "acer-aspire-16-ai-a16-11m": {
+    "hash": "8c2b36752a76",
+    "date": "2026-12-07"
+  },
+  "acer-aspire-go-15-ag15-q31p": {
+    "hash": "ef7b82d89ce0",
+    "date": "2026-11-11"
+  },
+  "acer-aspire-lite-14-ai-al14-11m": {
+    "hash": "8c751ff5eabd",
+    "date": "2026-11-16"
+  },
+  "acer-chromebook-spin-513-cp513-1h": {
+    "hash": "aed0b6172e9d",
+    "date": "2026-12-07"
+  },
+  "acer-chromebook-511-c741l": {
+    "hash": "a69c6100166f",
+    "date": "2026-11-16"
+  },
+  "acer-chromebook-tab-510": {
+    "hash": "556de9f1165c",
+    "date": "2026-11-16"
+  },
+  "acer-swift-14-ai-sf14-11": {
+    "hash": "0e4fe2cdec40",
+    "date": "2026-12-05"
+  },
+  "acer-swift-go-pro-ai-sfa14-11": {
+    "hash": "d0685fcdd510",
+    "date": "2026-12-08"
+  },
+  "acer-swift-go-14-ai-sfg14-01": {
+    "hash": "b38ddf4613c2",
+    "date": "2026-12-05"
+  },
+  "acer-swift-spin-14-ai-sfsp14-q51t": {
+    "hash": "44a535ed7b21",
+    "date": "2026-12-05"
+  },
+  "anduril-bluechip": {
+    "hash": "8fc628b11df8",
+    "date": "2026-12-05"
+  },
+  "asus-proart-pz13-ht5306": {
+    "hash": "29cbf602e498",
+    "date": "2026-12-19"
+  },
+  "asus-v400-aio-vm441qa": {
+    "hash": "4b996699f06d",
+    "date": "2026-12-05"
+  },
+  "asus-v400-aio-vm471qa": {
+    "hash": "3e41bff123c7",
+    "date": "2026-12-05"
+  },
+  "asus-vivobook-14-x1407qa": {
+    "hash": "60e7061b70e8",
+    "date": "2026-12-17"
+  },
+  "asus-vivobook-16-x1607qa": {
+    "hash": "62c725c57ac3",
+    "date": "2026-12-05"
+  },
+  "asus-vivobook-s15-s5507": {
+    "hash": "1934cacf8bce",
+    "date": "2026-12-05"
+  },
+  "asus-vivobook-s14-s3407qa": {
+    "hash": "6d7ef3bbec74",
+    "date": "2026-12-17"
+  },
+  "asus-vivobook-s14-s5408qa": {
+    "hash": "e44ea67048dc",
+    "date": "2026-12-05"
+  },
+  "asus-vivobook-s14-flip-tp5408qa": {
+    "hash": "6bb2f4cadaf0",
+    "date": "2026-12-05"
+  },
+  "asus-vivobook-s16-s3607qa": {
+    "hash": "0afddf8600aa",
+    "date": "2026-12-07"
+  },
+  "asus-vivobook-s16-s5608qa": {
+    "hash": "5f5275524e70",
+    "date": "2026-12-05"
+  },
+  "asus-vivobook-s16-flip-tp5608qa": {
+    "hash": "87c165f60919",
+    "date": "2026-12-05"
+  },
+  "asus-zenbook-14-ux3480qa": {
+    "hash": "688f8868bc04",
+    "date": "2026-12-07"
+  },
+  "asus-zenbook-a14-ux3407": {
+    "hash": "c1d47c57803e",
+    "date": "2026-12-16"
+  },
+  "asus-ascent-qn10": {
+    "hash": "32ae14eac2d8",
+    "date": "2026-12-16"
+  },
+  "asus-proart-pz14-ht7407": {
+    "hash": "281a2a800605",
+    "date": "2026-12-05"
+  },
+  "asus-vivobook-s16-s3607na": {
+    "hash": "19ab427662f5",
+    "date": "2026-12-17"
+  },
+  "asus-zenbook-a14-ux3407na": {
+    "hash": "cae423a30004",
+    "date": "2026-12-17"
+  },
+  "asus-zenbook-a16-ux3607oa": {
+    "hash": "062ccd4d363b",
+    "date": "2026-12-14"
+  },
+  "dell-inspiron-14-5441": {
+    "hash": "e5cd7d5dec24",
+    "date": "2026-12-17"
+  },
+  "dell-inspiron-14-plus-7441": {
+    "hash": "1c2bb013ff5d",
+    "date": "2026-12-05"
+  },
+  "dell-latitude-5455": {
+    "hash": "97ec4db613c5",
+    "date": "2026-12-05"
+  },
+  "dell-latitude-7455": {
+    "hash": "6792f17c42b6",
+    "date": "2026-12-05"
+  },
+  "dell-xps-13-9345": {
+    "hash": "e25539d19588",
+    "date": "2026-12-19"
+  },
+  "dell-xps-googlebook": {
+    "hash": "3919d98fd00a",
+    "date": "2026-12-19"
+  },
+  "dynabook-xd5": {
+    "hash": "35e2d5851dc8",
+    "date": "2026-12-05"
+  },
+  "dynabook-chromebook-c1": {
+    "hash": "4f23f975640d",
+    "date": "2026-11-16"
+  },
+  "fujitsu-fmv-note-u-snapdragon": {
+    "hash": "bd196e13a019",
+    "date": "2026-12-17"
+  },
+  "honor-magicbook-art-14-snapdragon": {
+    "hash": "90e1e95a98e1",
+    "date": "2026-12-05"
+  },
+  "hp-elitebook-6-g1q": {
+    "hash": "47179a247e06",
+    "date": "2026-12-05"
+  },
+  "hp-elitebook-ultra-g1q": {
+    "hash": "75b25c7c6310",
+    "date": "2026-12-05"
+  },
+  "hp-googlebook-14": {
+    "hash": "52a565a36eff",
+    "date": "2026-11-08"
+  },
+  "hp-omnibook-3-14-hz0": {
+    "hash": "6d0239f64c49",
+    "date": "2026-12-13"
+  },
+  "hp-omnibook-3-16-bz0": {
+    "hash": "17889d42d375",
+    "date": "2026-12-05"
+  },
+  "hp-omnibook-3-16-ct0": {
+    "hash": "e7c095bd7f5f",
+    "date": "2026-12-19"
+  },
+  "hp-omnibook-5-14-he0": {
+    "hash": "9ecbe4598dab",
+    "date": "2026-12-17"
+  },
+  "hp-omnibook-5-16-bf0": {
+    "hash": "587d5d5fb315",
+    "date": "2026-12-07"
+  },
+  "hp-omnibook-x-14-fe": {
+    "hash": "c90ec51bae14",
+    "date": "2026-12-20"
+  },
+  "hp-probook-4-g1q": {
+    "hash": "10f61d80c7ff",
+    "date": "2026-12-05"
+  },
+  "hp-elitebook-6-g2q": {
+    "hash": "e9aecf42e1b7",
+    "date": "2026-12-05"
+  },
+  "hp-elitebook-x-g2q": {
+    "hash": "7a876490f4ba",
+    "date": "2026-12-05"
+  },
+  "hp-omnibook-5-14-he1": {
+    "hash": "e49d2cf32a2e",
+    "date": "2026-12-05"
+  },
+  "hp-omnibook-5-16-bf1": {
+    "hash": "6eac41414897",
+    "date": "2026-12-05"
+  },
+  "hp-omnibook-ultra-14-kg0": {
+    "hash": "d780a76d3efb",
+    "date": "2026-12-17"
+  },
+  "hp-omnibook-x-14-kr0": {
+    "hash": "218dd0ff8e3f",
+    "date": "2026-12-07"
+  },
+  "hp-omnibook-x-16-cp0": {
+    "hash": "a4bf519b2968",
+    "date": "2026-12-07"
+  },
+  "hp-omnibook-x-14-kr": {
+    "hash": "a3c7b70301c5",
+    "date": "2026-12-12"
+  },
+  "hp-omnibook-x-16-cp": {
+    "hash": "d228ce4ed432",
+    "date": "2026-12-05"
+  },
+  "hp-chromebook-x2-11": {
+    "hash": "5a2931e9a541",
+    "date": "2026-11-16"
+  },
+  "hp-fortis-11-g9-q-chromebook": {
+    "hash": "ce09c7586787",
+    "date": "2026-11-11"
+  },
+  "humain-horizon": {
+    "hash": "d39efb62178e",
+    "date": "2026-11-19"
+  },
+  "humain-horizon-pro": {
+    "hash": "0542ffba8f5e",
+    "date": "2026-11-16"
+  },
+  "lenovo-ideacentre-mini-x-01q8x10": {
+    "hash": "8bbe984e7de2",
+    "date": "2026-12-07"
+  },
+  "lenovo-ideapad-5x-2-in-1-14q8x9": {
+    "hash": "a944bb900ea7",
+    "date": "2026-12-21"
+  },
+  "lenovo-ideapad-slim-3x-15q8x10": {
+    "hash": "fc86ad22ddc2",
+    "date": "2026-12-19"
+  },
+  "lenovo-ideapad-slim-5x-14q8x9": {
+    "hash": "5a6f588d6f88",
+    "date": "2026-12-19"
+  },
+  "lenovo-v15-g7-q7x": {
+    "hash": "15f8cebb299e",
+    "date": "2026-11-19"
+  },
+  "lenovo-ideapad-vibe-14q8x12": {
+    "hash": "9642bd74e919",
+    "date": "2026-12-05"
+  },
+  "lenovo-ideapad-vibe-15q8x12": {
+    "hash": "5d1fca695561",
+    "date": "2026-12-05"
+  },
+  "lenovo-thinkbook-16-gen-7-qoy": {
+    "hash": "362fb2bd2d8a",
+    "date": "2026-12-05"
+  },
+  "lenovo-thinkcentre-neo-50q-qc": {
+    "hash": "7d09afdd58ef",
+    "date": "2026-12-05"
+  },
+  "lenovo-thinkpad-t14s-gen-6-snapdragon": {
+    "hash": "9e300b858995",
+    "date": "2026-12-19"
+  },
+  "lenovo-yoga-slim-7x-14q8x9": {
+    "hash": "cf4c2205c065",
+    "date": "2026-12-17"
+  },
+  "lenovo-ideapad-5x-2-in-1-14q8y11": {
+    "hash": "308be3023a14",
+    "date": "2026-12-05"
+  },
+  "lenovo-ideapad-slim-5x-13q8y11": {
+    "hash": "68a696941604",
+    "date": "2026-12-05"
+  },
+  "lenovo-ideapad-slim-5x-15q8y11": {
+    "hash": "a6fb02f2ebc8",
+    "date": "2026-12-05"
+  },
+  "lenovo-thinkbook-14-gen-9-q8y": {
+    "hash": "e095b4c5e7be",
+    "date": "2026-12-05"
+  },
+  "lenovo-thinkpad-t14s-gen-7-snapdragon": {
+    "hash": "0ab8a813bb22",
+    "date": "2026-12-05"
+  },
+  "lenovo-yoga-slim-7x-14q8y11": {
+    "hash": "9a150088f9f8",
+    "date": "2026-12-05"
+  },
+  "lenovo-chromebook-duet-3": {
+    "hash": "837560e57c7d",
+    "date": "2026-11-11"
+  },
+  "lenovo-chromebook-duet-5": {
+    "hash": "4a297c5c7358",
+    "date": "2026-11-11"
+  },
+  "medion-sprchrgd-14-s1": {
+    "hash": "6b33478f34a5",
+    "date": "2026-12-05"
+  },
+  "microsoft-surface-laptop-7-13": {
+    "hash": "9756f3a58ebf",
+    "date": "2026-12-05"
+  },
+  "microsoft-surface-laptop-7-15": {
+    "hash": "39fddd044f4f",
+    "date": "2026-12-20"
+  },
+  "microsoft-surface-laptop-13in-1st-edition": {
+    "hash": "e4b01f590dbd",
+    "date": "2026-12-05"
+  },
+  "microsoft-surface-pro-11": {
+    "hash": "d03d48384adb",
+    "date": "2026-12-05"
+  },
+  "microsoft-surface-pro-12in-1st-edition": {
+    "hash": "46d4aa24800a",
+    "date": "2026-12-17"
+  },
+  "microsoft-surface-laptop-13in-2nd-edition": {
+    "hash": "353a1c30d4c4",
+    "date": "2026-12-05"
+  },
+  "microsoft-surface-laptop-8-13": {
+    "hash": "f692859218ff",
+    "date": "2026-12-05"
+  },
+  "microsoft-surface-laptop-8-15": {
+    "hash": "cfd2db7e0bb4",
+    "date": "2026-12-05"
+  },
+  "microsoft-surface-pro-12in-2nd-edition": {
+    "hash": "3170a91b2f45",
+    "date": "2026-12-05"
+  },
+  "microsoft-surface-pro-12th-edition": {
+    "hash": "248a72ca87d1",
+    "date": "2026-12-17"
+  },
+  "orbic-chromebook": {
+    "hash": "ef44f0e209bf",
+    "date": "2026-11-11"
+  },
+  "prowise-chromebook-360-g1": {
+    "hash": "4de59463405c",
+    "date": "2026-11-11"
+  },
+  "qualcomm-snapdragon-dev-kit-for-windows": {
+    "hash": "9f87750864ba",
+    "date": "2026-12-10"
+  },
+  "samsung-galaxy-book4-edge-15": {
+    "hash": "0b1f6c2e376b",
+    "date": "2026-12-05"
+  },
+  "samsung-galaxy-book4-edge-16": {
+    "hash": "ee5a7231d58b",
+    "date": "2026-12-11"
+  },
+  "samsung-galaxy-book4-edge-14": {
+    "hash": "c01641f091ba",
+    "date": "2026-12-11"
+  },
+  "samsung-galaxy-book5-edge-5g": {
+    "hash": "b3be9955a958",
+    "date": "2026-12-05"
+  },
+  "samsung-galaxy-book6-edge-16": {
+    "hash": "b9d19f5512b5",
+    "date": "2026-12-07"
+  },
+  "samsung-galaxy-book6-edge-5g": {
+    "hash": "ead0f2a00411",
+    "date": "2026-11-19"
+  },
+  "huawei-matebook-e-go": {
+    "hash": "090d6963179e",
+    "date": "2026-12-05"
+  },
+  "lenovo-thinkpad-x13s-gen-1": {
+    "hash": "34421a35e1b0",
+    "date": "2026-12-14"
+  },
+  "microsoft-surface-pro-9-5g": {
+    "hash": "20939a338bed",
+    "date": "2026-12-05"
+  },
+  "microsoft-windows-dev-kit-2023": {
+    "hash": "4dcc57ba6281",
+    "date": "2026-12-05"
+  },
+  "acer-aspire-1-a114-61": {
+    "hash": "b741be53d4cb",
+    "date": "2026-12-05"
+  },
+  "acer-spin-7-sp714-61na": {
+    "hash": "eb16e778e027",
+    "date": "2026-12-05"
+  },
+  "apcsilmic-dot-1": {
+    "hash": "cb08a2fb2afa",
+    "date": "2026-12-05"
+  },
+  "asus-novago-tp370ql": {
+    "hash": "f9b2c1ba690d",
+    "date": "2026-12-05"
+  },
+  "dell-inspiron-14-3420-snapdragon": {
+    "hash": "41e846753d07",
+    "date": "2026-12-05"
+  },
+  "ecs-liva-qc710": {
+    "hash": "497a0df3ff88",
+    "date": "2026-12-05"
+  },
+  "gateway-gwtn133-1": {
+    "hash": "5951e1e54b34",
+    "date": "2026-12-05"
+  },
+  "hyrican-study-pad-one": {
+    "hash": "cddc6b39297b",
+    "date": "2026-11-19"
+  },
+  "hp-envy-x2-snapdragon": {
+    "hash": "d0223d44e05e",
+    "date": "2026-12-05"
+  },
+  "huawei-matebook-e-2019": {
+    "hash": "f9a5b5c32719",
+    "date": "2026-12-05"
+  },
+  "lenovo-10w": {
+    "hash": "4be6c74c508a",
+    "date": "2026-12-05"
+  },
+  "lenovo-flex-5g": {
+    "hash": "0dfee65a7b6a",
+    "date": "2026-12-05"
+  },
+  "lenovo-ideapad-5g-14q8x05": {
+    "hash": "2e426a8ccc0c",
+    "date": "2026-12-05"
+  },
+  "lenovo-miix-630": {
+    "hash": "f16aaba019d2",
+    "date": "2026-12-05"
+  },
+  "lenovo-yoga-c630": {
+    "hash": "93470fbe28b8",
+    "date": "2026-12-05"
+  },
+  "microsoft-surface-pro-x": {
+    "hash": "70f437dd9f45",
+    "date": "2026-12-05"
+  },
+  "samsung-galaxy-book2-w737": {
+    "hash": "48d142652ac4",
+    "date": "2026-12-05"
+  },
+  "samsung-galaxy-book2-go": {
+    "hash": "b9badbb0096d",
+    "date": "2026-12-17"
+  },
+  "samsung-galaxy-book-go": {
+    "hash": "c08a55a50169",
+    "date": "2026-12-17"
+  },
+  "samsung-galaxy-book-go-5g": {
+    "hash": "02cd4dcc1a38",
+    "date": "2026-12-05"
+  },
+  "samsung-galaxy-book-s": {
+    "hash": "166582e7903a",
+    "date": "2026-12-05"
+  },
+  "tcl-book-14-go": {
+    "hash": "958ccd46b92c",
+    "date": "2026-12-05"
+  },
+  "xiaomi-book-s": {
+    "hash": "5550face6f13",
+    "date": "2026-12-05"
+  },
+  "acer-veriton-gn100": {
+    "hash": "29e84e94862a",
+    "date": "2026-11-19"
+  },
+  "asus-ascent-gx10": {
+    "hash": "8e87c5b4d293",
+    "date": "2026-11-19"
+  },
+  "dell-pro-max-gb10": {
+    "hash": "c7baef52d67a",
+    "date": "2026-11-28"
+  },
+  "gigabyte-ai-top-atom": {
+    "hash": "c176ab29bfd2",
+    "date": "2026-11-28"
+  },
+  "hp-zgx-nano-g1n": {
+    "hash": "c837e2271d39",
+    "date": "2026-11-19"
+  },
+  "lenovo-thinkstation-pgx": {
+    "hash": "d9cbfe4c5d3a",
+    "date": "2026-11-28"
+  },
+  "msi-edgexpert-ms-c931": {
+    "hash": "9bec7610bf99",
+    "date": "2026-11-19"
+  },
+  "nvidia-dgx-spark": {
+    "hash": "484cbeb2ce42",
+    "date": "2026-12-05"
+  },
+  "asus-proart-p14-h7407ba": {
+    "hash": "10e31884e89f",
+    "date": "2026-12-05"
+  },
+  "asus-proart-p16-h7607ba": {
+    "hash": "2332e22467e8",
+    "date": "2026-12-05"
+  },
+  "dell-xps-16-creator-edition": {
+    "hash": "955fb60a2389",
+    "date": "2026-12-05"
+  },
+  "hp-omnibook-ultra-16-bk0": {
+    "hash": "15715183e9b2",
+    "date": "2026-11-19"
+  },
+  "hp-omnibook-x-14-ks0": {
+    "hash": "c85c246af5e1",
+    "date": "2026-11-19"
+  },
+  "lenovo-yoga-pro-9n": {
+    "hash": "f70bb8683c19",
+    "date": "2026-11-28"
+  },
+  "microsoft-surface-laptop-ultra": {
+    "hash": "8c79516032ed",
+    "date": "2026-12-04"
+  },
+  "microsoft-surface-rtx-spark-dev-box": {
+    "hash": "c3badac96207",
+    "date": "2026-11-28"
+  },
+  "msi-prestige-n16-flip-ai-plus": {
+    "hash": "f2fedac5bcab",
+    "date": "2026-11-28"
+  },
+  "asus-proart-gr1x": {
+    "hash": "c5a2547fa7d5",
+    "date": "2026-11-28"
+  },
+  "dell-creator-edition-desktop": {
+    "hash": "4badc3ee1b55",
+    "date": "2026-11-28"
+  },
+  "gigabyte-ai-top-aero": {
+    "hash": "8285f9664cf1",
+    "date": "2026-11-28"
+  },
+  "lenovo-yoga-9n-2-in-1": {
+    "hash": "d9d23a93b8a8",
+    "date": "2026-11-28"
+  },
+  "msi-edgemesa-n-ai-plus": {
+    "hash": "fc3c7ea1ff66",
+    "date": "2026-11-28"
+  }
+}

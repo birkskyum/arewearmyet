@@ -92,7 +92,7 @@ function Bar(props: { title: string; cells: Cell[]; choice: string; count: (show
       <dd class="mt-2 flex items-center gap-3 text-xs">
         <div class="@container min-w-0 flex-1">
           <Show when={shown().length === 0}>
-            <p class="text-zinc-500">None of these models has it.</p>
+            <p class="text-zinc-450">None of these models has it.</p>
           </Show>
           <div class={`${BAR} ${shown().length ? 'grid' : 'hidden'}`} style={grid(shown().length)}>
             <For each={props.cells}>
@@ -114,8 +114,8 @@ function Bar(props: { title: string; cells: Cell[]; choice: string; count: (show
         <span class="w-28 shrink-0 whitespace-nowrap tabular-nums text-zinc-300" classList={{ invisible: shown().length === 0 }} data-tip-title={count().title} data-tip={count().tip}>
           {count().done}
           <Show when={(count().pull ?? 0) > 0}><span class="text-amber-300"> +{count().pull}</span></Show>
-          <Show when={(count().available ?? 0) > 0}><span class="text-zinc-500"> +{count().available}</span></Show>{' '}
-          <span class="text-zinc-500">/ {shown().length}</span>
+          <Show when={(count().available ?? 0) > 0}><span class="text-zinc-450"> +{count().available}</span></Show>{' '}
+          <span class="text-zinc-450">/ {shown().length}</span>
         </span>
       </dd>
     </div>

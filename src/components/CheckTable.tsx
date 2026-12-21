@@ -152,7 +152,7 @@ export default function CheckTable(props: { model: string; groups: { id: string;
     <li class="flex flex-wrap items-baseline gap-2">
       <span class={`${PILL} ${TONE[note.kind === 'problem' ? (note.status === 'solved' ? 'good' : 'wanted') : note.kind === 'workaround' ? 'close' : 'muted']}`}>{note.kind === 'problem' && note.status === 'solved' ? 'Solved' : (KIND[note.kind] ?? note.kind)}</span>
       <a class={LINK} href={`/note?id=${note.id}`}>{note.title}</a>
-      <span class="text-xs text-zinc-500">
+      <span class="text-xs text-zinc-450">
         {note.created.slice(0, 10)}
         {note.kernel ? ` · ${note.kernel}` : ''}
         {note.replies ? ` · ${note.replies} ${note.replies === 1 ? 'answer' : 'answers'}` : ''}
@@ -176,7 +176,7 @@ export default function CheckTable(props: { model: string; groups: { id: string;
       <For each={props.groups.filter((group) => props.rows.some((row) => row.group === group.id && has(row)))}>
         {(group) => (
           <section>
-            <h3 class="text-sm font-semibold uppercase tracking-wide text-zinc-500">{group.title}</h3>
+            <h3 class="text-sm font-semibold uppercase tracking-wide text-zinc-450">{group.title}</h3>
             <div class="mt-2 divide-y divide-zinc-800 overflow-hidden rounded-xl bg-zinc-900 ring-1 ring-zinc-800">
               <For each={props.rows.filter((row) => row.group === group.id && has(row))}>
                 {(row) => (
@@ -188,24 +188,24 @@ export default function CheckTable(props: { model: string; groups: { id: string;
                         <Show when={status(row)}>
                           {(f) => (
                             <span class="block">
-                              <span class="text-zinc-500">
+                              <span class="text-zinc-450">
                                 {elsewhere(f()) ? `Elsewhere (${[f().where ?? FROM[f().basis!], f().checked].filter(Boolean).join(', ')}): ` : listed(f()) ? 'Spec: ' : `Notes${f().checked ? ` (${f().checked})` : ''}: `}
                               </span>
-                              <span class={elsewhere(f()) ? 'text-zinc-500' : ''}>{f().note ?? (row.from === 'family' ? 'Holds across this chip family.' : LABEL[f().state] + '.')}</span>
-                              <Show when={row.from === 'family'}><span class="text-zinc-500"> (across this chip family)</span></Show>
+                              <span class={elsewhere(f()) ? 'text-zinc-450' : ''}>{f().note ?? (row.from === 'family' ? 'Holds across this chip family.' : LABEL[f().state] + '.')}</span>
+                              <Show when={row.from === 'family'}><span class="text-zinc-450"> (across this chip family)</span></Show>
                             </span>
                           )}
                         </Show>
                         <Show when={owner(row.id)?.latest[0]}>
                           {(r) => (
                             <span class="block">
-                              <span class="text-zinc-500">Tested ({r().created.slice(0, 10)}): </span>
+                              <span class="text-zinc-450">Tested ({r().created.slice(0, 10)}): </span>
                               {r().note ?? r().evidence ?? LABEL[r().state] + '.'}
                             </span>
                           )}
                         </Show>
                         <Show when={!status(row) && !owner(row.id)}>
-                          <span class="text-zinc-500">Not tested yet, and no notes.</span>
+                          <span class="text-zinc-450">Not tested yet, and no notes.</span>
                         </Show>
                       </span>
                       <span class="col-start-2 row-start-1 flex flex-wrap justify-end gap-1.5 sm:col-start-3">
@@ -259,10 +259,10 @@ export default function CheckTable(props: { model: string; groups: { id: string;
                             </Show>
                             <Show when={f().quote}>
                               <blockquote class="border-l-2 border-zinc-700 pl-3 text-zinc-400">
-                                <span class="text-xs text-zinc-500">The source says{f().under ? `, under “${f().under}”` : ''}: </span>“{f().quote}”
+                                <span class="text-xs text-zinc-450">The source says{f().under ? `, under “${f().under}”` : ''}: </span>“{f().quote}”
                               </blockquote>
                             </Show>
-                            <p class="text-xs text-zinc-500">
+                            <p class="text-xs text-zinc-450">
                               {elsewhere(f()) ? `Reported ${FROM[f().basis!]}` : f().basis === 'maker-spec' ? "From the maker's description" : f().source || row.familySource ? 'Reported on Omarchy' : "The Omarchy ARM team's own note, with no public source"}
                               {[f().where ? `, ${f().where}` : f().version ? `, on ${f().version}` : null, f().checked ? `, in ${f().checked}` : null].filter(Boolean).join('')}
                               <Show when={f().source ?? row.familySource}>{(href) => <>{' · '}<a class={LINK} href={href()}>source</a></>}</Show>
@@ -279,11 +279,11 @@ export default function CheckTable(props: { model: string; groups: { id: string;
                               {(r) => (
                                 <li class="flex flex-wrap items-baseline gap-2">
                                   <Pill state={r.state} />
-                                  <span class="text-xs text-zinc-500">{HOW[r.how] ?? r.how}{r.kernel ? ` · ${r.kernel}` : ''} · {r.created.slice(0, 10)}</span>
+                                  <span class="text-xs text-zinc-450">{HOW[r.how] ?? r.how}{r.kernel ? ` · ${r.kernel}` : ''} · {r.created.slice(0, 10)}</span>
                                   <Show when={r.note}><span>{r.note}</span></Show>
                                   <Show when={r.evidence}><code class="rounded bg-zinc-800 px-1 py-0.5 text-xs text-zinc-300">{r.evidence}</code></Show>
                                   <Show when={r.needs}>{(need) => <p class="basis-full text-xs text-amber-200/90" data-needs>{needsText(need())}</p>}</Show>
-                                  <Show when={disagree(o()) && setupText(r.setup)}>{(text) => <p class="basis-full text-xs text-zinc-500" data-setup>{text()}</p>}</Show>
+                                  <Show when={disagree(o()) && setupText(r.setup)}>{(text) => <p class="basis-full text-xs text-zinc-450" data-setup>{text()}</p>}</Show>
                                 </li>
                               )}
                             </For>
@@ -311,7 +311,7 @@ export default function CheckTable(props: { model: string; groups: { id: string;
         )}
       </For>
       <Show when={props.rows.some(lacks)}>
-        <p class="text-sm text-zinc-500">
+        <p class="text-sm text-zinc-450">
           Not on this model:{' '}
           <For each={props.rows.filter(lacks)}>
             {(row, i) => (
@@ -326,7 +326,7 @@ export default function CheckTable(props: { model: string; groups: { id: string;
       </Show>
       <Show when={live()?.notes?.filter((note) => !note.check).length}>
         <section>
-          <h3 class="text-sm font-semibold uppercase tracking-wide text-zinc-500">Notes about no single check</h3>
+          <h3 class="text-sm font-semibold uppercase tracking-wide text-zinc-450">Notes about no single check</h3>
           <ul class="mt-2 space-y-1.5 text-sm text-zinc-400">
             <For each={live()!.notes!.filter((note) => !note.check)}>{noteLine}</For>
           </ul>
@@ -334,10 +334,10 @@ export default function CheckTable(props: { model: string; groups: { id: string;
       </Show>
       <Show when={live()?.fixes.filter((fix) => !fix.check && !fix.changes?.length).length}>
         <section>
-          <h3 class="text-sm font-semibold uppercase tracking-wide text-zinc-500">Linked fixes</h3>
+          <h3 class="text-sm font-semibold uppercase tracking-wide text-zinc-450">Linked fixes</h3>
           <ul class="mt-2 space-y-1 text-sm text-zinc-400">
             <For each={live()!.fixes.filter((fix) => !fix.check && !fix.changes?.length)}>
-              {(fix) => <li><a class={LINK} href={fix.url}>{fix.note ?? fix.url}</a> <span class="text-xs text-zinc-500">{fix.created.slice(0, 10)}</span></li>}
+              {(fix) => <li><a class={LINK} href={fix.url}>{fix.note ?? fix.url}</a> <span class="text-xs text-zinc-450">{fix.created.slice(0, 10)}</span></li>}
             </For>
           </ul>
         </section>
