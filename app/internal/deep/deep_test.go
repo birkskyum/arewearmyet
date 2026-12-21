@@ -329,7 +329,7 @@ func TestWirelessKeepsTheSignalAndOnlyHowManyDevicesWereHeard(t *testing.T) {
 	if wifi.State != report.Works || wifi.Evidence != "connected at 5180 MHz, signal -48 dBm, sending at 2401.9 Mb/s" {
 		t.Errorf("wifi: %+v", wifi)
 	}
-	if bluetooth.State != report.Works || bluetooth.Evidence != "heard 3 Bluetooth devices nearby in 8 s" {
+	if bluetooth.State != report.Works || bluetooth.Evidence != "heard 3 Bluetooth devices nearby in 3 s" {
 		t.Errorf("bluetooth: %+v", bluetooth)
 	}
 	// Nothing that names the network, the router or a neighbour's device leaves the machine
@@ -350,6 +350,20 @@ func TestWirelessKeepsTheSignalAndOnlyHowManyDevicesWereHeard(t *testing.T) {
 	// Not connected, and nothing heard. Neither says the radio is broken, so nothing is reported
 	if results := Wireless(with(t, map[string]string{"iw": "Not connected.\n", "bluetoothctl": "Discovery started\n"}), "wlan0", "hci0"); len(results) != 0 {
 		t.Errorf("nothing to go on: %+v", results)
+	}
+	// Where nothing is heard at first, it is listened for longer before that is taken for an answer
+	var scans []string
+	quiet := machine.System{Command: func(name string, args ...string) (string, error) {
+		if name != "bluetoothctl" {
+			return "", os.ErrNotExist
+		}
+		if scans = append(scans, args[1]); args[1] == "3" {
+			return "Discovery started\n", nil
+		}
+		return scan, nil
+	}}
+	if heard := one(t, Wireless(quiet, "", "hci0"), "bluetooth"); strings.Join(scans, " ") != "3 8" || !strings.Contains(heard.Evidence, "in 8 s") {
+		t.Errorf("a quiet place: listened for %v s, %+v", scans, heard)
 	}
 	// A machine without the radio isn't asked about it
 	if results := Wireless(with(t, map[string]string{"iw": link, "bluetoothctl": scan}), "", ""); len(results) != 0 {
@@ -804,6 +818,28 @@ func TestTheNetworkCableIsTestedByReachingTheRouterThroughIt(t *testing.T) {
 	offered := Tests(with(t, map[string]string{"ip": "", "ping": ""}), "", "", "enp1s0", t.TempDir())
 	if len(offered) != 2 || offered[0].Name != "Ethernet" {
 		t.Errorf("offered: %+v", offered)
+	}
+}
+
+func TestAMachineIsWaitedForAsLongAsItCools(t *testing.T) {
+	settled := func(at func(second int) float64) int {
+		var cooling Cooling
+		for second := range 60 {
+			if cooling.Settled(at(second)) {
+				return second
+			}
+		}
+		return 60
+	}
+	if got := settled(func(second int) float64 { return 80 - float64(second)*0.1 }); got != 60 {
+		t.Errorf("given up on after %d s while it cooled", got)
+	}
+	// Sensors jump about by a degree or two, which is not cooling
+	if got := settled(func(second int) float64 { return 55 + float64(second%3) }); got > 20 {
+		t.Errorf("waited %d s for a machine that idles at 55 °C", got)
+	}
+	if got := settled(func(second int) float64 { return max(80-2*float64(second), 56) }); got < 20 || got > 32 {
+		t.Errorf("stopped waiting after %d s, and it stopped cooling after 12", got)
 	}
 }
 

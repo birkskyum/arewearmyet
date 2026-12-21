@@ -16,6 +16,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"runtime"
+	"slices"
 	"strconv"
 	"strings"
 	"sync/atomic"
@@ -312,14 +313,19 @@ func Wireless(sys machine.System, wifi, bluetooth string) []report.Result {
 		}
 	}
 	if bluetooth != "" {
-		// The scan's own output names every device it hears, and only how many is kept
-		heard, _ := sys.RunFor(15*time.Second, "bluetoothctl", "--timeout", "8", "scan", "on")
-		devices := map[string]bool{}
-		for _, match := range btDevice.FindAllStringSubmatch(heard, -1) {
-			devices[strings.ToUpper(match[1])] = true
-		}
-		if len(devices) > 0 {
-			results = append(results, result("bluetooth", report.Works, fmt.Sprintf("heard %d Bluetooth devices nearby in 8 s", len(devices)), ""))
+		// One device heard shows the radio works, and in most places that takes a second. Only where
+		// nothing is heard at first is it listened for longer
+		for _, seconds := range []string{"3", "8"} {
+			// The scan's own output names every device it hears, and only how many is kept
+			heard, _ := sys.RunFor(15*time.Second, "bluetoothctl", "--timeout", seconds, "scan", "on")
+			devices := map[string]bool{}
+			for _, match := range btDevice.FindAllStringSubmatch(heard, -1) {
+				devices[strings.ToUpper(match[1])] = true
+			}
+			if len(devices) > 0 {
+				results = append(results, result("bluetooth", report.Works, fmt.Sprintf("heard %d Bluetooth devices nearby in %s s", len(devices), seconds), ""))
+				break
+			}
 		}
 	}
 	return results
@@ -487,12 +493,17 @@ func decodeError(text string, err error) string {
 
 // How the temperature test runs. A warm machine cools first, then every core works until a fan is
 // seen starting or the time is up, and the sensors are watched a little longer as it cools. The
-// load ends early at a temperature well under where the hardware protects itself.
+// load ends early at a temperature well under where the hardware protects itself. The load is not
+// cut shorter than this where nothing shows, as owners' fans have started as late as 90 seconds in.
 var (
 	CoolFirst = 60 * time.Second
 	MaxLoad   = 120 * time.Second
 	CoolAfter = 15 * time.Second
 )
+
+// CoolEnough is how many readings after the load are taken at the least, a second apart. The watch
+// ends there when the sensors have followed the heat down, and goes on to CoolAfter when they haven't.
+const CoolEnough = 5
 
 const (
 	// warm is the temperature above which the test waits for the machine to cool before it starts.
@@ -678,6 +689,24 @@ func Resting(sys machine.System) (degrees float64, cool bool) {
 	degrees, _ = hottest(sys)
 	return degrees, degrees < warm
 }
+
+// Cooling is a warm machine cooling before the load, by its reading at each second.
+type Cooling struct{ readings []float64 }
+
+// coolFor is how many seconds in a row have to bring next to nothing before waiting on is no use.
+const coolFor = 15
+
+// Settled takes the next second's reading and says whether the machine is as cool as it gets, which
+// is when the last seconds brought it down by less than a degree. A machine that sits above warm
+// when idle would otherwise wait the whole of CoolFirst for nothing.
+func (c *Cooling) Settled(degrees float64) bool {
+	c.readings = append(c.readings, degrees)
+	before := len(c.readings) - coolFor
+	return before > 0 && slices.Min(c.readings[:before])-slices.Min(c.readings[before:]) < 1
+}
+
+// Followed says whether the sensors have followed the heat down since the load ended.
+func (h Heat) Followed() bool { return h.After > 0 && h.Peak-h.After >= answering }
 
 // StartWarming notes the readings at rest and sets every processor core to work, and the GPU
 // too where there is a Chromium to do that with. dir is where the GPU's page is kept.
@@ -909,10 +938,12 @@ func (w *Warming) Heat() Heat { return w.heat }
 // Warm runs the whole temperature test with nobody watching, telling what it reads as it goes.
 func Warm(sys machine.System, dir string, say func(string)) Heat {
 	// A machine that is warm from what it did before cools first, so the load has room to show
-	waited := time.Now()
-	for degrees, cool := Resting(sys); !cool && time.Since(waited) < CoolFirst; degrees, cool = Resting(sys) {
-		say(fmt.Sprintf("  letting it cool first, now at %.0f °C", degrees))
-		time.Sleep(pace * 5)
+	waited, cooling := time.Now(), Cooling{}
+	for degrees, cool := Resting(sys); !cool && !cooling.Settled(degrees) && time.Since(waited) < CoolFirst; degrees, cool = Resting(sys) {
+		if len(cooling.readings)%5 == 1 {
+			say(fmt.Sprintf("  letting it cool first, now at %.0f °C", degrees))
+		}
+		time.Sleep(pace)
 	}
 	w := StartWarming(sys, dir)
 	defer w.Stop()
@@ -927,8 +958,12 @@ func Warm(sys machine.System, dir string, say func(string)) Heat {
 		}
 	}
 	w.Stop()
-	time.Sleep(time.Duration(float64(CoolAfter) * float64(pace) / float64(time.Second)))
-	w.Cooled()
+	for after := 1; after <= int(CoolAfter/time.Second); after++ {
+		time.Sleep(pace)
+		if w.Cooled(); after >= CoolEnough && w.Heat().Followed() {
+			break
+		}
+	}
 	return w.Heat()
 }
 
@@ -1029,8 +1064,8 @@ func Tests(sys machine.System, wifi, bluetooth, ethernet, dir string) []Test {
 			Nothing: engine.Name + " didn't answer the test page, so there is nothing to report."})
 	}
 	if (wifi != "" && sys.Has("iw")) || (bluetooth != "" && sys.Has("bluetoothctl")) {
-		tests = append(tests, Test{Name: "Wireless", Doing: "Reading the Wi-Fi link and listening for Bluetooth devices", Checks: []string{"wifi", "bluetooth"}, Takes: 10 * time.Second,
-			About:   "This reads how strong the Wi-Fi link is and how fast it sends, then listens for eight seconds for Bluetooth devices nearby. Only how many it hears is kept, never which.",
+		tests = append(tests, Test{Name: "Wireless", Doing: "Reading the Wi-Fi link and listening for Bluetooth devices", Checks: []string{"wifi", "bluetooth"}, Takes: 4 * time.Second,
+			About:   "This reads how strong the Wi-Fi link is and how fast it sends, then listens for Bluetooth devices nearby for three seconds, and for eight more when it hears none. Only how many it hears is kept, never which.",
 			Run:     func(func(string)) []report.Result { return Wireless(sys, wifi, bluetooth) },
 			Nothing: "Wi-Fi isn't connected and no Bluetooth device was heard nearby, which says nothing either way."})
 	}
