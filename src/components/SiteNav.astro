@@ -13,9 +13,10 @@ interface Props {
 const { home = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const PAGES = [
-  { href: '/', label: 'Models', on: path === '/' || path.startsWith('/models') },
-  { href: '/firmware', label: 'Firmware', on: path === '/firmware' },
-  { href: '/docs', label: 'Docs', on: path.startsWith('/docs') },
+  { href: '/', label: 'Overview', on: path === '/' },
+  { href: '/models/', label: 'Models', on: path === '/models' || path.startsWith('/models/') },
+  { href: '/firmware/', label: 'Firmware', on: path === '/firmware' },
+  { href: '/docs/', label: 'Docs', on: path.startsWith('/docs') },
 ];
 ---
 
@@ -25,9 +26,9 @@ const PAGES = [
       <ChipIcon class="h-7 w-7 text-[#9ece6a]" aria-hidden="true" />
       <span class="font-semibold">Are we ARM yet?</span>
     </a>
-    <nav class="flex items-center gap-1 text-sm" aria-label="Site">
+    <nav class="flex flex-wrap items-center gap-1 text-sm" aria-label="Site">
       {PAGES.map((page) => (
-        <a href={page.href} aria-current={page.on ? 'page' : undefined} class={`rounded-md px-2.5 py-1.5 font-medium ${page.on ? 'bg-zinc-800 text-zinc-50' : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100'}`}>{page.label}</a>
+        <a href={page.href} aria-current={page.on ? 'page' : undefined} class={`rounded-md px-2 py-1.5 font-medium sm:px-2.5 ${page.on ? 'bg-zinc-800 text-zinc-50' : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100'}`}>{page.label}</a>
       ))}
     </nav>
     <div class="relative ml-auto w-full sm:w-80" data-site-search>

@@ -3,11 +3,11 @@
 // Bring-up the pieces a Snapdragon PC that starts through UEFI needs. Each model is one cell, coloured by
 // its state and linking to its table
 import { createEffect, createMemo, createSignal, For, Show, type JSX } from 'solid-js';
+import { board } from '../lib/board';
 import { chosenChip } from '../lib/chip-choice';
 import type { BootKind, PieceKind, ProgressGroup, ProgressModel } from '../lib/progress';
 
 type Props = {
-  models: ProgressModel[];
   groups: ProgressGroup[];
   parts: { title: string; question: string }[];
 };
@@ -130,11 +130,11 @@ export default function Progress(props: Props) {
   // Bring-up has no bars for NVIDIA's and Google's machines, so with one of them chosen it counts every model it has bars for
   const pieceChoice = () => (uefi(chosen()) ? chosen() : 'all');
 
-  const withPieces = props.models.filter((model) => model.pieces);
+  const withPieces = board.models.filter((model) => model.pieces);
   const table = (model: ProgressModel, view = '') => `/?${view}${model.prefix}q=${encodeURIComponent(model.name)}#${model.anchor}`;
 
   const bootCells: Cell[] = ordered(
-    props.models.map((model) => ({
+    board.models.map((model) => ({
       model,
       name: model.name,
       kind: model.boot.kind,
@@ -169,7 +169,7 @@ export default function Progress(props: Props) {
   const partBars = props.parts.map((part, i) => ({
     part,
     cells: ordered(
-      props.models.flatMap((model) => {
+      board.models.flatMap((model) => {
         const state = model.parts[i];
         if (!state) return [];
         const kind = partKind(state.kind);

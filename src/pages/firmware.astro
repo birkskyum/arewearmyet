@@ -51,7 +51,7 @@ const exportRows = folders.flatMap((folder) => {
 import { SHELL } from '../lib/shell';
 ---
 
-<Layout title="Firmware from the makers · Are we ARM yet?" description="Where to download each Snapdragon laptop's firmware from its maker, with the file in each package and its checksum.">
+<Layout breadcrumb="Firmware" title="Firmware from the makers · Are we ARM yet?" description="Where to download each Snapdragon laptop's firmware from its maker, with the file in each package and its checksum.">
   <main class={`${SHELL} py-10 text-zinc-400`}>
   <div class="max-w-4xl">
     <h1 class="text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">Firmware from the makers</h1>
@@ -152,7 +152,7 @@ sudo armpc-firmware install</code></pre>
             <ul class="mt-2 space-y-1 text-zinc-400">
               {gaps.wifiBoardData.map((w) => (
                 <li>
-                  <a class={LINK} href={`/models/${w.modelId}`}>{w.vendor} {w.name}</a>: {w.note}
+                  <a class={LINK} href={`/models/${w.modelId}/`}>{w.vendor} {w.name}</a>: {w.note}
                 </li>
               ))}
             </ul>

@@ -1,0 +1,38 @@
+---
+import Layout from './Layout.astro';
+import GitHubIcon from '../assets/github-icon.svg';
+import { modelName } from '../lib/model-pages';
+import type { Model, NvidiaModel } from '../lib/labels';
+import { SHELL } from '../lib/shell';
+
+interface Props {
+  model: Model | NvidiaModel;
+  subtitle: string;
+}
+
+const { model, subtitle } = Astro.props;
+const name = modelName(model);
+const parent = { name: 'Models', href: '/models/' };
+const description = `Check Linux support for the ${name}, including boot status, kernel support and Omarchy hardware results for Wi-Fi, audio, sleep and more.`;
+---
+
+<Layout title={`${name} – Linux Support & Hardware Compatibility`} description={description} breadcrumb={name} parent={parent}>
+  <main class={`${SHELL} py-10 text-zinc-400`}>
+    <div class="max-w-5xl">
+      <nav class="mb-4 flex items-center gap-2 text-sm" aria-label="Breadcrumb">
+        <a class="hover:text-zinc-100 hover:underline" href="/">Are we ARM yet?</a>
+        <span aria-hidden="true">/</span>
+        <a class="hover:text-zinc-100 hover:underline" href={parent.href}>{parent.name}</a>
+      </nav>
+      <div class="flex items-start justify-between gap-4">
+        <h1 class="text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">{name}</h1>
+        <a href="https://github.com/birkskyum/arewearmyet/edit/main/data/findings.yaml" aria-label="Edit the findings" class="flex shrink-0 items-center gap-2 rounded-md p-2 text-sm text-zinc-300 ring-1 ring-zinc-700 hover:bg-zinc-800 hover:text-zinc-100 sm:px-3 sm:py-1.5">
+          <GitHubIcon class="h-5 w-5" aria-hidden="true" />
+          <span class="hidden sm:inline">Edit the findings</span>
+        </a>
+      </div>
+      <p class="mt-2 text-sm text-zinc-500">{subtitle}</p>
+      <slot />
+    </div>
+  </main>
+</Layout>

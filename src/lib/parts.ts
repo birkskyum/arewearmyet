@@ -134,7 +134,7 @@ export function partCells(model: Machine): Record<string, PillCell | TextCell | 
     else if (p.state === 'absent') cells[`part-${p.part.id}`] = { key: p.key, text: '–', rank };
     else {
       const label = LABEL[p.state] + (p.covered < p.of ? ` ${p.covered}/${p.of}` : '');
-      cells[`part-${p.part.id}`] = { key: p.key, label, tone: (p.level === 'omarchy' ? SOLID : OUTLINED)[p.state], title: p.title, href: `/models/${model.id}`, rank };
+      cells[`part-${p.part.id}`] = { key: p.key, label, tone: (p.level === 'omarchy' ? SOLID : OUTLINED)[p.state], title: p.title, href: `/models/${model.id}/`, rank };
     }
   }
   const real = parts.filter((p) => p.state !== 'absent');

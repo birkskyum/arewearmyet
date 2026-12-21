@@ -1,9 +1,8 @@
 ---
 // One model's page. It says whether it boots and from which pieces, then shows every check past booting, with what's
 // written up in data/findings.yaml and owners' live results
-import Layout from '../../layouts/Layout.astro';
+import ModelLayout from '../../layouts/ModelLayout.astro';
 import CheckTable from '../../components/CheckTable';
-import GitHubIcon from '../../assets/github-icon.svg';
 import { GENERATION, TONE, acpiCell, bootableCell, bootloaderCell, edgeStarts, deviceTreeCell, googlebookOmarchyCell, idsCell, linuxImageCell, machineCell, omarchyFirmwareCell, omarchyIdsCell, omarchyTreeCell, upstreamFirmwareCell, type Model } from '../../lib/labels';
 import { PILL } from '../../lib/tones';
 import { GROUPS, coverage, googlePageModels, modelChecks, modelExtra, pageModels } from '../../lib/checks';
@@ -20,7 +19,6 @@ const REPO = 'https://github.com/birkskyum/arewearmyet';
 const LINK = 'underline decoration-zinc-600 underline-offset-2 hover:text-zinc-100 hover:decoration-zinc-300';
 const CARD = 'rounded-xl bg-zinc-900 p-5 ring-1 ring-zinc-800';
 const CODE = 'mt-2 overflow-x-auto rounded-md bg-zinc-950 p-3 text-xs text-zinc-300';
-const title = `${model.vendor} ${model.name}`;
 const subtitle = [GENERATION[model.generation], model.released ? String(model.released).slice(0, 7) : null, model.chips.join(', '), model.modelNumbers.join(', ')].filter(Boolean).join(' · ');
 // A Chromebook or Googlebook starts through Google's own boot software, so what it takes to start
 // one is another set of pieces, which are a bootloader that lets another system in, a device tree and a Linux image
@@ -63,20 +61,9 @@ const sources = model.sources;
 const firmware = [...new Set(model.variants.flatMap((v) => v.firmwareNeeded ?? []))];
 const trees = model.variants.filter((v) => v.deviceTree?.file);
 const REPORT_TONE = { works: 'good', workaround: 'close', problems: 'wanted' } as const;
-import { SHELL } from '../../lib/shell';
 ---
 
-<Layout title={`${title} · Are we ARM yet?`} description={`What works on the ${title} under Linux and Omarchy, from booting, device tree and firmware to every check from sound to sleep.`}>
-  <main class={`${SHELL} py-10 text-zinc-400`}>
-  <div class="max-w-5xl">
-    <div class="flex items-start justify-between gap-4">
-      <h1 class="text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">{title}</h1>
-      <a href={`${REPO}/edit/main/data/findings.yaml`} class="flex shrink-0 items-center gap-2 rounded-md p-2 text-sm text-zinc-300 ring-1 ring-zinc-700 hover:bg-zinc-800 hover:text-zinc-100 sm:px-3 sm:py-1.5">
-        <GitHubIcon class="h-5 w-5" aria-hidden="true" />
-        <span class="hidden sm:inline">Edit the findings</span>
-      </a>
-    </div>
-    <p class="mt-2 text-sm text-zinc-500">{subtitle}</p>
+<ModelLayout model={model} subtitle={subtitle}>
     {model.notes && <p class="mt-4 max-w-3xl">{model.notes}</p>}
 
     <section class="mt-8 grid gap-4 md:grid-cols-2">
@@ -199,6 +186,4 @@ hw-test</code></pre>
     <p class="mt-10 text-xs text-zinc-500">
       Machine-readable: <a class={LINK} href={`/api/models/${model.id}`}>/api/models/{model.id}</a>. Something wrong or missing? <a class={LINK} href={`${REPO}/edit/main/data/findings.yaml`}>Edit the findings</a> or {model.discussion ? <a class={LINK} href={model.discussion}>join the discussion</a> : <a class={LINK} href={`${REPO}/discussions/new?category=models`}>start a discussion</a>}.
     </p>
-  </div>
-  </main>
-</Layout>
+</ModelLayout>

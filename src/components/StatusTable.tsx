@@ -19,6 +19,7 @@ import {
   type SortingState,
 } from '@tanstack/solid-table';
 import { PILL, TONE, type Tone } from '../lib/tones';
+import { board } from '../lib/board';
 import type { CellData, TableRow } from '../lib/rows';
 import ExportButton from './ExportButton';
 import { MODE_EVENT, readMode, setMode, type Mode } from '../lib/mode';
@@ -35,7 +36,7 @@ type View = { id: string; label: string; question: string; columns: Column[]; hi
 // The order a view opens in
 const opening = (view: View): SortingState => (view.sort ? [{ id: view.sort, desc: false }, ...(view.then ? [{ id: view.then, desc: false }] : [])] : []);
 type Props = {
-  rows: TableRow[];
+  family: keyof typeof board.tables;
   // One set of status columns, or several views to switch between, the first one shown by default
   columns?: Column[];
   views?: View[];
@@ -137,6 +138,7 @@ const BRING_UP = 'bring-up';
 const CAP = 10;
 
 export default function StatusTable(props: Props) {
+  const data = board.tables[props.family];
   const views: View[] = props.views ?? [{ id: 'default', label: '', question: '', columns: props.columns ?? [] }];
   // The page-wide switch picks between Hardware and Bring-up for every table at once. Within Bring-up
   // a table has views of its own (what Omarchy ships, what is upstream), switched from its toolbar.
@@ -165,9 +167,7 @@ export default function StatusTable(props: Props) {
   const table = createTable({
     features,
     columns,
-    get data() {
-      return props.rows;
-    },
+    data,
     state: {
       get sorting() {
         return sorting();
@@ -180,7 +180,7 @@ export default function StatusTable(props: Props) {
     onColumnFiltersChange: setFilters,
   });
 
-  const brands = [...new Set(props.rows.map((row) => row.vendor))].sort().map((vendor) => ({ key: vendor, label: vendor }));
+  const brands = [...new Set(data.map((row) => row.vendor))].sort().map((vendor) => ({ key: vendor, label: vendor }));
   // Every header, with what it sorts by and which column and choices its filter menu uses
   const fixedHeaders = [
     { id: 'brand', header: 'Brand', question: 'Who makes it', filterColumn: 'brand', options: brands as Option[] },
@@ -204,7 +204,7 @@ export default function StatusTable(props: Props) {
   // A long table shows its first rows and a button for the rest while nothing is searched or filtered and no chip is
   // chosen for the page, so every section fits in a few screens. A search or filter looks through every row
   const [expanded, setExpanded] = createSignal(false);
-  const capped = () => !expanded() && filters().length === 0 && pageChip() === 'all' && props.rows.length > CAP + 2;
+  const capped = () => !expanded() && filters().length === 0 && pageChip() === 'all' && data.length > CAP + 2;
   const rows = () => (capped() ? table.getRowModel().rows.slice(0, CAP) : table.getRowModel().rows);
   // The spreadsheet holds the rows the table shows, in its order, with the labels it shows
   const exportHeader = () => ['Brand', 'Model', 'Details', ...statusColumns().map((column) => column.header), 'Variants', 'Notes', 'Link'];
@@ -398,7 +398,7 @@ export default function StatusTable(props: Props) {
         </details>
         <span class="text-sm text-zinc-500">Filter and sort from the column headers.</span>
         <span class={`ml-auto text-sm tabular-nums ${filtering() ? 'font-medium text-sky-300' : 'text-zinc-500'}`} data-count>
-          {shown()} of {props.rows.length}
+          {shown()} of {data.length}
         </span>
         <ExportButton name={props.exportName} title={props.exportTitle} header={exportHeader()} rows={exportRows()} />
       </div>
@@ -407,7 +407,7 @@ export default function StatusTable(props: Props) {
       <Show when={activeFilters().length > 0}>
         <div class="mt-3 flex flex-wrap items-center gap-2 rounded-lg bg-sky-400/10 px-3 py-2 text-sm ring-1 ring-sky-400/40" data-active-filters>
           <span class="font-medium text-sky-200">
-            Showing {shown()} of {props.rows.length}, filtered by
+            Showing {shown()} of {data.length}, filtered by
           </span>
           <For each={activeFilters()}>
             {(filter) => (
