@@ -1,6 +1,6 @@
 {
   "acer-aspire-14-ai-a14-11m": {
-    "hash": "2e49b747efb8",
+    "hash": "40723b765b19",
     "date": "2026-12-22"
   },
   "acer-aspire-16-ai-a16-11m": {
@@ -68,8 +68,8 @@
     "date": "2026-12-05"
   },
   "asus-vivobook-s15-s5507": {
-    "hash": "b19b226503e8",
-    "date": "2026-12-05"
+    "hash": "4b21f96022a2",
+    "date": "2026-12-22"
   },
   "asus-vivobook-s14-s3407qa": {
     "hash": "07b81135f537",
@@ -136,8 +136,8 @@
     "date": "2026-12-05"
   },
   "dell-latitude-7455": {
-    "hash": "bddbce9d04af",
-    "date": "2026-12-05"
+    "hash": "2851a5cee9b5",
+    "date": "2026-12-22"
   },
   "dell-xps-13-9345": {
     "hash": "6c2f72938b89",
@@ -232,7 +232,7 @@
     "date": "2026-12-07"
   },
   "hp-omnibook-x-14-kr": {
-    "hash": "ac521a78745d",
+    "hash": "ae787957da60",
     "date": "2026-12-22"
   },
   "hp-omnibook-x-16-cp": {
