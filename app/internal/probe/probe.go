@@ -11,6 +11,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/birkskyum/arewearmyet/app/internal/machine"
@@ -78,31 +79,20 @@ func Quick(sys machine.System) (*report.Run, Facts, error) {
 	run.Compatible = sys.Read("/proc/device-tree/compatible")
 	run.Kernel = strings.TrimSpace(sys.Run("uname", "-r"))
 	run.OS = osName(sys)
-	run.Packages = installedPackages(sys, run.Kernel)
-	// The machine's hardware IDs, most specific first, which name its model exactly.
-	// Falls back to wudrivers on older systemd (< 258) without systemd-analyze chid.
-	for _, line := range strings.Split(sys.Run("systemd-analyze", "chid"), "\n") {
-		if m := chidLine.FindStringSubmatch(line); m != nil {
-			run.Chids = append(run.Chids, m[1]+":"+m[2])
-		}
-	}
-	if len(run.Chids) == 0 && sys.Has("wudrivers") {
-		for _, line := range strings.Split(sys.Run("wudrivers", "chids", "--stubble"), "\n") {
-			if m := stubbleChidLine.FindStringSubmatch(strings.TrimSpace(line)); m != nil {
-				kind := m[2]
-				if n, err := strconv.Atoi(kind); err == nil && n >= 15 {
-					kind = "ext" + strconv.Itoa(n-15)
-				}
-				run.Chids = append(run.Chids, kind+":"+strings.ToLower(m[1]))
-			}
-		}
-	}
+	// Most of the check's time goes to waiting for other programs, so the slow ones run side by side
+	var klog string
+	var foreign map[string]bool
+	together(
+		func() { run.Packages = installedPackages(sys, run.Kernel) },
+		func() { run.Chids = hardwareIDs(sys) },
+		func() { klog = sys.Run("journalctl", "-k", "-b", "--no-pager", "-q", "-o", "cat") },
+		func() { foreign = foreignPackages(sys) },
+	)
 
 	platform := Platform(sys)
 	facts := Facts{Laptop: platform != "gb10" && !desktops[sys.Read(dmi+"chassis_type")], Live: Live(sys)}
 	facts.Encrypted = strings.Contains(sys.ReadAll("/proc/cmdline"), "cryptdevice=") || strings.Contains(sys.ReadAll("/proc/cmdline"), "rd.luks")
 	measured := func(check, state, evidence string) { run.Set(check, state, report.Measured, evidence, "") }
-	klog := sys.Run("journalctl", "-k", "-b", "--no-pager", "-q", "-o", "cat")
 
 	// Each part on its own. These machines have half-working drivers and odd values in /sys, and one
 	// part tripping over them mustn't cost the others their results
@@ -125,7 +115,7 @@ func Quick(sys machine.System) (*report.Run, Facts, error) {
 	} {
 		safely(part)
 	}
-	safely(func() { run.Setup = setup(sys, run) })
+	safely(func() { run.Setup = setup(sys, run, foreign) })
 	run.MarkQuick()
 	// The disk password prompt was measured by what happened at this boot, which is a test of it
 	run.MarkTested("disk-unlock")
@@ -140,6 +130,38 @@ func Quick(sys machine.System) (*report.Run, Facts, error) {
 func safely(part func()) {
 	defer func() { _ = recover() }()
 	part()
+}
+
+// together runs parts of the check side by side and waits for them all.
+func together(parts ...func()) {
+	var all sync.WaitGroup
+	for _, part := range parts {
+		all.Go(func() { safely(part) })
+	}
+	all.Wait()
+}
+
+// hardwareIDs are the machine's hardware IDs, most specific first, which name its model exactly.
+// Falls back to wudrivers on older systemd (< 258) without systemd-analyze chid.
+func hardwareIDs(sys machine.System) []string {
+	chids := []string{}
+	for _, line := range strings.Split(sys.Run("systemd-analyze", "chid"), "\n") {
+		if m := chidLine.FindStringSubmatch(line); m != nil {
+			chids = append(chids, m[1]+":"+m[2])
+		}
+	}
+	if len(chids) == 0 && sys.Has("wudrivers") {
+		for _, line := range strings.Split(sys.Run("wudrivers", "chids", "--stubble"), "\n") {
+			if m := stubbleChidLine.FindStringSubmatch(strings.TrimSpace(line)); m != nil {
+				kind := m[2]
+				if n, err := strconv.Atoi(kind); err == nil && n >= 15 {
+					kind = "ext" + strconv.Itoa(n-15)
+				}
+				chids = append(chids, kind+":"+strings.ToLower(m[1]))
+			}
+		}
+	}
+	return chids
 }
 
 type set func(check, state, evidence string)

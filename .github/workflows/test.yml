@@ -26,3 +26,4 @@ jobs:
         run: go vet ./... && go test ./...
       - run: shellcheck -S warning public/install.sh public/probe.sh scripts/probe-fixture.sh
       - run: pnpm build
+      - run: node --test test/built/*.test.ts

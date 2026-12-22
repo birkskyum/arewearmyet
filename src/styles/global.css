@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* The quiet text. zinc-500 is too dark to read on zinc-950, and this has a contrast of 4.5 to 1 or more on
+   every dark background here, up to zinc-800 */
+@theme {
+  --color-zinc-450: #8d8d97;
+}
+
 /* hw: styles what the page shows in Hardware mode, set on <html> by the switch (src/lib/mode.ts) */
 @custom-variant hw (&:where([data-mode="hardware"] *));
 

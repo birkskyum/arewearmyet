@@ -1,0 +1,7 @@
+# These files carry a hash of their content in their name, so a browser may use the copy it has and check for it
+# in the background. Not "immutable" for a year, because this also goes out with a 404. A page that asked for a
+# new file moments before it was deployed everywhere would keep that answer, and stay broken for as long
+/_astro/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=31536000
+/data/board-*
+  Cache-Control: public, max-age=600, stale-while-revalidate=31536000

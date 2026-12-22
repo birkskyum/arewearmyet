@@ -13,7 +13,7 @@ const LINK = 'underline decoration-zinc-600 underline-offset-2 hover:text-zinc-1
 function Body(props: { entry: Entry }) {
   return (
     <div class="rounded-xl bg-zinc-900 p-5 ring-1 ring-zinc-800">
-      <p class="text-xs text-zinc-500">
+      <p class="text-xs text-zinc-450">
         {props.entry.created.slice(0, 10)}
         {props.entry.kernel ? ` · kernel ${props.entry.kernel}` : ''}
         {props.entry.agent ? ` · written with ${props.entry.agent}` : ''}
@@ -61,13 +61,13 @@ export default function NoteView() {
               {note().kind === 'problem' && note().status === 'solved' ? 'Solved' : (KIND[note().kind] ?? note().kind)}
             </span>
             <Show when={note().model}><a class={LINK} href={`/models/${note().model}`}>{note().model}</a></Show>
-            <Show when={note().check}><span class="text-zinc-500">check: {note().check}</span></Show>
+            <Show when={note().check}><span class="text-zinc-450">check: {note().check}</span></Show>
           </div>
           <h1 class="mt-3 text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">{note().title}</h1>
           <div class="mt-6 space-y-4">
             <Body entry={note()} />
             <Show when={note().replies.length}>
-              <h2 class="pt-2 text-sm font-semibold uppercase tracking-wide text-zinc-500">{note().replies.length === 1 ? 'One answer' : `${note().replies.length} answers`}</h2>
+              <h2 class="pt-2 text-sm font-semibold uppercase tracking-wide text-zinc-450">{note().replies.length === 1 ? 'One answer' : `${note().replies.length} answers`}</h2>
               <For each={note().replies}>{(reply) => <Body entry={reply} />}</For>
             </Show>
           </div>

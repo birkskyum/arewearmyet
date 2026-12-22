@@ -11,7 +11,7 @@ const KEY = 'arewearmyet-admin-token';
 const read = () => { try { return localStorage.getItem(KEY) ?? ''; } catch { return ''; } };
 const write = (value: string) => { try { localStorage.setItem(KEY, value); } catch { /* private window */ } };
 const BUTTON = 'rounded px-2 py-0.5 text-xs ring-1 ring-zinc-700 hover:bg-zinc-800';
-const TONE: Record<string, string> = { works: 'text-emerald-300', partial: 'text-amber-300', broken: 'text-rose-300', absent: 'text-zinc-500', untested: 'text-zinc-500' };
+const TONE: Record<string, string> = { works: 'text-emerald-300', partial: 'text-amber-300', broken: 'text-rose-300', absent: 'text-zinc-450', untested: 'text-zinc-450' };
 
 export default function Review() {
   const [token, setToken] = createSignal(read());
@@ -45,7 +45,7 @@ export default function Review() {
                       <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                         <a class="font-mono text-zinc-200 hover:underline" href={`/api/runs/${run.id}`}>{run.id}</a>
                         {run.model ? <a class="text-zinc-300 hover:underline" href={`/models/${run.model}`}>{run.model}</a> : <span class="text-amber-300">no model</span>}
-                        <span class="text-xs text-zinc-500">{run.created.slice(0, 16).replace('T', ' ')} · {run.mode}{run.kernel ? ` · ${run.kernel}` : ''}{run.agent ? ` · ${run.agent}` : ''} · machine {run.machine.slice(0, 8)}</span>
+                        <span class="text-xs text-zinc-450">{run.created.slice(0, 16).replace('T', ' ')} · {run.mode}{run.kernel ? ` · ${run.kernel}` : ''}{run.agent ? ` · ${run.agent}` : ''} · machine {run.machine.slice(0, 8)}</span>
                         <span class="ml-auto flex gap-2">
                           <button class={BUTTON} onClick={() => hide('run', run.id, !run.hidden)}>{run.hidden ? 'Show run' : 'Hide run'}</button>
                           <button class={BUTTON} onClick={() => hide('machine', run.machine, !run.machine_hidden)}>{run.machine_hidden ? 'Show machine' : 'Hide machine'}</button>
@@ -53,7 +53,7 @@ export default function Review() {
                       </div>
                       <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
                         <For each={run.results}>
-                          {(r) => <li title={r.note ?? ''}><span class="text-zinc-400">{r.check}</span> <span class={TONE[r.state] ?? ''}>{r.state}</span> <span class="text-zinc-600">{r.how}</span></li>}
+                          {(r) => <li title={r.note ?? ''}><span class="text-zinc-400">{r.check}</span> <span class={TONE[r.state] ?? ''}>{r.state}</span> <span class="text-zinc-450">{r.how}</span></li>}
                         </For>
                       </ul>
                     </li>
@@ -68,7 +68,7 @@ export default function Review() {
                   {(fix) => (
                     <li class={`flex flex-wrap items-center gap-3 ${fix.hidden ? 'opacity-50' : ''}`}>
                       <a class="text-zinc-300 hover:underline" href={`/models/${fix.model}`}>{fix.model}</a>
-                      <span class="text-zinc-500">{fix.check ?? 'general'}</span>
+                      <span class="text-zinc-450">{fix.check ?? 'general'}</span>
                       <a class="text-zinc-200 underline decoration-zinc-600" href={fix.url}>{fix.note ?? fix.url}</a>
                       <button class={`${BUTTON} ml-auto`} onClick={() => hide('fix', fix.id, !fix.hidden)}>{fix.hidden ? 'Show' : 'Hide'}</button>
                     </li>
@@ -83,9 +83,9 @@ export default function Review() {
                   {(note) => (
                     <li class={`rounded-lg bg-zinc-900 p-3 ring-1 ring-zinc-800 ${note.hidden ? 'opacity-50' : ''}`}>
                       <div class="flex flex-wrap items-center gap-3">
-                        <span class="text-zinc-500">{note.kind}</span>
+                        <span class="text-zinc-450">{note.kind}</span>
                         <a class="text-zinc-200 underline decoration-zinc-600" href={`/note?id=${note.parent ?? note.id}`}>{note.title ?? `answer to ${note.parent}`}</a>
-                        <span class="text-zinc-500">{note.model} · {note.check ?? 'general'} · {note.created.slice(0, 16)}{note.agent ? ` · ${note.agent}` : ''}{note.logs ? ` · logs ${note.logs}` : ''}</span>
+                        <span class="text-zinc-450">{note.model} · {note.check ?? 'general'} · {note.created.slice(0, 16)}{note.agent ? ` · ${note.agent}` : ''}{note.logs ? ` · logs ${note.logs}` : ''}</span>
                         <button class={`${BUTTON} ml-auto`} onClick={() => hide('note', note.id, !note.hidden)}>{note.hidden ? 'Show' : 'Hide'}</button>
                       </div>
                       <p class="mt-2 whitespace-pre-wrap break-words text-zinc-400">{note.body}</p>

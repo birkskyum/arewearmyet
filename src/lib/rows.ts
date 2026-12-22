@@ -74,7 +74,7 @@ export function googlebookRows(boot: 'android' | 'depthcharge' = 'android'): Tab
         image: plain(linuxImageCell(model)),
         ...partCells(model),
       }),
-      href: `/models/${model.id}`,
+      href: `/models/${model.id}/`,
       variants: [],
     }));
 }
@@ -99,7 +99,7 @@ export function snapdragonRows(): TableRow[] {
         // The hardware view, and its row of dots in the Omarchy view
         ...partCells(model),
       }),
-      href: `/models/${model.id}`,
+      href: `/models/${model.id}/`,
     }));
 }
 
@@ -111,7 +111,7 @@ export function nvidiaRows(): TableRow[] {
     vendor: model.vendor,
     name: model.name,
     // NVIDIA machines have a page of their own too, with every check past booting
-    href: `/models/${model.id}`,
+    href: `/models/${model.id}/`,
     announced: announcedTitle(model.status),
     discussion: null,
     subtitle: [GENERATION[model.generation], year(model.released)].filter(Boolean).join(' · '),

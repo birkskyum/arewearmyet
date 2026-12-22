@@ -19,6 +19,7 @@ import {
   type SortingState,
 } from '@tanstack/solid-table';
 import { PILL, TONE, type Tone } from '../lib/tones';
+import { board } from '../lib/board';
 import type { CellData, TableRow } from '../lib/rows';
 import ExportButton from './ExportButton';
 import { MODE_EVENT, readMode, setMode, type Mode } from '../lib/mode';
@@ -35,7 +36,7 @@ type View = { id: string; label: string; question: string; columns: Column[]; hi
 // The order a view opens in
 const opening = (view: View): SortingState => (view.sort ? [{ id: view.sort, desc: false }, ...(view.then ? [{ id: view.then, desc: false }] : [])] : []);
 type Props = {
-  rows: TableRow[];
+  family: keyof typeof board.tables;
   // One set of status columns, or several views to switch between, the first one shown by default
   columns?: Column[];
   views?: View[];
@@ -79,8 +80,8 @@ const DOT = {
   wanted: ['bg-rose-400', 'ring-1 ring-inset ring-rose-400/80'],
 } as const;
 
-const VARIANT_TONE = { good: 'text-emerald-400', close: 'text-amber-400', wanted: 'text-rose-400', muted: 'text-zinc-500' };
-const ICON_BUTTON = 'inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-zinc-500 hover:bg-zinc-800 hover:text-zinc-100';
+const VARIANT_TONE = { good: 'text-emerald-400', close: 'text-amber-400', wanted: 'text-rose-400', muted: 'text-zinc-450' };
+const ICON_BUTTON = 'inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-zinc-450 hover:bg-zinc-800 hover:text-zinc-100';
 
 // The parts past booting as a row of dots. A dot is filled when seen on Omarchy, outlined when known from
 // elsewhere, faint when nobody knows, and a dash when the model lacks the part
@@ -114,7 +115,7 @@ function Pill(props: { cell: CellData; column: string }) {
   if ('dots' in cell) return <Dots cell={cell} column={props.column} />;
   if ('text' in cell) {
     return (
-      <span data-tip={cell.title} data-tip-title={cell.title ? props.column : undefined} class={`text-xs ${cell.muted ? 'text-zinc-600' : 'text-zinc-400'}`}>
+      <span data-tip={cell.title} data-tip-title={cell.title ? props.column : undefined} class={`text-xs ${cell.muted ? 'text-zinc-450' : 'text-zinc-300'}`}>
         {cell.text}
       </span>
     );
@@ -137,6 +138,7 @@ const BRING_UP = 'bring-up';
 const CAP = 10;
 
 export default function StatusTable(props: Props) {
+  const data = board.tables[props.family];
   const views: View[] = props.views ?? [{ id: 'default', label: '', question: '', columns: props.columns ?? [] }];
   // The page-wide switch picks between Hardware and Bring-up for every table at once. Within Bring-up
   // a table has views of its own (what Omarchy ships, what is upstream), switched from its toolbar.
@@ -165,9 +167,7 @@ export default function StatusTable(props: Props) {
   const table = createTable({
     features,
     columns,
-    get data() {
-      return props.rows;
-    },
+    data,
     state: {
       get sorting() {
         return sorting();
@@ -180,7 +180,7 @@ export default function StatusTable(props: Props) {
     onColumnFiltersChange: setFilters,
   });
 
-  const brands = [...new Set(props.rows.map((row) => row.vendor))].sort().map((vendor) => ({ key: vendor, label: vendor }));
+  const brands = [...new Set(data.map((row) => row.vendor))].sort().map((vendor) => ({ key: vendor, label: vendor }));
   // Every header, with what it sorts by and which column and choices its filter menu uses
   const fixedHeaders = [
     { id: 'brand', header: 'Brand', question: 'Who makes it', filterColumn: 'brand', options: brands as Option[] },
@@ -204,7 +204,7 @@ export default function StatusTable(props: Props) {
   // A long table shows its first rows and a button for the rest while nothing is searched or filtered and no chip is
   // chosen for the page, so every section fits in a few screens. A search or filter looks through every row
   const [expanded, setExpanded] = createSignal(false);
-  const capped = () => !expanded() && filters().length === 0 && pageChip() === 'all' && props.rows.length > CAP + 2;
+  const capped = () => !expanded() && filters().length === 0 && pageChip() === 'all' && data.length > CAP + 2;
   const rows = () => (capped() ? table.getRowModel().rows.slice(0, CAP) : table.getRowModel().rows);
   // The spreadsheet holds the rows the table shows, in its order, with the labels it shows
   const exportHeader = () => ['Brand', 'Model', 'Details', ...statusColumns().map((column) => column.header), 'Variants', 'Notes', 'Link'];
@@ -386,9 +386,9 @@ export default function StatusTable(props: Props) {
             setTyped(event.currentTarget.value);
             setQuery(normalized(event.currentTarget.value));
           }}
-          class="w-72 max-w-full rounded-md bg-zinc-900 px-3 py-1.5 text-sm text-zinc-100 ring-1 ring-zinc-700 placeholder:text-zinc-500 focus:outline-none focus:ring-zinc-400"
+          class="w-72 max-w-full rounded-md bg-zinc-900 px-3 py-1.5 text-sm text-zinc-100 ring-1 ring-zinc-700 placeholder:text-zinc-450 focus:outline-none focus:ring-zinc-400"
         />
-        <details class="text-sm text-zinc-500 lg:relative">
+        <details class="text-sm text-zinc-450 lg:relative">
           <summary class="cursor-pointer list-none hover:text-zinc-300">Where's my model number?</summary>
           <div class="absolute left-0 z-20 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-md bg-zinc-900 p-3 text-zinc-300 shadow-lg ring-1 ring-zinc-700">
             <p>It's on the sticker underneath. In Windows, open System Information and look at System Model and System SKU. On Linux, run</p>
@@ -396,9 +396,9 @@ export default function StatusTable(props: Props) {
             <p class="mt-2">A full number like <span class="whitespace-nowrap">83ED0049US</span> or <span class="whitespace-nowrap">14-fe0013dx</span> finds its series.</p>
           </div>
         </details>
-        <span class="text-sm text-zinc-500">Filter and sort from the column headers.</span>
-        <span class={`ml-auto text-sm tabular-nums ${filtering() ? 'font-medium text-sky-300' : 'text-zinc-500'}`} data-count>
-          {shown()} of {props.rows.length}
+        <span class="text-sm text-zinc-450">Filter and sort from the column headers.</span>
+        <span class={`ml-auto text-sm tabular-nums ${filtering() ? 'font-medium text-sky-300' : 'text-zinc-450'}`} data-count>
+          {shown()} of {data.length}
         </span>
         <ExportButton name={props.exportName} title={props.exportTitle} header={exportHeader()} rows={exportRows()} />
       </div>
@@ -407,7 +407,7 @@ export default function StatusTable(props: Props) {
       <Show when={activeFilters().length > 0}>
         <div class="mt-3 flex flex-wrap items-center gap-2 rounded-lg bg-sky-400/10 px-3 py-2 text-sm ring-1 ring-sky-400/40" data-active-filters>
           <span class="font-medium text-sky-200">
-            Showing {shown()} of {props.rows.length}, filtered by
+            Showing {shown()} of {data.length}, filtered by
           </span>
           <For each={activeFilters()}>
             {(filter) => (
@@ -452,7 +452,7 @@ export default function StatusTable(props: Props) {
                       <span class="inline-flex items-center gap-1">
                         <button type="button" class="inline-flex items-center gap-1 uppercase tracking-wide hover:text-zinc-100" onClick={table.getColumn(header.id)!.getToggleSortingHandler()} data-sort={header.id}>
                           {header.header}
-                          <span class={direction() ? 'text-zinc-200' : 'text-zinc-600'} aria-hidden="true">
+                          <span class={direction() ? 'text-zinc-200' : 'text-zinc-450'} aria-hidden="true">
                             {direction() === 'asc' ? '↑' : direction() === 'desc' ? '↓' : '↕'}
                           </span>
                         </button>
@@ -502,7 +502,7 @@ export default function StatusTable(props: Props) {
                                           data-option={option.key}
                                         />
                                         {option.tone ? <span class={`${PILL} ${TONE[option.tone]}`}>{option.label}</span> : <span>{option.label}</span>}
-                                        <span class="ml-auto text-xs tabular-nums text-zinc-500">{count()}</span>
+                                        <span class="ml-auto text-xs tabular-nums text-zinc-450">{count()}</span>
                                       </label>
                                     </li>
                                   );
@@ -533,7 +533,7 @@ export default function StatusTable(props: Props) {
                 };
                 return (
                   <tr onClick={openPage} onAuxClick={openPage} classList={{ 'cursor-pointer': Boolean(page) }} class="align-top hover:bg-zinc-900/60 max-xl:grid max-xl:grid-cols-2 max-xl:gap-x-4 max-xl:gap-y-3 max-xl:px-4 max-xl:py-4 sm:max-xl:grid-cols-3 md:max-xl:grid-cols-4 lg:max-xl:grid-cols-6" data-row data-chip={model.generation} data-outcome={model.outcome}>
-                    <td class="whitespace-nowrap px-4 py-3 text-zinc-300 max-xl:col-span-full max-xl:-mb-2.5 max-xl:p-0 max-xl:text-xs max-xl:uppercase max-xl:tracking-wide max-xl:text-zinc-500">{model.vendor}</td>
+                    <td class="whitespace-nowrap px-4 py-3 text-zinc-300 max-xl:col-span-full max-xl:-mb-2.5 max-xl:p-0 max-xl:text-xs max-xl:uppercase max-xl:tracking-wide max-xl:text-zinc-450">{model.vendor}</td>
                     <td class="px-3 py-3 max-xl:col-span-full max-xl:p-0">
                       <div class="font-medium text-zinc-100">
                         {model.href ? (
@@ -549,7 +549,7 @@ export default function StatusTable(props: Props) {
                           </span>
                         </Show>
                       </div>
-                      <div class="mt-0.5 text-xs text-zinc-500">{model.subtitle}</div>
+                      <div class="mt-0.5 text-xs text-zinc-450">{model.subtitle}</div>
                       <Show when={model.variants.length > 0 && !view().compact}>
                         <ul class="mt-1.5 space-y-0.5 text-xs text-zinc-400">
                           <For each={model.variants}>
@@ -562,7 +562,7 @@ export default function StatusTable(props: Props) {
                         </ul>
                       </Show>
                       <Show when={(model.notes || model.discussion) && !view().compact}>
-                        <p class="mt-1.5 text-xs text-zinc-500 xl:max-w-xs">
+                        <p class="mt-1.5 text-xs text-zinc-450 xl:max-w-xs">
                           {model.notes}
                           <Show when={model.discussion}>
                             {' '}
@@ -576,7 +576,7 @@ export default function StatusTable(props: Props) {
                     <For each={statusColumns()}>
                       {(column) => (
                         <td class="px-3 py-3 max-xl:p-0 xl:max-2xl:px-2">
-                          <span class="mb-1 block text-xs text-zinc-500 xl:hidden">{column.header}</span>
+                          <span class="mb-1 block text-xs text-zinc-450 xl:hidden">{column.header}</span>
                           {'dots' in model.cells[column.id] && hardware ? (
                             <Dots cell={model.cells[column.id] as Extract<CellData, { dots: unknown }>} column={column.header} open={() => setMode('hardware')} />
                           ) : (
@@ -593,7 +593,7 @@ export default function StatusTable(props: Props) {
         </table>
       </div>
       <Show when={shown() === 0}>
-        <p class="mt-4 text-sm text-zinc-500">No models match.</p>
+        <p class="mt-4 text-sm text-zinc-450">No models match.</p>
       </Show>
       <Show when={capped()}>
         <button type="button" onClick={() => setExpanded(true)} class="mt-3 w-full rounded-lg py-2.5 text-sm font-medium text-zinc-300 ring-1 ring-zinc-700 hover:bg-zinc-800 hover:text-zinc-100" data-show-all>

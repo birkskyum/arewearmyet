@@ -14,9 +14,21 @@ func installedPackages(sys machine.System, kernel string) map[string]string {
 	out := map[string]string{}
 
 	// 1. Arch Linux / Omarchy (pacman)
-	for _, name := range packages {
-		if fields := strings.Fields(sys.Run("pacman", "-Q", name)); len(fields) == 2 {
-			out[name] = fields[1]
+	// One at a time, as pacman answers for omarchy with the package that provides it, omarchy-dev, and
+	// doesn't say which name that was for
+	versions := make([]string, len(packages))
+	asks := make([]func(), len(packages))
+	for i, name := range packages {
+		asks[i] = func() {
+			if fields := strings.Fields(sys.Run("pacman", "-Q", name)); len(fields) == 2 {
+				versions[i] = fields[1]
+			}
+		}
+	}
+	together(asks...)
+	for i, version := range versions {
+		if version != "" {
+			out[packages[i]] = version
 		}
 	}
 	if len(out) > 0 {
