@@ -325,14 +325,26 @@ function match(params: URLSearchParams) {
     kernels: INDEX.kernels ?? {},
   });
 
-  const byIds = matchChids(params.getAll('chid').flatMap((value) => value.split(',')));
-  if (byIds) return found(byIds, 'hardware IDs');
-
+  const chids = params.getAll('chid').flatMap((value) => value.split(','));
+  const byIds = matchChids(chids);
   const compatible = (params.get('compatible') ?? '').split(/[\s\0]+/).filter(Boolean);
   for (const c of compatible) {
-    const model = INDEX.models.find((m) => m.compatibles.includes(c));
-    if (model) return found(model, 'compatible');
+    const models = INDEX.models.filter((m) => m.compatibles.includes(c));
+    if (!models.length) continue;
+    // Both OmniBook 5 sizes use the same tree and board. Type 13 identifies the
+    // board, so an exact product number can break a tie between those models.
+    if (models.length > 1 && (!byIds || models.includes(byIds))) {
+      const words = (params.get('product') ?? '').toUpperCase().split(/\s+/);
+      const named = models.filter((m) => m.modelNumbers.some((n) => words.includes(n.toUpperCase())));
+      if (named.length === 1 && named[0] !== byIds) {
+        const specific = matchChids(chids.filter((id) => !id.trim().startsWith('13:')));
+        if (!specific) return found(named[0], 'model number');
+      }
+    }
+    if (byIds) break;
+    return found(models[0], 'compatible');
   }
+  if (byIds) return found(byIds, 'hardware IDs');
   const VENDOR_ALIAS: Record<string, string[]> = { msi: ['micro-star'], hp: ['hewlett-packard'] };
   const text = ['product', 'sku', 'family'].map((k) => (params.get(k) ?? '').toUpperCase()).join(' ');
   const vendor = (params.get('vendor') ?? '').toLowerCase();
