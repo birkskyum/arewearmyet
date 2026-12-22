@@ -1,23 +1,23 @@
 {
-  "collected": "2026-12-19T05:27:56.740Z",
+  "collected": "2026-12-22T05:29:09.992Z",
   "stale": [],
-  "linuxNext": "20261218",
+  "linuxNext": "20261221",
   "firmwareRelease": "20261124",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.8-23",
-    "systemd": "262.2-1",
+    "kernel": "7.3.8-26",
+    "systemd": "262.3-1",
     "kernelBase": "v7.3",
     "systemdRelease": "v262",
     "image": {
-      "version": "2026.12.19.548",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.19.548/omarchy-edge-2026.12.19.548-snapdragon.iso",
-      "kernel": "7.3.8-23-omarchy"
+      "version": "2026.12.21.550",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.21.550/omarchy-edge-2026.12.21.550-snapdragon.iso",
+      "kernel": "7.3.8-26-omarchy"
     },
     "armImage": {
-      "version": "2026.12.19.548",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.19.548/omarchy-edge-2026.12.19.548-aarch64.iso",
-      "kernel": "7.3.8-23-omarchy"
+      "version": "2026.12.21.550",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.21.550/omarchy-edge-2026.12.21.550-aarch64.iso",
+      "kernel": "7.3.8-26-omarchy"
     },
     "channels": [
       {
@@ -1292,7 +1292,7 @@
       },
       {
         "name": "rc",
-        "kernel": "7.3.6-47",
+        "kernel": "7.3.8-26",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -1379,6 +1379,7 @@
           "x1e80100-dell-inspiron-14-plus-7441.dts",
           "x1e80100-dell-latitude-7455.dts",
           "x1e80100-dell-xps13-9345.dts",
+          "x1e80100-google-mica.dts",
           "x1e80100-honor-magicbook-art-14.dts",
           "x1e80100-hp-elitebook-ultra-g1q.dts",
           "x1e80100-hp-omnibook-x14.dts",
@@ -1550,6 +1551,7 @@
           "x1p42100-hp-omnibook-x14-kr0.json",
           "x1p42100-hp-omnibook-x16-cp0.json",
           "x1p42100-hp-probook-4-g1q.json",
+          "x1p42100-lenovo-ideapad-slim5x-lcd.json",
           "x1p42100-microsoft-surface-laptop-13.json",
           "x1p42100-microsoft-surface-pro-12in.json",
           "x1p42100-samsung-galaxy-book4-edge-15.json",
@@ -2445,7 +2447,11 @@
             "qcom/glymur/microsoft/surface-pro-12th-edition/adspua.jsn",
             "qcom/glymur/microsoft/surface-pro-12th-edition/cdsp_dtbs.elf",
             "qcom/glymur/microsoft/surface-pro-12th-edition/qcadsp8480.mbn",
-            "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn"
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn",
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qcvss8480.mbn"
+          ],
+          "microsoft-surface-pro-12th-edition-support": [
+            "qcom/glymur/GLYMUR-Microsoft-Surface-Laptop-8-tplg.bin"
           ],
           "microsoft-surface-pro-9-5g-firmware": [
             "qcom/sc8280xp/MICROSOFT/SurfacePro9/qcadsp8280.mbn",
@@ -2559,8 +2565,8 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-23",
-        "systemd": "262.2-1",
+        "kernel": "7.3.8-26",
+        "systemd": "262.3-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
           "glymur-asus-ascent-qn10.dts",
@@ -2694,11 +2700,16 @@
           "x1p64100-microsoft-denali.dts"
         ],
         "hwids": [
+          "glymur-asus-ascent-qn10.json",
           "glymur-asus-zenbook-a14-ux3407na.json",
           "glymur-asus-zenbook-a16-ux3607oa.json",
           "glymur-crd.json",
           "glymur-hp-elitebook-x-g2q.json",
           "glymur-lenovo-yoga-slim7x.json",
+          "kalambo-hp-elitebook-x-g2q-lcd.json",
+          "mahua-lenovo-thinkpad-t14s-gen7-lcd.json",
+          "msm8998-asus-novago-tp370ql.json",
+          "msm8998-hp-envy-x2.json",
           "msm8998-lenovo-miix-630-81f1.json",
           "purwa-lenovo-ideacentre-mini-01q8x10.json",
           "sc7180-acer-aspire1.json",
@@ -2712,6 +2723,7 @@
           "sc8280xp-microsoft-blackrock.json",
           "sc8280xp-microsoft-surface-pro-9-5G.json",
           "sc8280xp-radxa-dragon-q8b.json",
+          "sdm850-huawei-matebook-e-2019.json",
           "sdm850-lenovo-yoga-c630.json",
           "x126100-lenovo-ideapad-slim3.json",
           "x1e001de-devkit.json",
@@ -2731,10 +2743,12 @@
           "x1e80100-hp-elitebook-ultra-g1q.json",
           "x1e80100-hp-omnibook-x14.json",
           "x1e80100-lenovo-yoga-slim7x.json",
+          "x1e80100-microsoft-denali-5g.json",
           "x1e80100-microsoft-denali.json",
           "x1e80100-microsoft-romulus13.json",
           "x1e80100-microsoft-romulus15.json",
           "x1p42100-acer-swift-go14-01.json",
+          "x1p42100-asus-vivobook-16.json",
           "x1p42100-asus-vivobook-s15.json",
           "x1p42100-asus-zenbook-a14.json",
           "x1p42100-hp-elitebook-6-g1q.json",
@@ -2744,7 +2758,8 @@
           "x1p42100-lenovo-thinkbook-16.json",
           "x1p42100-microsoft-surface-pro-12in.json",
           "x1p64100-acer-swift-sf14-11.json",
-          "x1p64100-dell-latitude-5455.json"
+          "x1p64100-dell-latitude-5455.json",
+          "x1p64100-microsoft-denali.json"
         ],
         "carriedIds": [
           "glymur-anduril-bluechip.json",
@@ -3847,8 +3862,8 @@
     "nvidia": 22,
     "nvidiaWorks": 7,
     "nvidiaExpected": 15,
-    "works": 35,
-    "should": 38,
+    "works": 37,
+    "should": 36,
     "workaround": 6,
     "problems": 3,
     "notYet": 6,
@@ -3861,8 +3876,8 @@
     "acpiWanted": 3,
     "machine": {
       "team": 8,
-      "omarchy": 39,
-      "linux": 36,
+      "omarchy": 41,
+      "linux": 34,
       "nobody": 5
     },
     "byPiece": {
@@ -4083,7 +4098,7 @@
         "upstream": 2,
         "channels": {
           "stable": 65,
-          "rc": 65,
+          "rc": 66,
           "edge": 71
         },
         "models": {
@@ -4531,7 +4546,7 @@
         "https://news.acer.com/acer-expands-aspire-ai-series-with-six-new-copilot-pcs-powered-by-next-gen-processors",
         "https://www.notebookcheck.net/Acer-Aspire-14-AI-A14-11M.1173609.0.html"
       ],
-      "notes": "Reached the installer on the edge image. Nobody has installed it yet.",
+      "notes": null,
       "outcome": "works",
       "bootable": "stable",
       "reports": [
@@ -8409,7 +8424,7 @@
         "https://eshop.asus.com/us/90ms03e2-m000b0-asus-ascent-qn10.html",
         "https://videocardz.com/newz/asus-launches-first-snapdragon-x2-elite-mini-pc-ascent-qn10-costs-1350"
       ],
-      "notes": "Its device tree is Bjorn Andersson's, as posted to linux-arm-msm, and its hardware ID comes from the manufacturer and product name in an owner's boot log. ASUS publishes only a BIOS for it and Windows Update has no driver bundle, so its DSP firmware comes from its own Windows at install. Nobody has booted Omarchy on it yet.",
+      "notes": "Its device tree is Bjorn Andersson's, as posted to linux-arm-msm, and its hardware ID comes from the manufacturer and product name in an owner's boot log. ASUS publishes only a BIOS for it and Windows Update has no driver bundle, so its DSP firmware comes from its own Windows at install.",
       "outcome": "works",
       "bootable": "stable",
       "reports": [
@@ -8541,7 +8556,7 @@
         "https://www.asus.com/laptops/for-creators/proart/proart-pz14-ht7407/techspec/",
         "https://www.notebookcheck.net/Powerful-creator-tablet-with-Snapdragon-X2-Elite-Asus-ProArt-PZ14-Review.1359622.0.html"
       ],
-      "notes": "Its device tree and hardware IDs are written from an owner's hardware report, on the Zenbook A14 X2's tree, and nobody has booted them yet.",
+      "notes": "Its device tree and hardware IDs are written from an owner's hardware report, on the Zenbook A14 X2's tree.",
       "outcome": "works",
       "bootable": "stable",
       "reports": [
@@ -9718,7 +9733,7 @@
       ],
       "machine": "omarchy",
       "omarchy": {
-        "deviceTree": "edge",
+        "deviceTree": "rc",
         "deviceTreePull": null,
         "ids": null,
         "idsPull": null,
@@ -9728,7 +9743,7 @@
         "firmwarePull": null
       },
       "pieces": {
-        "deviceTree": "edge",
+        "deviceTree": "rc",
         "ids": "none",
         "firmware": "none"
       },
@@ -9761,7 +9776,7 @@
           "chip": "X1E-80-100",
           "compatible": "google,mica",
           "computed": "manual",
-          "treeChannel": "edge",
+          "treeChannel": "rc",
           "idsChannel": null,
           "bootChannel": null,
           "treePull": null,
@@ -10359,10 +10374,16 @@
         "https://github.com/aarch64-laptops/build/tree/master/misc/hp-elitebook-6-g1q"
       ],
       "notes": "Its tree is for the X1P-42-100. An X1E-78-100 unit (SKU B16T2AV) matches the same hardware IDs and boots it, but then finds no Wi-Fi board data or DSP firmware, so the X Elite units need a tree on the X1E chip.",
-      "outcome": "should",
+      "outcome": "works",
       "bootable": "stable",
-      "reports": [],
-      "machine": "linux",
+      "reports": [
+        {
+          "state": "works",
+          "note": "An owner runs Omarchy on it with linux-omarchy 7.3.8-14 (omacom/omarchy#23458). Bluetooth audio works, and the built-in speakers and microphones are silent.",
+          "checked": "2026-12"
+        }
+      ],
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "stable",
         "deviceTreePull": null,
@@ -10442,8 +10463,14 @@
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/x1p42100-hp-elitebook-6-g1q.json"
             }
           ],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner runs Omarchy on it with linux-omarchy 7.3.8-14 (omacom/omarchy#23458). Bluetooth audio works, and the built-in speakers and microphones are silent.",
+              "checked": "2026-12"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -11161,10 +11188,17 @@
         "https://www.thurrott.com/mobile/copilot-pc/328237/hp-omnibook-5-16-review-its-a-snapdragon-miracle"
       ],
       "notes": "Uses the OmniBook 5 14's device tree.",
-      "outcome": "should",
+      "outcome": "works",
       "bootable": "stable",
-      "reports": [],
-      "machine": "linux",
+      "reports": [
+        {
+          "state": "works",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+          "checked": "2026-12",
+          "from": "hw-test"
+        }
+      ],
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "stable",
         "deviceTreePull": null,
@@ -11235,8 +11269,15 @@
               "url": "https://github.com/ubuntu/stubble/pull/105"
             }
           ],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -11275,9 +11316,9 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner has Omarchy running on it, going by the 12 checks written up from it. There, the installer from a USB stick works, and the disk password prompt works.",
-          "checked": "2026-11",
-          "from": "findings"
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
+          "checked": "2026-12",
+          "from": "hw-test"
         }
       ],
       "machine": "omarchy",
@@ -11368,9 +11409,9 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner has Omarchy running on it, going by the 12 checks written up from it. There, the installer from a USB stick works, and the disk password prompt works.",
-              "checked": "2026-11",
-              "from": "findings"
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
+              "checked": "2026-12",
+              "from": "hw-test"
             }
           ]
         },
@@ -11418,9 +11459,9 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner has Omarchy running on it, going by the 12 checks written up from it. There, the installer from a USB stick works, and the disk password prompt works.",
-              "checked": "2026-11",
-              "from": "findings"
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
+              "checked": "2026-12",
+              "from": "hw-test"
             }
           ]
         }
@@ -12298,7 +12339,7 @@
         "https://www.harveynorman.co.nz/computers/laptops/hp-omnibook-x-14-laptop-snapdragon-x2-plus-16gb-ram-512gb-ssd-copilot-pc-meteor-silver-14-kr1002qu.html",
         "https://www.qualcomm.com/snapdragon/laptops-and-tablets/laptop-device-finder/hp-omnibook-x"
       ],
-      "notes": "HP builds it on the OmniBook X 16's mainboard (board 8F46, driver pack sp172895), so the X2P-64-100 and X2E-80-100 units take that tree and firmware. The X 16's hardware IDs include the one HP's own bundles use, made from the family and the board alone (103C_5335M8 HP OmniBook X, 8F46), which the X 14 shares, so systemd-stub picks the X 16 tree on it too. Inferred from the shared board, not from an X 14's own report. Nobody has tried it yet. The X2P-42-100 units have the 6-core Kalambo chip and need a tree on kalambo.dtsi. The 2025 14-kr0 is a Snapdragon X model on board 8F45, listed on its own.",
+      "notes": "HP builds it on the OmniBook X 16's mainboard (board 8F46, driver pack sp172895), so the X2P-64-100 and X2E-80-100 units take that tree and firmware. The X 16's hardware IDs include the one HP's own bundles use, made from the family and the board alone (103C_5335M8 HP OmniBook X, 8F46), which the X 14 shares, so systemd-stub picks the X 16 tree on it too. Inferred from the shared board, not from an X 14's own report. The X2P-42-100 units have the 6-core Kalambo chip and need a tree on kalambo.dtsi. The 2025 14-kr0 is a Snapdragon X model on board 8F45, listed on its own.",
       "outcome": "works",
       "bootable": "stable",
       "reports": [
@@ -13165,7 +13206,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-32.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -13260,7 +13301,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-32.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -13538,8 +13579,8 @@
           "compatible": "lenovo,ideapad-slim5x-lcd",
           "computed": "should",
           "treeChannel": "stable",
-          "idsChannel": "edge",
-          "bootChannel": "edge",
+          "idsChannel": "rc",
+          "bootChannel": "rc",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -15646,8 +15687,8 @@
         },
         {
           "state": "workaround",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-6. There, the installer from a USB stick partly works, and the disk password prompt works.",
-          "checked": "2026-11",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick partly works, and the disk password prompt works.",
+          "checked": "2026-12",
           "from": "hw-test"
         }
       ],
@@ -15743,8 +15784,8 @@
             },
             {
               "state": "workaround",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-6. There, the installer from a USB stick partly works, and the disk password prompt works.",
-              "checked": "2026-11",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick partly works, and the disk password prompt works.",
+              "checked": "2026-12",
               "from": "hw-test"
             }
           ]
@@ -16641,7 +16682,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "edge",
+        "firmwareChannel": "rc",
         "firmwarePackages": [
           "microsoft-surface-pro-12th-edition-firmware"
         ],
@@ -16650,7 +16691,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "edge"
+        "firmware": "rc"
       },
       "upstream": {
         "deviceTree": "out-of-tree",
@@ -16671,6 +16712,7 @@
         "firmwareFolders": [],
         "acpi": "collected",
         "acpiUrls": [
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/95",
           "https://github.com/turbineBMW/omarchy-hardware-reports/pull/89",
           "https://github.com/turbineBMW/omarchy-hardware-reports/pull/69",
           "https://github.com/turbineBMW/omarchy-hardware-reports/pull/87",
@@ -17770,7 +17812,7 @@
         "https://news.samsung.com/us/galaxy-book6-edge-available-next-generation-ai-performance-premium-portability",
         "https://browser.geekbench.com/v6/cpu/18993073"
       ],
-      "notes": "An owner's hardware report gives its strings, hardware IDs and ACPI tables. It calls itself Galaxy Book6 Edge - PALF from the maker Samsung (earlier Galaxy Books report SAMSUNG ELECTRONICS CO., LTD.), SKU PALF-960XRD-GLYM-0, board NP960XRD-KB1DE, with the panel the Galaxy Book4 Edge 16 has. A device tree written from that report is on Omarchy's edge channel since 2026-11-20, and nobody has booted it yet. Its only drive is UFS, which Omarchy's kernel reaches on this chip from 7.3-73 on, the build that brought the tree. Its speakers and battery reading have no Linux driver. Samsung offers no driver pack for it and Windows Update has no bundle for its hardware IDs, so its firmware comes from the laptop's own Windows. Its audio DSP, GPU and video images are Samsung's own builds, and its compute DSP image is the one the other X2 laptops have.",
+      "notes": "An owner's hardware report gives its strings, hardware IDs and ACPI tables. It calls itself Galaxy Book6 Edge - PALF from the maker Samsung (earlier Galaxy Books report SAMSUNG ELECTRONICS CO., LTD.), SKU PALF-960XRD-GLYM-0, board NP960XRD-KB1DE, with the panel the Galaxy Book4 Edge 16 has. A device tree written from that report is on Omarchy's edge channel since 2026-11-20. Its only drive is UFS, which Omarchy's kernel reaches on this chip from 7.3-73 on, the build that brought the tree. Its speakers and battery reading have no Linux driver. Samsung offers no driver pack for it and Windows Update has no bundle for its hardware IDs, so its firmware comes from the laptop's own Windows. Its audio DSP, GPU and video images are Samsung's own builds, and its compute DSP image is the one the other X2 laptops have.",
       "outcome": "works",
       "bootable": "stable",
       "reports": [
@@ -19995,7 +20037,7 @@
         "https://github.com/linux-surface/acpidumps/tree/master/surface_pro_x_sq1",
         "https://github.com/linux-surface/acpidumps/tree/master/surface_pro_x_sq2"
       ],
-      "notes": "Its device trees are Val Packett's posted series from Maximilian Luz's linux-surface work, with the two fixes Haipeng Lin's test found, and its firmware comes from the bundles Microsoft publishes on Windows Update. The SQ2 with cellular shares the SQ1's SKU, so it boots the SQ1's tree at the SQ1's top clock. Its sensor DSP needs linux-omarchy 7.3-65 (omacom/omarchy-pkgs#2860). Nobody has booted Omarchy on it yet.",
+      "notes": "Its device trees are Val Packett's posted series from Maximilian Luz's linux-surface work, with the two fixes Haipeng Lin's test found, and its firmware comes from the bundles Microsoft publishes on Windows Update. The SQ2 with cellular shares the SQ1's SKU, so it boots the SQ1's tree at the SQ1's top clock. Its sensor DSP needs linux-omarchy 7.3-65 (omacom/omarchy-pkgs#2860).",
       "outcome": "workaround",
       "bootable": "workaround",
       "reports": [

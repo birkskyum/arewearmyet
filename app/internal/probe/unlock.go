@@ -22,24 +22,36 @@ var (
 	diskOpen = regexp.MustCompile(`^(BTRFS info \(device dm-\d+\): first mount of filesystem|EXT4-fs \(dm-\d+\): mounted filesystem|XFS \(dm-\d+\): Mounting|F2FS-fs \(dm-\d+\): Mounted)`)
 )
 
-// bootTimes reads the kernel's log of this boot as seconds since the kernel started and the line.
-func bootTimes(sys machine.System, each func(at float64, line string)) {
-	log := sys.Run("journalctl", "-k", "-b", "--no-pager", "-q", "-o", "json", "--output-fields=MESSAGE,_SOURCE_MONOTONIC_TIMESTAMP")
-	for _, entry := range strings.Split(log, "\n") {
+// beginning is the latest the first line of a whole log can be, in seconds since the kernel started.
+const beginning = 10
+
+// bootTimes reads the kernel's log of this boot as seconds since the kernel started and the line,
+// until each has what it wants. After days of uptime the log is long, and what it is read for is
+// near its start. It says whether the log was read as far as each wanted. A log whose start is gone,
+// as the journal drops it when it is full, isn't read at all.
+func bootTimes(sys machine.System, each func(at float64, line string) (more bool)) bool {
+	begun, gone := false, false
+	read := sys.Lines(func(entry string) bool {
 		var line struct {
 			Message any    `json:"MESSAGE"`
 			At      string `json:"_SOURCE_MONOTONIC_TIMESTAMP"`
 		}
 		if json.Unmarshal([]byte(entry), &line) != nil {
-			continue
+			return true
 		}
 		text, ok := line.Message.(string)
 		micros, err := strconv.ParseFloat(line.At, 64)
 		if !ok || err != nil {
-			continue
+			return true
 		}
-		each(micros/1e6, text)
-	}
+		if !begun && micros/1e6 > beginning {
+			gone = true
+			return false
+		}
+		begun = true
+		return each(micros/1e6, text)
+	}, "journalctl", "-k", "-b", "--no-pager", "-q", "-o", "json", "--output-fields=MESSAGE,_SOURCE_MONOTONIC_TIMESTAMP")
+	return read && !gone
 }
 
 // unlock measures the disk password prompt of a laptop with an encrypted disk. It says nothing
@@ -52,7 +64,7 @@ func unlock(sys machine.System, facts *Facts, measured set) {
 	screen, keyboard, opened := unseen, unseen, unseen
 	// The keyboard's line names it as the system does, at times with the kind of device after the name
 	typing := "input: " + facts.Keyboard
-	bootTimes(sys, func(at float64, line string) {
+	read := bootTimes(sys, func(at float64, line string) bool {
 		switch {
 		case screen == unseen && screenUp.MatchString(line):
 			screen = at
@@ -61,8 +73,9 @@ func unlock(sys machine.System, facts *Facts, measured set) {
 		case opened == unseen && diskOpen.MatchString(line):
 			opened = at
 		}
+		return screen == unseen || opened == unseen || keyboard == unseen && facts.Keyboard != ""
 	})
-	if screen == unseen || opened == unseen {
+	if !read || screen == unseen || opened == unseen {
 		return
 	}
 	lit, typed := screen < opened, keyboard == unseen || keyboard < opened

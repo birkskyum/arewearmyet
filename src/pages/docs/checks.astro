@@ -1,0 +1,50 @@
+---
+// What every check means, once for all models. A model's page links each of its parts here by the check's id, and
+// what holds for a whole chip family is here too, since it says nothing certain about one model of it
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { CHECKS, FAMILIES, GROUPS, STATE_LABEL } from '../../lib/checks';
+import { GENERATION } from '../../lib/labels';
+
+const escaped = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+/** A check's text with what stands in backticks as code. */
+const rich = (text: string) => escaped(text).replace(/`([^`]+)`/g, '<code>$1</code>');
+const title = (id: string) => CHECKS.find((check) => check.id === id)!.title;
+const chips = Object.entries(FAMILIES).map(([id, family]) => ({ id: `chip-${id}`, text: GENERATION[id], ...family }));
+const sections = [...GROUPS.map((group) => ({ id: `group-${group.id}`, text: group.title })), ...chips.map(({ id, text }) => ({ id, text }))];
+---
+
+<DocsLayout title="What each hardware check means · Are we ARM yet?" description="Every hardware check on arewearmyet.com, with what counts as working, what hw-test measures for it, and where to look when it fails on an ARM PC." sections={sections}>
+  <article class="guide">
+    <h1>What each check means</h1>
+    <p>Every model is held to the same checks. This page says what counts as working, how <a href="/docs/hw-test/">the hardware test</a> finds out, and where to look when a part fails.</p>
+    <p>On a model's page an owner's result on Omarchy decides how a part does. Where nobody has tested it, what someone wrote up from Omarchy counts. A report from another distro is shown apart, since it says a part can work and not that it does on Omarchy.</p>
+    {GROUPS.map((group) => (
+      <>
+        <h2 id={`group-${group.id}`}>{group.title}</h2>
+        {CHECKS.filter((check) => check.group === group.id).map((check) => (
+          <>
+            <h3 id={check.id}>{check.title}<a class="anchor" aria-label="Link to this check" href={`#${check.id}`}>#</a></h3>
+            <p set:html={rich(check.works)} />
+            {check.desk?.works && <p><strong>On a desktop or mini PC.</strong> <Fragment set:html={rich(check.desk.works)} /></p>}
+            {check.probe && <p><strong>What the test measures.</strong> <Fragment set:html={rich(check.probe)} /></p>}
+            {check.person && <p><strong>What you check.</strong> <Fragment set:html={rich(check.person)} /></p>}
+            {check.debug && <p><strong>When it fails.</strong> <Fragment set:html={rich(check.debug)} /></p>}
+          </>
+        ))}
+      </>
+    ))}
+    {chips.map((family) => (
+      <>
+        <h2 id={family.id}>{family.text}</h2>
+        <p>What has been seen on some computers with this chip. Another model can do better or worse.</p>
+        <ul>
+          {Object.entries(family.checks ?? {}).map(([id, finding]) => (
+            <li><strong>{title(id)}. {STATE_LABEL[finding.state]}.</strong> <Fragment set:html={rich(finding.note ?? '')} /></li>
+          ))}
+        </ul>
+        {family.source && <p><a href={family.source}>Where this is discussed</a></p>}
+      </>
+    ))}
+    <p>Agents read the checks as data at <a href="/api/checks">/api/checks</a>.</p>
+  </article>
+</DocsLayout>

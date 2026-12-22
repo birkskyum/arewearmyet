@@ -1,0 +1,115 @@
+---
+// A model's page, the same for every kind of machine. It says whether the model boots, then what doesn't fully work and
+// what does, and after that what is particular to the model. What holds for every model is in the docs and linked.
+// The pages under /models say which pieces a kind of machine takes to start, and list its files in the slot
+import Layout from './Layout.astro';
+import GitHubIcon from '../assets/github-icon.svg';
+import Results from '../components/Results';
+import { modelChecks, modelExtra } from '../lib/checks';
+import { ownFinding, ownersOf } from '../lib/known';
+import { modelName } from '../lib/model-pages';
+import { describe, pageTitle, related, verdict } from '../lib/summary';
+import { TONE, type Cell, type Model, type NvidiaModel } from '../lib/labels';
+import { PILL } from '../lib/tones';
+import { SHELL } from '../lib/shell';
+
+interface Props {
+  model: Model | NvidiaModel;
+  subtitle: string;
+  pieces: { name: string; cell: Cell }[];
+  /** A sentence under the pieces, where a kind of machine needs one. */
+  about?: string;
+  links?: { title: string; url: string }[];
+}
+
+const { model, subtitle, pieces, about, links = [] } = Astro.props;
+const name = modelName(model);
+const parent = { name: 'Models', href: '/models/' };
+const top = verdict(model);
+const near = related(model);
+const extra = modelExtra(model);
+const rows = modelChecks(model).map((row) => ({ id: row.id, title: row.title, finding: ownFinding(row), expected: row.expected }));
+const particular = [model.status && `The maker said it was ${model.status}.`, model.notes, ...(extra.details?.split(/\n\n+/) ?? [])].filter(Boolean);
+const all = [...extra.links, ...links];
+const EDGE: Record<string, string> = { good: 'border-l-emerald-400', 'good-seen': 'border-l-emerald-400/50', close: 'border-l-amber-400', wanted: 'border-l-rose-400' };
+const LINK = 'underline decoration-zinc-600 underline-offset-2 hover:text-zinc-100 hover:decoration-zinc-300';
+const HEADING = 'text-lg font-semibold text-zinc-100';
+---
+
+<Layout title={pageTitle(model)} description={describe(model)} breadcrumb={name} parent={parent}>
+  <main class={`${SHELL} py-10 text-zinc-400`}>
+    <div class="max-w-4xl">
+      <nav class="mb-4 flex items-center gap-2 text-sm" aria-label="Breadcrumb">
+        <a class="hover:text-zinc-100 hover:underline" href="/">Are we ARM yet?</a>
+        <span aria-hidden="true">/</span>
+        <a class="hover:text-zinc-100 hover:underline" href={parent.href}>{parent.name}</a>
+      </nav>
+      <div class="flex items-start justify-between gap-4">
+        <h1 class="text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">{name}</h1>
+        <a href="https://github.com/birkskyum/arewearmyet/edit/main/data/findings.yaml" aria-label="Edit the findings" class="flex shrink-0 items-center gap-2 rounded-md p-2 text-sm text-zinc-300 ring-1 ring-zinc-700 hover:bg-zinc-800 hover:text-zinc-100 sm:px-3 sm:py-1.5">
+          <GitHubIcon class="h-5 w-5" aria-hidden="true" />
+          <span class="hidden sm:inline">Edit the findings</span>
+        </a>
+      </div>
+      <p class="mt-2 text-sm text-zinc-450">{subtitle}</p>
+
+      <section class={`mt-6 rounded-xl border border-l-4 border-zinc-800 bg-zinc-900 p-5 ${EDGE[top.tone] ?? 'border-l-zinc-500'}`} data-verdict>
+        <h2 class="text-xl font-semibold text-zinc-50">{top.head}</h2>
+        <p class="mt-1.5">{top.text} {top.tested}</p>
+        {top.reports.map((report) => <p class="mt-2 text-sm">{report.about && <span class="text-zinc-450">{report.about}. </span>}{report.note}</p>)}
+        <p class="mt-4 flex flex-wrap gap-2 text-sm font-semibold">
+          {top.actions.map((action, i) => <a href={action.href} class={`rounded-md px-3 py-1.5 ${i === 0 ? 'bg-[#9ece6a] text-zinc-900 hover:brightness-110' : 'text-[#9ece6a] ring-1 ring-[#9ece6a]/50 hover:bg-[#9ece6a]/10'}`}>{action.label}</a>)}
+        </p>
+      </section>
+
+      <Results client:load model={model.id} rows={rows} built={ownersOf(model.id)} />
+
+      {particular.length > 0 && (
+        <section class="mt-10">
+          <h2 class={HEADING}>Good to know</h2>
+          {particular.map((paragraph) => <p class="mt-2">{paragraph}</p>)}
+        </section>
+      )}
+
+      {near && (
+        <section class="mt-10">
+          <h2 class={HEADING}>{near.title}</h2>
+          <ul class="mt-3 divide-y divide-zinc-800 overflow-hidden rounded-xl bg-zinc-900 text-sm ring-1 ring-zinc-800">
+            {near.list.map((other) => (
+              <li>
+                <a href={`/models/${other.id}/`} class="flex flex-wrap justify-between gap-x-4 px-4 py-2.5 hover:bg-zinc-800/50">
+                  <span class="font-medium text-zinc-100">{other.name}</span>
+                  <span>{other.works} {other.works === 1 ? 'part works' : 'parts work'}{other.trouble > 0 && `, ${other.trouble} ${other.trouble === 1 ? `doesn't` : `don't`} fully`}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section class="mt-10">
+        <h2 class={HEADING}>Where its support stands</h2>
+        <dl class="mt-3 grid grid-cols-2 gap-x-4 gap-y-4 text-sm sm:grid-cols-4">
+          {pieces.map(({ name, cell }) => (
+            <div>
+              <dt class="text-xs text-zinc-450">{name}</dt>
+              <dd class="mt-1">{cell.href ? <a href={cell.href} class={`${PILL} ${TONE[cell.tone]} hover:brightness-125`} data-tip={cell.title}>{cell.label}</a> : <span class={`${PILL} ${TONE[cell.tone]}`} data-tip={cell.title}>{cell.label}</span>}</dd>
+            </div>
+          ))}
+        </dl>
+        {about && <p class="mt-4 text-sm">{about}</p>}
+        <slot />
+      </section>
+
+      {all.length > 0 && (
+        <section class="mt-10">
+          <h2 class={HEADING}>Links</h2>
+          <ul class="mt-2 space-y-1 text-sm">
+            {all.map((link) => <li><a class={LINK} href={link.url}>{link.title}</a></li>)}
+            <li><a class={LINK} href={`/api/models/${model.id}`}>This page as data</a></li>
+          </ul>
+        </section>
+      )}
+    </div>
+  </main>
+</Layout>

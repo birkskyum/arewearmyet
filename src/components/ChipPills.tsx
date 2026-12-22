@@ -56,11 +56,13 @@ export default function ChipPills(props: Props) {
 
   const pill = (active: boolean) =>
     `inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-sm ring-1 ${active ? 'bg-zinc-100 font-medium text-zinc-900 ring-zinc-100' : 'text-zinc-300 ring-zinc-700 hover:bg-zinc-800 hover:text-zinc-100'}`;
+  // The chosen button is light, so its count is darker
+  const count = (active: boolean) => (active ? 'text-zinc-600' : 'text-zinc-450');
   return (
     <div ref={row} class="relative flex items-center gap-x-4 gap-y-2 max-sm:-mx-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:py-0.5 max-sm:[scrollbar-width:none] sm:flex-wrap" role="group" aria-label="Which chip the page shows">
       <button type="button" data-chip="all" aria-pressed={pressed() === 'all'} onClick={() => choose('all')} class={pill(pressed() === 'all')}>
         All
-        <span class="text-zinc-500">
+        <span class={count(pressed() === 'all')}>
           <span class="hidden hw:inline">{props.counts.all}</span>
           <span class="hw:hidden">{props.counts.uefi}</span>
         </span>
@@ -68,12 +70,12 @@ export default function ChipPills(props: Props) {
       <For each={makers}>
         {(entry) => (
           <div class={`shrink-0 items-center gap-1.5 ${entry.groups.every((group) => group.uefi) ? 'flex' : 'hidden hw:flex'}`}>
-            {entry.maker && <span class="mr-0.5 text-xs font-medium text-zinc-500">{entry.maker}</span>}
+            {entry.maker && <span class="mr-0.5 text-xs font-medium text-zinc-450">{entry.maker}</span>}
             <For each={entry.groups}>
               {(group) => (
                 <button type="button" data-chip={group.key} aria-pressed={pressed() === group.key} aria-label={`${group.label}, ${props.counts.groups[group.key]} models`} onClick={() => choose(group.key)} class={pill(pressed() === group.key)} data-tip-title={group.label} data-tip={group.about ?? `${props.counts.groups[group.key]} models.`}>
                   {group.short}
-                  <span class="text-zinc-500">{props.counts.groups[group.key]}</span>
+                  <span class={count(pressed() === group.key)}>{props.counts.groups[group.key]}</span>
                 </button>
               )}
             </For>

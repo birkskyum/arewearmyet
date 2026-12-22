@@ -7,13 +7,32 @@ interface Props {
   description: string;
   // The home page, whose own heading carries the site's name
   home?: boolean;
+  breadcrumb?: string;
+  parent?: { name: string; href: string };
 }
 
-const { title, description, home = false } = Astro.props;
+const { title, description, home = false, breadcrumb, parent } = Astro.props;
 const site = Astro.site ?? new URL('https://arewearmyet.com');
 const url = new URL(Astro.url.pathname, site);
 const image = new URL('/og.png', site);
+const siteName = 'Are we ARM yet?';
 const imageAlt = 'Are we ARM yet? Omarchy on ARM PCs, model by model.';
+const schema = home ? {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteName,
+  url: site.href,
+} : breadcrumb ? {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { name: siteName, href: '/' },
+    ...(parent ? [parent] : []),
+    { name: breadcrumb, href: url.pathname },
+  ].map(({ name, href }, i) => ({
+    '@type': 'ListItem', position: i + 1, name, item: new URL(href, site).href,
+  })),
+} : null;
 ---
 
 <html lang="en" class="bg-zinc-950" data-mode={home ? 'hardware' : undefined}>
@@ -27,7 +46,9 @@ const imageAlt = 'Are we ARM yet? Omarchy on ARM PCs, model by model.';
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
-    <meta property="og:site_name" content="Are we ARM yet?" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

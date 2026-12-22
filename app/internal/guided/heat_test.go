@@ -205,9 +205,10 @@ func TestAWarmComputerCoolsBeforeTheLoadAndAFanlessOneIsNotKeptWaiting(t *testin
 	if h.phase != "load" {
 		t.Fatalf("it didn't start once cool: %q", h.phase)
 	}
-	// One that never cools starts all the same when its time is up, and Enter starts it at once
-	h, _ = warmed(run, 0, 70, 71)
-	h.resting = func() (float64, bool) { return 66, false }
+	// One that is still cooling when its time is up starts all the same
+	h, _ = warmed(run, 0, 90, 91)
+	degrees = 90
+	h.resting = func() (float64, bool) { degrees -= 0.2; return degrees, false }
 	h.start()
 	seconds(h, int(deep.CoolFirst.Seconds())-1)
 	if h.phase != "cooling" {
@@ -216,6 +217,18 @@ func TestAWarmComputerCoolsBeforeTheLoadAndAFanlessOneIsNotKeptWaiting(t *testin
 	seconds(h, 1)
 	if h.phase != "load" {
 		t.Fatalf("it never started: %q", h.phase)
+	}
+	// One that sits warm when idle isn't waited for once it has stopped cooling, and Enter starts it at once
+	h, _ = warmed(run, 0, 70, 71)
+	h.resting = func() (float64, bool) { return 66, false }
+	h.start()
+	seconds(h, 15)
+	if h.phase != "cooling" {
+		t.Fatalf("it started before it could tell: %q", h.phase)
+	}
+	seconds(h, 1)
+	if h.phase != "load" {
+		t.Fatalf("it waits for a machine that no longer cools: %q", h.phase)
 	}
 	h, _ = warmed(run, 0, 70, 71)
 	h.resting = func() (float64, bool) { return 66, false }
@@ -250,6 +263,32 @@ func TestAWarmComputerCoolsBeforeTheLoadAndAFanlessOneIsNotKeptWaiting(t *testin
 	m.Update(tea.KeyPressMsg{Code: 'n', Mod: tea.ModCtrl})
 	if o.stopped == 0 {
 		t.Error("the load runs on after the step was skipped")
+	}
+}
+
+func TestTheWatchAfterTheLoadEndsOnceTheSensorsFollowedTheHeatDown(t *testing.T) {
+	h, _ := warmed(&report.Run{}, 3, 50, 60, 55)
+	h.start()
+	seconds(h, 3+deep.CoolEnough-1)
+	if h.phase != "after" {
+		t.Fatalf("it ended early: %q", h.phase)
+	}
+	seconds(h, 1)
+	if h.phase != "shown" {
+		t.Errorf("it goes on watching: %q", h.phase)
+	}
+	// Sensors that stay up are given all the time there is, since that is what the result turns on
+	h, o := warmed(&report.Run{}, 0, 43, 43)
+	o.found.Rest, o.found.Peak = 40, 40
+	h.alone(true)
+	h.start()
+	seconds(h, 2+int(deep.CoolAfter.Seconds())-1)
+	if h.phase != "after" {
+		t.Fatalf("it gave up on the sensors: %q", h.phase)
+	}
+	seconds(h, 1)
+	if h.phase != "shown" {
+		t.Errorf("it never ends: %q", h.phase)
 	}
 }
 
