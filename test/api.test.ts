@@ -678,3 +678,33 @@ test("matches the installer's hardware reports without a model name or device tr
     assert.equal(body.by, 'hardware IDs', dir);
   }
 });
+
+test('uses the product to distinguish OmniBook 5 sizes sharing a board and device tree', async () => {
+  const compatible = 'hp,omnibook-5';
+  const board = '13:f96424b4-fb7e-5822-95c8-8ffe76c2e740';
+  const shared = '5:50d8eb7d-547d-550d-9def-eac5e34784e2';
+  const small = 'hp-omnibook-5-14-he0';
+  const large = 'hp-omnibook-5-16-bf0';
+  const identify = async (product: string, chids: string[]) => {
+    const query = new URLSearchParams({ compatible, product, vendor: 'HP' });
+    for (const chid of chids) query.append('chid', chid);
+    return (await call('GET', '/api/match?' + query)).body;
+  };
+  // RUN-R3266MB7Z7 and RUN-PXZXEGZVE3 have different spellings in their firmware.
+  const product = 'HP OmniBook 5 Laptop 16-bf0xxx';
+  assert.equal((await identify(product, [shared, board])).model, large);
+  assert.equal((await identify('HP OmniBook 5 Laptop 16-fb0xxx', [board])).model, large);
+  assert.equal((await identify(product, [])).by, 'model number');
+  assert.equal((await identify('HP OmniBook 5 Laptop 14-he0xxx', [board])).model, small);
+  assert.equal((await identify('', [])).model, small);
+  // A product-specific hardware ID still wins, even if it names a sibling on this board.
+  assert.equal((await identify(product, ['0:09255343-9fc7-5dac-b784-457b1561226a', board])).model, small);
+  assert.equal((await identify(product, ['0:5315f3e1-1fa9-5592-bf05-75e8124d1f8a'])).model, YOGA);
+
+  const sent = await call('POST', '/api/runs', {
+    mode: 'quick', compatible, chids: [shared, board], hardware: { maker: 'HP', product },
+    results: [{ check: 'wifi', state: 'works', how: 'measured' }],
+  }, machine('machine-omnibook-16-'.padEnd(40, 'h')));
+  assert.equal(sent.status, 201);
+  assert.equal((await call('GET', '/api/runs/' + sent.body.run)).body.model, large);
+});
