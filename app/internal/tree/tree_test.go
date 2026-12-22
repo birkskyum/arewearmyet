@@ -202,7 +202,7 @@ func TestTheOwnersScriptMakesAnEntryOfItsOwnAndLeavesTheStockOneAlone(t *testing
 	for _, want := range []string{
 		"set -euo pipefail",
 		// Room on the boot partition is checked before anything is written there
-		`df --output=avail -m "$esp"`, "exit 1",
+		`df --output=avail -m "$boot"`, "exit 1",
 		`vmlinuz.efi`,
 		`mkinitcpio -k "$kernel" -g "$work/initramfs.img"`,
 		// The system's settings are left out, or the stock tree would be picked over the changed one
@@ -445,4 +445,112 @@ func TestTheTestEntryStartsOnceByItselfAndTheUsualOrderIsLeftAlone(t *testing.T)
 			t.Errorf("the remove script lacks %q", part)
 		}
 	}
+}
+
+// Run the generated scripts against directories in place of the two mounts.
+// Only ordinary file tools are on PATH. No real boot or firmware tool can run.
+func TestBootImagePartitions(t *testing.T) {
+	bin := t.TempDir()
+	for _, name := range []string{"cat", "cp", "mkdir", "mv", "rm", "tail", "touch"} {
+		file, err := exec.LookPath(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Symlink(file, filepath.Join(bin, name)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	install := System{Kernel: "test"}.Script("test.dtb", "quiet")
+	remove := RemoveScript()
+	const image = "/EFI/Linux/hw-test-linux-omarchy-hwtest.efi"
+	const tools = `
+mktemp() { mkdir work && echo work; }
+mkinitcpio() { :; }
+ukify() { touch "${!#}"; }
+bootctl() { echo "bootctl $*"; }
+df() { echo "space $3" >&2; echo 500; }
+`
+	run := func(t *testing.T, dir, mocks, script string, ok bool, want string) string {
+		t.Helper()
+		local := strings.NewReplacer("/boot", "./boot", "/efi", "./efi")
+		cmd := exec.Command("bash", "-c", local.Replace(tools+mocks+"\n"+script))
+		cmd.Dir, cmd.Env = dir, []string{"PATH=" + bin}
+		out, err := cmd.CombinedOutput()
+		if (err == nil) != ok || !strings.Contains(string(out), want) {
+			t.Fatalf("expected success=%t and %q, got %v\n%s", ok, want, err, out)
+		}
+		return string(out)
+	}
+	const split = `omarchy-boot-partitions() { printf '/efi\t/boot\n'; }`
+	for _, tc := range []struct{ name, mocks, dest string }{
+		{"split", split, "boot"},
+		{"efi", `omarchy-boot-partitions() { printf '/efi\t/efi\n'; }`, "efi"},
+		{"boot", `omarchy-boot-partitions() { printf '/boot\t/boot\n'; }`, "boot"},
+		{"older systemd-boot", `bootctl() {
+  case "$1" in
+    --print-esp-path) echo /efi ;;
+    --print-boot-path) echo /boot ;;
+    *) echo "bootctl $*" ;;
+  esac
+}`, "boot"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			dir := t.TempDir()
+			out := run(t, dir, tc.mocks, install, true, "space ./"+tc.dest)
+			path := filepath.Join(dir, tc.dest+image)
+			if _, err := os.Stat(path); err != nil || !strings.Contains(out, "bootctl set-oneshot "+filepath.Base(image)) {
+				t.Fatalf("missing test entry or one-shot: %v\n%s", err, out)
+			}
+			run(t, dir, tc.mocks, remove, true, "bootctl set-oneshot ")
+			if _, err := os.Stat(path); !os.IsNotExist(err) {
+				t.Errorf("entry remains after remove: %v", err)
+			}
+		})
+	}
+	t.Run("refused or malformed layout", func(t *testing.T) {
+		for _, script := range []string{install, remove} {
+			run(t, t.TempDir(), `omarchy-boot-partitions() { echo ambiguous >&2; return 1; }`, script, false, "ambiguous")
+			run(t, t.TempDir(), `omarchy-boot-partitions() { echo /efi; }`, script, false, "Cannot determine")
+		}
+	})
+	t.Run("full XBOOTLDR", func(t *testing.T) {
+		run(t, t.TempDir(), split+`
+df() { if [ "$3" = /boot ]; then echo 399; else echo 500; fi; }`, install, false, "only 399 MB")
+	})
+	t.Run("manual selection on split", func(t *testing.T) {
+		dir := t.TempDir()
+		run(t, dir, split+`
+bootctl() { return 1; }
+efibootmgr() { :; }
+find() { touch searched; }`, install, true, "in the boot menu pick")
+		if _, err := os.Stat(filepath.Join(dir, "searched")); !os.IsNotExist(err) {
+			t.Fatal("looked for the XBOOTLDR image on the ESP")
+		}
+	})
+	t.Run("old ESP entry", func(t *testing.T) {
+		dir := t.TempDir()
+		old := filepath.Join(dir, "efi"+image)
+		stock := filepath.Join(filepath.Dir(old), "omarchy.efi")
+		if err := os.MkdirAll(filepath.Dir(old), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		for _, file := range []string{old, stock} {
+			if err := os.WriteFile(file, nil, 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		run(t, dir, split, install, false, "hw-test tree remove first")
+		run(t, dir, split, remove, true, "test entry is gone")
+		if _, err := os.Stat(old); !os.IsNotExist(err) {
+			t.Fatal("old test image remains")
+		}
+		if _, err := os.Stat(stock); err != nil {
+			t.Fatal("stock image was touched")
+		}
+	})
+	t.Run("Limine", func(t *testing.T) {
+		run(t, t.TempDir(), `limine-entry-tool() { echo "limine $*"; }
+findmnt() { echo vfat; }
+omarchy-boot-partitions() { return 1; }`, install, true, "limine --add-uki")
+	})
 }
