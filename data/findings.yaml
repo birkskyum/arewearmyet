@@ -3643,31 +3643,31 @@ models:
         under: "Working:"
       bluetooth:
         state: works
-        note: The device tree's author lists Bluetooth as working on an X Plus unit.
-        checked: 2026-10
-        source: https://patchwork.kernel.org/project/linux-arm-msm/patch/20261013-add-elitebook-6-dts-v1-2-f22e67fc7f9d@canonical.com/
-        basis: tree-author
-        where: Kernel list posting, 13 October 2026, by the tree's author
-        quote: "- Bluetooth"
-        under: "Working:"
+        note: "Bluetooth audio works."
+        version: linux-omarchy 7.3.8-14
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/issues/23458
+        basis: omarchy
+        quote: "Bluetooth audio works fine."
+        under: "Problem"
       speakers:
-        state: works
-        note: The device tree's author lists the built-in speakers as working on an X Plus unit.
-        checked: 2026-10
-        source: https://patchwork.kernel.org/project/linux-arm-msm/patch/20261013-add-elitebook-6-dts-v1-2-f22e67fc7f9d@canonical.com/
-        basis: tree-author
-        where: Kernel list posting, 13 October 2026, by the tree's author
-        quote: "- Integrated Speakers and microphone"
-        under: "Working:"
+        state: broken
+        note: "Silent on a stock install, since no sound profile matches the laptop. With the match added by hand the speaker output shows up. The device tree's author lists the speakers as working."
+        version: linux-omarchy 7.3.8-14
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/issues/23458
+        basis: omarchy
+        quote: "Built-in speakers and microphone don't work on the HP EliteBook 6 G1q 14-inch"
+        under: "Problem"
       microphones:
-        state: works
-        note: The device tree's author lists the built-in microphone as working on an X Plus unit.
-        checked: 2026-10
-        source: https://patchwork.kernel.org/project/linux-arm-msm/patch/20261013-add-elitebook-6-dts-v1-2-f22e67fc7f9d@canonical.com/
-        basis: tree-author
-        where: Kernel list posting, 13 October 2026, by the tree's author
-        quote: "- Integrated Speakers and microphone"
-        under: "Working:"
+        state: broken
+        note: "Missing on a stock install, since no sound profile matches the laptop. With the match added by hand the microphone shows up. The device tree's author lists it as working."
+        version: linux-omarchy 7.3.8-14
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/issues/23458
+        basis: omarchy
+        quote: "Built-in speakers and microphone don't work on the HP EliteBook 6 G1q 14-inch"
+        under: "Problem"
       usb:
         state: works
         note: The device tree's author lists the USB-A and USB-C ports as working on an X Plus unit.

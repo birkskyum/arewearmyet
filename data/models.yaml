@@ -56,7 +56,6 @@ models:
       - "https://gist.githubusercontent.com/birkskyum/f4cfc5f07ff54c6a20b43f2c514bcfc1/raw/x1p42100-acer-aspire-14-ai.dts"
       - "https://gist.githubusercontent.com/birkskyum/f4cfc5f07ff54c6a20b43f2c514bcfc1/raw/x1p42100-acer-aspire-ai.dtsi"
     ids_collected: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/1"
-    notes: "Reached the installer on the edge image. Nobody has installed it yet."
     sources:
       - https://news.acer.com/acer-expands-aspire-ai-series-with-six-new-copilot-pcs-powered-by-next-gen-processors
       - https://www.notebookcheck.net/Acer-Aspire-14-AI-A14-11M.1173609.0.html
@@ -566,7 +565,7 @@ models:
     devicetree_files:
       - "https://raw.githubusercontent.com/omacom/omarchy-pkgs/9c8d516a/pkgbuilds/linux-omarchy-dtbs/0035-arm64-dts-qcom-glymur-Add-ASUS-Ascent-QN10.patch#glymur-asus-ascent-qn10.dts"
       - "https://raw.githubusercontent.com/omacom/omarchy-pkgs/9c8d516a/pkgbuilds/linux-omarchy-dtbs/0034-arm64-dts-qcom-Add-glymur-cob.dtsi.patch#glymur-cob.dtsi"
-    notes: "Its device tree is Bjorn Andersson's, as posted to linux-arm-msm, and its hardware ID comes from the manufacturer and product name in an owner's boot log. ASUS publishes only a BIOS for it and Windows Update has no driver bundle, so its DSP firmware comes from its own Windows at install. Nobody has booted Omarchy on it yet."
+    notes: "Its device tree is Bjorn Andersson's, as posted to linux-arm-msm, and its hardware ID comes from the manufacturer and product name in an owner's boot log. ASUS publishes only a BIOS for it and Windows Update has no driver bundle, so its DSP firmware comes from its own Windows at install."
     ids_collected: "https://gist.github.com/Sonicadvance1/3e8e7ba00d388d9da88a5f394b350adc"
     sources:
       - https://www.asus.com/displays-desktops/mini-pcs/ascent-series/asus-ascent-qn10/techspec/
@@ -590,7 +589,7 @@ models:
       - "https://raw.githubusercontent.com/omacom/omarchy-pkgs/95b879723cf45701dbffc8a030126b85bffae9da/pkgbuilds/linux-omarchy-aarch64/2831-arm64-dts-qcom-Add-the-ASUS-ProArt-PZ14-HT7407NA.patch#glymur-asus-proart-pz14-ht7407na.dts"
     ids_collected: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/35"
     firmware_download: "https://www.asus.com/laptops/for-creators/proart/proart-pz14-ht7407/helpdesk_download/"
-    notes: "Its device tree and hardware IDs are written from an owner's hardware report, on the Zenbook A14 X2's tree, and nobody has booted them yet."
+    notes: "Its device tree and hardware IDs are written from an owner's hardware report, on the Zenbook A14 X2's tree."
     sources:
       - https://www.asus.com/laptops/for-creators/proart/proart-pz14-ht7407/techspec/
       - https://www.notebookcheck.net/Powerful-creator-tablet-with-Snapdragon-X2-Elite-Asus-ProArt-PZ14-Review.1359622.0.html
@@ -841,6 +840,8 @@ models:
     acpi: ["hp-elitebook-6-g1q"]
     devicetree_posted: "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261013-add-elitebook-6-dts-v1-2-f22e67fc7f9d@canonical.com/"
     notes: "Its tree is for the X1P-42-100. An X1E-78-100 unit (SKU B16T2AV) matches the same hardware IDs and boots it, but then finds no Wi-Fi board data or DSP firmware, so the X Elite units need a tree on the X1E chip."
+    reports:
+      - { state: "works", note: "An owner runs Omarchy on it with linux-omarchy 7.3.8-14 (omacom/omarchy#23458). Bluetooth audio works, and the built-in speakers and microphones are silent.", checked: "2026-12" }
     firmware_posted: "https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/1333"
     sources:
       - https://www.energystar.gov/productfinder/product/certified-computers/details/4005529
@@ -1146,7 +1147,7 @@ models:
     model_numbers: ["14-kr1xxx", "8F46"]
     variants:
       - { compatible: "hp,omnibook-x16-cp1", borrowed: true, ids: ["mahua-hp-omnibook-x16.json"] }
-    notes: "HP builds it on the OmniBook X 16's mainboard (board 8F46, driver pack sp172895), so the X2P-64-100 and X2E-80-100 units take that tree and firmware. The X 16's hardware IDs include the one HP's own bundles use, made from the family and the board alone (103C_5335M8 HP OmniBook X, 8F46), which the X 14 shares, so systemd-stub picks the X 16 tree on it too. Inferred from the shared board, not from an X 14's own report. Nobody has tried it yet. The X2P-42-100 units have the 6-core Kalambo chip and need a tree on kalambo.dtsi. The 2025 14-kr0 is a Snapdragon X model on board 8F45, listed on its own."
+    notes: "HP builds it on the OmniBook X 16's mainboard (board 8F46, driver pack sp172895), so the X2P-64-100 and X2E-80-100 units take that tree and firmware. The X 16's hardware IDs include the one HP's own bundles use, made from the family and the board alone (103C_5335M8 HP OmniBook X, 8F46), which the X 14 shares, so systemd-stub picks the X 16 tree on it too. Inferred from the shared board, not from an X 14's own report. The X2P-42-100 units have the 6-core Kalambo chip and need a tree on kalambo.dtsi. The 2025 14-kr0 is a Snapdragon X model on board 8F45, listed on its own."
     acpi: ["hardware-reports/hp/hp-omnibook-x-laptop-14-kr1xxx"]
     sources:
       - https://www.hp.com/au-en/shop/laptops-tablets/personal-laptops/omnibook-x-laptops/hp-omnibook-x-laptop-next-gen-ai-14-kr1000qu-d8qf4pa.html
@@ -1931,7 +1932,7 @@ models:
     released: "2026-05"
     chips: ["X2E-88-100"]
     model_numbers: ["NP960XRD", "NT960XRD"]
-    notes: "An owner's hardware report gives its strings, hardware IDs and ACPI tables. It calls itself Galaxy Book6 Edge - PALF from the maker Samsung (earlier Galaxy Books report SAMSUNG ELECTRONICS CO., LTD.), SKU PALF-960XRD-GLYM-0, board NP960XRD-KB1DE, with the panel the Galaxy Book4 Edge 16 has. A device tree written from that report is on Omarchy's edge channel since 2026-11-20, and nobody has booted it yet. Its only drive is UFS, which Omarchy's kernel reaches on this chip from 7.3-73 on, the build that brought the tree. Its speakers and battery reading have no Linux driver. Samsung offers no driver pack for it and Windows Update has no bundle for its hardware IDs, so its firmware comes from the laptop's own Windows. Its audio DSP, GPU and video images are Samsung's own builds, and its compute DSP image is the one the other X2 laptops have."
+    notes: "An owner's hardware report gives its strings, hardware IDs and ACPI tables. It calls itself Galaxy Book6 Edge - PALF from the maker Samsung (earlier Galaxy Books report SAMSUNG ELECTRONICS CO., LTD.), SKU PALF-960XRD-GLYM-0, board NP960XRD-KB1DE, with the panel the Galaxy Book4 Edge 16 has. A device tree written from that report is on Omarchy's edge channel since 2026-11-20. Its only drive is UFS, which Omarchy's kernel reaches on this chip from 7.3-73 on, the build that brought the tree. Its speakers and battery reading have no Linux driver. Samsung offers no driver pack for it and Windows Update has no bundle for its hardware IDs, so its firmware comes from the laptop's own Windows. Its audio DSP, GPU and video images are Samsung's own builds, and its compute DSP image is the one the other X2 laptops have."
     variants:
       - { chip: "X2E-88-100", compatible: "samsung,galaxy-book6-edge-16" }
     devicetree_out_of_tree: "https://github.com/omacom/omarchy-pkgs/pull/3111"
@@ -2253,7 +2254,7 @@ models:
       - "https://raw.githubusercontent.com/omacom/omarchy-pkgs/12ed0f96/pkgbuilds/linux-omarchy-dtbs/0038-arm64-dts-qcom-sc8180x-Add-Microsoft-Surface-Pro-X.patch#sc8180x-microsoft-carina.dts"
       - "https://raw.githubusercontent.com/omacom/omarchy-pkgs/12ed0f96/pkgbuilds/linux-omarchy-dtbs/0038-arm64-dts-qcom-sc8180x-Add-Microsoft-Surface-Pro-X.patch#sc8180x-microsoft-caspar.dts"
       - "https://raw.githubusercontent.com/omacom/omarchy-pkgs/12ed0f96/pkgbuilds/linux-omarchy-dtbs/0038-arm64-dts-qcom-sc8180x-Add-Microsoft-Surface-Pro-X.patch#sc8180x-microsoft-surface-pro-x.dtsi"
-    notes: "Its device trees are Val Packett's posted series from Maximilian Luz's linux-surface work, with the two fixes Haipeng Lin's test found, and its firmware comes from the bundles Microsoft publishes on Windows Update. The SQ2 with cellular shares the SQ1's SKU, so it boots the SQ1's tree at the SQ1's top clock. Its sensor DSP needs linux-omarchy 7.3-65 (omacom/omarchy-pkgs#2860). Nobody has booted Omarchy on it yet."
+    notes: "Its device trees are Val Packett's posted series from Maximilian Luz's linux-surface work, with the two fixes Haipeng Lin's test found, and its firmware comes from the bundles Microsoft publishes on Windows Update. The SQ2 with cellular shares the SQ1's SKU, so it boots the SQ1's tree at the SQ1's top clock. Its sensor DSP needs linux-omarchy 7.3-65 (omacom/omarchy-pkgs#2860)."
     reports:
       - { state: "workaround", variant: "SQ1", note: "Monkey1911 reached the desktop on the edge image of 17 November (linux-omarchy 7.3-72) and ran the hardware test there. The install image needed two things done by hand. The display clock driver has to be kept from loading, or the screen goes black, and the older USB driver has to be added, or the image doesn't find its own stick. The installed system hangs in the Limine boot menu and starts from a firmware boot entry that goes to the kernel image directly. Keyboard, touchpad, Wi-Fi, Bluetooth, the battery and sleep work. The screen runs without the graphics chip, and sound, the camera, the touchscreen and the pen don't work yet.", checked: "2026-11" }
     acpi: ["microsoft-surface-prox", "linux-surface/surface_pro_x_sq1", "linux-surface/surface_pro_x_sq2", "hardware-reports/microsoft-corporation/surface-pro-x"]

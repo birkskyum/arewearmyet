@@ -217,16 +217,27 @@ export function edgeStarts(model: Model): boolean {
   return carried(model.omarchy?.deviceTree) && carried(model.omarchy?.ids);
 }
 
+type Report = { state: string; note: string; checked?: string; from?: string; distro?: string; variant?: string };
+/** A report made from a computer's checks (scripts/starts.ts), so of one that has Omarchy running. */
+export const fromChecks = (report: Report): boolean => report.from === 'hw-test' || report.from === 'findings';
+/** Whether the only problem reported is an installer that failed, on a model an owner runs Omarchy on. */
+export function onlyInstallerFails(model: Model): boolean {
+  const problems = (model.reports as Report[]).filter((report) => report.state === 'problems');
+  return problems.length > 0 && problems.every(fromChecks);
+}
+
 export function bootableCell(model: Model): Cell {
   // With the pieces shipped, the cell says whether an owner confirmed it, and the hover text which channel has them
   const channel = CHANNELS.includes(model.bootable) ? model.bootable : null;
   const key = (channel ? (model.outcome === 'works' ? 'boots' : 'should') : model.bootable) as keyof typeof STATES.bootable;
-  const meaning = STATES.bootable[key].meaning;
+  const installer = key === 'problems' && onlyInstallerFails(model);
+  const meaning = installer ? 'An owner has Omarchy running on it, and the install image failed there.' : STATES.bootable[key].meaning;
   const notes = ['works', 'workaround', 'problems'].includes(model.outcome) ? reportNotes(model.reports) : '';
   // Each piece it still needs, and the pull request that adds it
   const pulls = { deviceTree: model.omarchy.deviceTreePull, ids: model.omarchy.idsPull };
   const pull = key === 'pr' ? (['deviceTree', 'ids'] as const).map((piece) => (model.pieces[piece] === 'pr' ? pulls[piece] : null)).find(Boolean) : null;
   return cell(STATES.bootable, key, {
+    label: installer ? 'Installer fails' : undefined,
     title: [meaning, channel ? SINCE[channel] : '', notes, pull ? `#${pull.number} (${pull.title}).` : ''].filter(Boolean).join(' '),
     href: pull?.url,
     full: channel ? `${STATES.bootable[key].label} (${CHANNEL_WORD[channel]})` : undefined,

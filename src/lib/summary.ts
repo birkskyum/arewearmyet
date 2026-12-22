@@ -1,6 +1,6 @@
 // What a model page says in a search result, which is whether the model boots, then what works on it and what
 // doesn't, in the order people ask about.
-import { GENERATION, bootableCell, edgeStarts, googlebookOmarchyCell, nvidiaOmarchyCell, type Cell, type Model, type NvidiaModel } from './labels';
+import { GENERATION, bootableCell, edgeStarts, fromChecks, googlebookOmarchyCell, nvidiaOmarchyCell, onlyInstallerFails, type Cell, type Model, type NvidiaModel } from './labels';
 import { standings, tally } from './known';
 import { modelName, modelPages } from './model-pages';
 import { dateText } from './results';
@@ -36,13 +36,11 @@ export const bootCell = (model: Model | NvidiaModel): Cell => (isNvidia(model) ?
 
 type Report = { state: string; note: string; checked?: string; from?: string; distro?: string; variant?: string };
 const reportsOf = (model: Model | NvidiaModel): Report[] => (isNvidia(model) ? [] : model.reports);
-/** A report made from a computer's checks (scripts/starts.ts), so of one that has Omarchy running. */
-const fromChecks = (report: Report) => report.from === 'hw-test' || report.from === 'findings';
 
 /** Whether a model boots, as a key. Where the checks of a running computer say the installer failed, it is the installer that is the problem. */
 function bootKey(model: Model | NvidiaModel): string {
   const { key } = bootCell(model);
-  return key === 'problems' && reportsOf(model).filter((report) => report.state === 'problems').every(fromChecks) && !isNvidia(model) ? 'installer' : key;
+  return key === 'problems' && !isNvidia(model) && onlyInstallerFails(model) ? 'installer' : key;
 }
 
 function starts(model: Model | NvidiaModel): string {
