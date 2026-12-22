@@ -259,7 +259,7 @@ models:
       - title: Owner's hardware report and test thread
         url: https://github.com/turbineBMW/omarchy-hardware-reports/issues/45
     checks:
-      gpu: { state: broken, note: "The GPU isn't supported by Omarchy's kernel yet. The desktop only comes up on software rendering, after adding LIBGL_ALWAYS_SOFTWARE=1 to /etc/environment.", version: "7.3-72", checked: 2026-11, source: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/45", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-72-omarchy, 2026-11-17", quote: Adding `LIBGL_ALWAYS_SOFTWARE=1` to `/etc/environment` allowed me to enter my password and now the desktop comes up! }
+      gpu: { state: broken, note: "Kernel 7.3.0-72-omarchy did not support the GPU. The desktop only came up on software rendering, after adding LIBGL_ALWAYS_SOFTWARE=1 to /etc/environment.", version: "7.3-72", checked: 2026-11, source: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/45", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-72-omarchy, 2026-11-17", quote: Adding `LIBGL_ALWAYS_SOFTWARE=1` to `/etc/environment` allowed me to enter my password and now the desktop comes up! }
       keyboard: { state: works, version: "7.3-72", checked: 2026-11, source: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/45", note: "", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-72-omarchy, 2026-11-17", quote: "* Keyboard and touchpad work", under: 'Syntax: simple "KEY=VAL" pairs on separate lines' }
       touchpad: { state: works, version: "7.3-72", checked: 2026-11, source: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/45", note: "", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-72-omarchy, 2026-11-17", quote: "* Keyboard and touchpad work", under: 'Syntax: simple "KEY=VAL" pairs on separate lines' }
       wifi: { state: partial, note: "Works, but is gone after a sleep of a few minutes in either sleep mode, and restarting Wi-Fi doesn't bring it back. A longer sleep ends in a restart, after which Wi-Fi works again.", version: "7.3-72", checked: 2026-11, source: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/45", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-72-omarchy, 2026-11-18", quote: "After authenticating, WiFi was not working as I think you mentioned. Attempting to restart by running `omarchy-restart-wifi` had no effect." }
@@ -473,7 +473,7 @@ models:
     checks:
       installer:
         state: works
-        note: An owner started the edge image from a USB stick and it picked the laptop's device tree by itself and reached the installer's start screen. A first try ended on a blank screen, the touchpad was not tried, and nobody has installed yet.
+        note: An owner started the edge image from a USB stick and it picked the laptop's device tree by itself and reached the installer's start screen. A first try ended on a blank screen.
         version: edge image 2026.11.04
         checked: 2026-11
         source: https://github.com/turbineBMW/omarchy-hardware-reports/issues/1
@@ -1664,7 +1664,7 @@ models:
         quote: I could finish the install but when booting it loaded Limine but then it went to a dark screen
       disk-unlock:
         state: partial
-        note: After an install the screen went dark at the disk password prompt, and the password had to be typed blind. An owner got the prompt back by loading the display drivers early, and that setup has since been made the default for this model. For the X Elite model the fix has been on edge since 2026-11-10, and no owner has tried it from there yet.
+        note: After an install the screen went dark at the disk password prompt, and the password had to be typed blind. An owner got the prompt back by loading the display drivers early, and that setup has since been made the default for this model. For the X Elite model the fix has been on edge since 2026-11-10.
         version: Omarchy 4.5.0-rc2
         checked: 2026-10
         source: https://github.com/omacom/omarchy/discussions/11823#discussioncomment-19288373
@@ -3097,7 +3097,7 @@ models:
         quote: Needs Dell ADSP firmware and the blacklist removed
       microphones:
         state: works
-        note: On Ubuntu 26.10 the built-in microphone works, including in a video call. Not tested on Omarchy.
+        note: On Ubuntu 26.10 the built-in microphone works, including in a video call.
         version: Ubuntu 26.10, kernel 7.3.0-21-qcom-x1e
         checked: 2026-10
         source: https://discourse.ubuntu.com/t/latitude-7455-on-26-10-built-it-twice-used-it-for-a-week-heres-whats-left/89825
@@ -3142,7 +3142,7 @@ models:
         quote: USB-C charges at 29 to 32 W on both ports.
       suspend:
         state: works
-        note: On Ubuntu 26.10 an owner suspended with the lid and the power button daily for a week, and it came back each time with Wi-Fi. Not tested on Omarchy.
+        note: On Ubuntu 26.10 an owner suspended with the lid and the power button daily for a week, and it came back each time with Wi-Fi.
         version: Ubuntu 26.10, kernel 7.3.0-21-qcom-x1e
         checked: 2026-10
         source: https://discourse.ubuntu.com/t/latitude-7455-on-26-10-built-it-twice-used-it-for-a-week-heres-whats-left/89825
@@ -3643,31 +3643,31 @@ models:
         under: "Working:"
       bluetooth:
         state: works
-        note: The device tree's author lists Bluetooth as working on an X Plus unit.
-        checked: 2026-10
-        source: https://patchwork.kernel.org/project/linux-arm-msm/patch/20261013-add-elitebook-6-dts-v1-2-f22e67fc7f9d@canonical.com/
-        basis: tree-author
-        where: Kernel list posting, 13 October 2026, by the tree's author
-        quote: "- Bluetooth"
-        under: "Working:"
+        note: "Bluetooth audio works."
+        version: linux-omarchy 7.3.8-14
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/issues/23458
+        basis: omarchy
+        quote: "Bluetooth audio works fine."
+        under: "Problem"
       speakers:
-        state: works
-        note: The device tree's author lists the built-in speakers as working on an X Plus unit.
-        checked: 2026-10
-        source: https://patchwork.kernel.org/project/linux-arm-msm/patch/20261013-add-elitebook-6-dts-v1-2-f22e67fc7f9d@canonical.com/
-        basis: tree-author
-        where: Kernel list posting, 13 October 2026, by the tree's author
-        quote: "- Integrated Speakers and microphone"
-        under: "Working:"
+        state: broken
+        note: "Silent on a stock install, since no sound profile matches the laptop. With the match added by hand the speaker output shows up. The device tree's author lists the speakers as working."
+        version: linux-omarchy 7.3.8-14
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/issues/23458
+        basis: omarchy
+        quote: "Built-in speakers and microphone don't work on the HP EliteBook 6 G1q 14-inch"
+        under: "Problem"
       microphones:
-        state: works
-        note: The device tree's author lists the built-in microphone as working on an X Plus unit.
-        checked: 2026-10
-        source: https://patchwork.kernel.org/project/linux-arm-msm/patch/20261013-add-elitebook-6-dts-v1-2-f22e67fc7f9d@canonical.com/
-        basis: tree-author
-        where: Kernel list posting, 13 October 2026, by the tree's author
-        quote: "- Integrated Speakers and microphone"
-        under: "Working:"
+        state: broken
+        note: "Missing on a stock install, since no sound profile matches the laptop. With the match added by hand the microphone shows up. The device tree's author lists it as working."
+        version: linux-omarchy 7.3.8-14
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/issues/23458
+        basis: omarchy
+        quote: "Built-in speakers and microphone don't work on the HP EliteBook 6 G1q 14-inch"
+        under: "Problem"
       usb:
         state: works
         note: The device tree's author lists the USB-A and USB-C ports as working on an X Plus unit.

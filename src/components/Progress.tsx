@@ -3,11 +3,11 @@
 // Bring-up the pieces a Snapdragon PC that starts through UEFI needs. Each model is one cell, coloured by
 // its state and linking to its table
 import { createEffect, createMemo, createSignal, For, Show, type JSX } from 'solid-js';
+import { board } from '../lib/board';
 import { chosenChip } from '../lib/chip-choice';
 import type { BootKind, PieceKind, ProgressGroup, ProgressModel } from '../lib/progress';
 
 type Props = {
-  models: ProgressModel[];
   groups: ProgressGroup[];
   parts: { title: string; question: string }[];
 };
@@ -92,7 +92,7 @@ function Bar(props: { title: string; cells: Cell[]; choice: string; count: (show
       <dd class="mt-2 flex items-center gap-3 text-xs">
         <div class="@container min-w-0 flex-1">
           <Show when={shown().length === 0}>
-            <p class="text-zinc-500">None of these models has it.</p>
+            <p class="text-zinc-450">None of these models has it.</p>
           </Show>
           <div class={`${BAR} ${shown().length ? 'grid' : 'hidden'}`} style={grid(shown().length)}>
             <For each={props.cells}>
@@ -114,8 +114,8 @@ function Bar(props: { title: string; cells: Cell[]; choice: string; count: (show
         <span class="w-28 shrink-0 whitespace-nowrap tabular-nums text-zinc-300" classList={{ invisible: shown().length === 0 }} data-tip-title={count().title} data-tip={count().tip}>
           {count().done}
           <Show when={(count().pull ?? 0) > 0}><span class="text-amber-300"> +{count().pull}</span></Show>
-          <Show when={(count().available ?? 0) > 0}><span class="text-zinc-500"> +{count().available}</span></Show>{' '}
-          <span class="text-zinc-500">/ {shown().length}</span>
+          <Show when={(count().available ?? 0) > 0}><span class="text-zinc-450"> +{count().available}</span></Show>{' '}
+          <span class="text-zinc-450">/ {shown().length}</span>
         </span>
       </dd>
     </div>
@@ -130,11 +130,11 @@ export default function Progress(props: Props) {
   // Bring-up has no bars for NVIDIA's and Google's machines, so with one of them chosen it counts every model it has bars for
   const pieceChoice = () => (uefi(chosen()) ? chosen() : 'all');
 
-  const withPieces = props.models.filter((model) => model.pieces);
+  const withPieces = board.models.filter((model) => model.pieces);
   const table = (model: ProgressModel, view = '') => `/?${view}${model.prefix}q=${encodeURIComponent(model.name)}#${model.anchor}`;
 
   const bootCells: Cell[] = ordered(
-    props.models.map((model) => ({
+    board.models.map((model) => ({
       model,
       name: model.name,
       kind: model.boot.kind,
@@ -169,7 +169,7 @@ export default function Progress(props: Props) {
   const partBars = props.parts.map((part, i) => ({
     part,
     cells: ordered(
-      props.models.flatMap((model) => {
+      board.models.flatMap((model) => {
         const state = model.parts[i];
         if (!state) return [];
         const kind = partKind(state.kind);

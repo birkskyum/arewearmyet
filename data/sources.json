@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-19T05:27:56.740Z",
+  "collected": "2026-12-22T05:29:09.992Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -44,7 +44,7 @@
     "v261",
     "v262"
   ],
-  "linuxNext": "20261218",
+  "linuxNext": "20261221",
   "deviceTrees": [
     {
       "file": "glymur-asus-ascent-qn10.dts",
@@ -6365,6 +6365,18 @@
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/unknown/unknown/94bdf4be"
     },
     {
+      "folder": "hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/95",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "fc9c6fde8585fc26baac1f64b68de1507cb34041",
+      "dir": "reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon/01f88b8d",
+      "pull": {
+        "number": 95,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
       "folder": "hardware-reports/asustek-computer-inc/asus-vivobook-s-15-s5507qa-s5507qad",
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/93",
       "repo": "turbineBMW/omarchy-hardware-reports",
@@ -7923,7 +7935,7 @@
       },
       {
         "name": "rc",
-        "kernel": "7.3.6-47",
+        "kernel": "7.3.8-26",
         "systemd": "262.2-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -8010,6 +8022,7 @@
           "x1e80100-dell-inspiron-14-plus-7441.dts",
           "x1e80100-dell-latitude-7455.dts",
           "x1e80100-dell-xps13-9345.dts",
+          "x1e80100-google-mica.dts",
           "x1e80100-honor-magicbook-art-14.dts",
           "x1e80100-hp-elitebook-ultra-g1q.dts",
           "x1e80100-hp-omnibook-x14.dts",
@@ -8181,6 +8194,7 @@
           "x1p42100-hp-omnibook-x14-kr0.json",
           "x1p42100-hp-omnibook-x16-cp0.json",
           "x1p42100-hp-probook-4-g1q.json",
+          "x1p42100-lenovo-ideapad-slim5x-lcd.json",
           "x1p42100-microsoft-surface-laptop-13.json",
           "x1p42100-microsoft-surface-pro-12in.json",
           "x1p42100-samsung-galaxy-book4-edge-15.json",
@@ -9076,7 +9090,11 @@
             "qcom/glymur/microsoft/surface-pro-12th-edition/adspua.jsn",
             "qcom/glymur/microsoft/surface-pro-12th-edition/cdsp_dtbs.elf",
             "qcom/glymur/microsoft/surface-pro-12th-edition/qcadsp8480.mbn",
-            "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn"
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn",
+            "qcom/glymur/microsoft/surface-pro-12th-edition/qcvss8480.mbn"
+          ],
+          "microsoft-surface-pro-12th-edition-support": [
+            "qcom/glymur/GLYMUR-Microsoft-Surface-Laptop-8-tplg.bin"
           ],
           "microsoft-surface-pro-9-5g-firmware": [
             "qcom/sc8280xp/MICROSOFT/SurfacePro9/qcadsp8280.mbn",
@@ -9190,8 +9208,8 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-23",
-        "systemd": "262.2-1",
+        "kernel": "7.3.8-26",
+        "systemd": "262.3-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
           "glymur-asus-ascent-qn10.dts",
@@ -9325,11 +9343,16 @@
           "x1p64100-microsoft-denali.dts"
         ],
         "hwids": [
+          "glymur-asus-ascent-qn10.json",
           "glymur-asus-zenbook-a14-ux3407na.json",
           "glymur-asus-zenbook-a16-ux3607oa.json",
           "glymur-crd.json",
           "glymur-hp-elitebook-x-g2q.json",
           "glymur-lenovo-yoga-slim7x.json",
+          "kalambo-hp-elitebook-x-g2q-lcd.json",
+          "mahua-lenovo-thinkpad-t14s-gen7-lcd.json",
+          "msm8998-asus-novago-tp370ql.json",
+          "msm8998-hp-envy-x2.json",
           "msm8998-lenovo-miix-630-81f1.json",
           "purwa-lenovo-ideacentre-mini-01q8x10.json",
           "sc7180-acer-aspire1.json",
@@ -9343,6 +9366,7 @@
           "sc8280xp-microsoft-blackrock.json",
           "sc8280xp-microsoft-surface-pro-9-5G.json",
           "sc8280xp-radxa-dragon-q8b.json",
+          "sdm850-huawei-matebook-e-2019.json",
           "sdm850-lenovo-yoga-c630.json",
           "x126100-lenovo-ideapad-slim3.json",
           "x1e001de-devkit.json",
@@ -9362,10 +9386,12 @@
           "x1e80100-hp-elitebook-ultra-g1q.json",
           "x1e80100-hp-omnibook-x14.json",
           "x1e80100-lenovo-yoga-slim7x.json",
+          "x1e80100-microsoft-denali-5g.json",
           "x1e80100-microsoft-denali.json",
           "x1e80100-microsoft-romulus13.json",
           "x1e80100-microsoft-romulus15.json",
           "x1p42100-acer-swift-go14-01.json",
+          "x1p42100-asus-vivobook-16.json",
           "x1p42100-asus-vivobook-s15.json",
           "x1p42100-asus-zenbook-a14.json",
           "x1p42100-hp-elitebook-6-g1q.json",
@@ -9375,7 +9401,8 @@
           "x1p42100-lenovo-thinkbook-16.json",
           "x1p42100-microsoft-surface-pro-12in.json",
           "x1p64100-acer-swift-sf14-11.json",
-          "x1p64100-dell-latitude-5455.json"
+          "x1p64100-dell-latitude-5455.json",
+          "x1p64100-microsoft-denali.json"
         ],
         "carriedIds": [
           "glymur-anduril-bluechip.json",
@@ -13093,16 +13120,87 @@
       }
     ],
     "image": {
-      "version": "2026.12.19.548",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.19.548/omarchy-edge-2026.12.19.548-snapdragon.iso",
-      "kernel": "7.3.8-23-omarchy"
+      "version": "2026.12.21.550",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.21.550/omarchy-edge-2026.12.21.550-snapdragon.iso",
+      "kernel": "7.3.8-26-omarchy"
     },
     "armImage": {
-      "version": "2026.12.19.548",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.19.548/omarchy-edge-2026.12.19.548-aarch64.iso",
-      "kernel": "7.3.8-23-omarchy"
+      "version": "2026.12.21.550",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.21.550/omarchy-edge-2026.12.21.550-aarch64.iso",
+      "kernel": "7.3.8-26-omarchy"
     },
     "pulls": [
+      {
+        "number": 6332,
+        "title": "linux-omarchy-dtbs (7.3-190): add Lenovo Yoga Slim 7 14Q8Y11 (X2 Plus / Kalambo)",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/6332",
+        "draft": false,
+        "deviceTrees": [
+          {
+            "file": "kalambo-lenovo-yoga-slim7x.dts",
+            "model": "Lenovo Yoga Slim 7 14Q8Y11 (X2 Plus)",
+            "compatible": [
+              "lenovo,yoga-slim7x-gen11-kalambo",
+              "qcom,kalambo"
+            ]
+          }
+        ],
+        "ids": [
+          {
+            "file": "kalambo-lenovo-yoga-slim7x.json",
+            "compatible": "lenovo,yoga-slim7x-gen11-kalambo"
+          }
+        ],
+        "firmware": []
+      },
+      {
+        "number": 6314,
+        "title": "linux-omarchy-dtbs: enable Qualcomm Iris video decoding on ASUS Vivobook 14 X1407QA",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/6314",
+        "draft": false,
+        "deviceTrees": [],
+        "ids": [],
+        "firmware": [
+          "qcom/x126100/ASUSTeK/vivobook-16/adsp_dtbs.elf",
+          "qcom/x126100/ASUSTeK/vivobook-16/cdsp_dtbs.elf",
+          "qcom/x126100/ASUSTeK/vivobook-16/qcadsp8380.mbn",
+          "qcom/x126100/ASUSTeK/vivobook-16/qccdsp8380.mbn",
+          "qcom/x126100/ASUSTeK/vivobook-16/qcdxkmsucpurwa.mbn",
+          "qcom/x126100/ASUSTeK/vivobook-16/qcvss8380_pa.mbn"
+        ]
+      },
+      {
+        "number": 6310,
+        "title": "linux-omarchy-dtbs: support ASUS Vivobook 14 X1407QAB, internal microphones and front camera",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/6310",
+        "draft": false,
+        "deviceTrees": [],
+        "ids": [
+          {
+            "file": "x126100-asus-vivobook-14.json",
+            "compatible": "asus,vivobook-14-x1407qa"
+          }
+        ],
+        "firmware": []
+      },
+      {
+        "number": 6293,
+        "title": "microsoft-surface-pro-12th-edition-firmware: install matching CDSP runtime files",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/6293",
+        "draft": false,
+        "deviceTrees": [],
+        "ids": [],
+        "firmware": [
+          "qcom/glymur/microsoft/surface-pro-12th-edition/adsp_dtbs.elf",
+          "qcom/glymur/microsoft/surface-pro-12th-edition/adspr.jsn",
+          "qcom/glymur/microsoft/surface-pro-12th-edition/adsps.jsn",
+          "qcom/glymur/microsoft/surface-pro-12th-edition/adspua.jsn",
+          "qcom/glymur/microsoft/surface-pro-12th-edition/cdsp_dtbs.elf",
+          "qcom/glymur/microsoft/surface-pro-12th-edition/qcadsp8480.mbn",
+          "qcom/glymur/microsoft/surface-pro-12th-edition/qccdsp8480.mbn",
+          "qcom/glymur/microsoft/surface-pro-12th-edition/qcvss8480.mbn"
+        ]
+      },
       {
         "number": 6009,
         "title": "linux-omarchy-dtbs: match the Surface Pro 12th Edition SDC423a OLED panel",
@@ -13119,7 +13217,7 @@
       },
       {
         "number": 5756,
-        "title": "Enable HDMI, wired audio and both USB4 ports on the ASUS Vivobook S16 S3607NA",
+        "title": "Enable Vivobook S16 S3607NA HDMI, audio, USB4, Bluetooth, front camera and Iris",
         "url": "https://github.com/omacom/omarchy-pkgs/pull/5756",
         "draft": false,
         "deviceTrees": [],
@@ -13132,13 +13230,14 @@
           "qcom/glymur/ASUSTeK/S3607NA/cdsp_dtbs.elf",
           "qcom/glymur/ASUSTeK/S3607NA/qcadsp8480.mbn",
           "qcom/glymur/ASUSTeK/S3607NA/qccdsp8480.mbn",
+          "qcom/glymur/ASUSTeK/S3607NA/qcvss8480.mbn",
           "qcom/glymur/ASUSTeK/S3607NA/usb4-router-legacy.bin",
           "qcom/glymur/ASUSTeK/S3607NA/usb4-router-v2.bin"
         ]
       },
       {
         "number": 5591,
-        "title": "hp-omnibook-x16-firmware (20261102-3), linux-omarchy-dtbs (7.3-170): HP OmniBook X 14-kr1xxx Iris video codec",
+        "title": "hp-omnibook-x16-firmware (20261102-3), linux-omarchy-dtbs (7.3-190), linux-omarchy-efi-signed (7.3-31): HP OmniBook X 14-kr1xxx Iris video codec",
         "url": "https://github.com/omacom/omarchy-pkgs/pull/5591",
         "draft": false,
         "deviceTrees": [],

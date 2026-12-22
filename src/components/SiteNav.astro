@@ -13,9 +13,10 @@ interface Props {
 const { home = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const PAGES = [
-  { href: '/', label: 'Models', on: path === '/' || path.startsWith('/models') },
-  { href: '/firmware', label: 'Firmware', on: path === '/firmware' },
-  { href: '/docs', label: 'Docs', on: path.startsWith('/docs') },
+  { href: '/', label: 'Overview', on: path === '/' },
+  { href: '/models/', label: 'Models', on: path === '/models' || path.startsWith('/models/') },
+  { href: '/firmware/', label: 'Firmware', on: path === '/firmware' },
+  { href: '/docs/', label: 'Docs', on: path.startsWith('/docs') },
 ];
 ---
 
@@ -25,9 +26,9 @@ const PAGES = [
       <ChipIcon class="h-7 w-7 text-[#9ece6a]" aria-hidden="true" />
       <span class="font-semibold">Are we ARM yet?</span>
     </a>
-    <nav class="flex items-center gap-1 text-sm" aria-label="Site">
+    <nav class="flex flex-wrap items-center gap-1 text-sm" aria-label="Site">
       {PAGES.map((page) => (
-        <a href={page.href} aria-current={page.on ? 'page' : undefined} class={`rounded-md px-2.5 py-1.5 font-medium ${page.on ? 'bg-zinc-800 text-zinc-50' : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100'}`}>{page.label}</a>
+        <a href={page.href} aria-current={page.on ? 'page' : undefined} class={`rounded-md px-2 py-1.5 font-medium sm:px-2.5 ${page.on ? 'bg-zinc-800 text-zinc-50' : 'text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100'}`}>{page.label}</a>
       ))}
     </nav>
     <div class="relative ml-auto w-full sm:w-80" data-site-search>
@@ -41,7 +42,7 @@ const PAGES = [
         autocomplete="off"
         spellcheck="false"
         placeholder="Find a model, by name or number"
-        class="w-full rounded-md bg-zinc-900 px-3 py-1.5 text-sm text-zinc-100 ring-1 ring-zinc-700 placeholder:text-zinc-500 focus:outline-none focus:ring-zinc-400"
+        class="w-full rounded-md bg-zinc-900 px-3 py-1.5 text-sm text-zinc-100 ring-1 ring-zinc-700 placeholder:text-zinc-450 focus:outline-none focus:ring-zinc-400"
       />
       <ul id="site-search-results" role="listbox" hidden class="absolute right-0 z-40 mt-2 max-h-[70vh] w-full min-w-[min(24rem,calc(100vw-2rem))] overflow-y-auto rounded-lg bg-zinc-900 p-1 shadow-2xl ring-1 ring-zinc-700"></ul>
     </div>
@@ -105,7 +106,7 @@ const PAGES = [
         name.className = 'block text-sm font-medium text-zinc-100';
         name.textContent = model.name;
         const about = document.createElement('span');
-        about.className = 'block text-xs text-zinc-500';
+        about.className = 'block text-xs text-zinc-450';
         about.textContent = model.about;
         link.append(name, about);
         item.append(link);
@@ -118,7 +119,7 @@ const PAGES = [
         list.append(none);
       } else if (found.length > shown.length) {
         const more = document.createElement('li');
-        more.className = 'px-3 py-1.5 text-xs text-zinc-500';
+        more.className = 'px-3 py-1.5 text-xs text-zinc-450';
         more.textContent = `${found.length - shown.length} more. Keep typing to narrow it down.`;
         list.append(more);
       }

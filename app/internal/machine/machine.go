@@ -5,6 +5,7 @@
 package machine
 
 import (
+	"bufio"
 	"context"
 	"io/fs"
 	"os"
@@ -199,6 +200,43 @@ func (s System) Run(name string, args ...string) string {
 		return ""
 	}
 	return string(out)
+}
+
+// Lines runs a command and hands over what it prints a line at a time, until each has seen enough
+// and returns false, which ends the command there. It says whether each saw all it wanted, which it
+// didn't when the command failed or took over ten seconds.
+func (s System) Lines(each func(line string) bool, name string, args ...string) bool {
+	if s.Command != nil {
+		out, err := s.Command(name, args...)
+		for _, line := range strings.Split(out, "\n") {
+			if !each(line) {
+				return true
+			}
+		}
+		return err == nil
+	}
+	if _, err := exec.LookPath(name); err != nil {
+		return false
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	command := exec.CommandContext(ctx, name, args...)
+	command.WaitDelay = time.Second
+	out, err := command.StdoutPipe()
+	if err != nil || command.Start() != nil {
+		return false
+	}
+	for reader := bufio.NewReader(out); ; {
+		line, err := reader.ReadString('\n')
+		if line != "" && !each(strings.TrimSuffix(line, "\n")) {
+			cancel()
+			_ = command.Wait()
+			return true
+		}
+		if err != nil {
+			return command.Wait() == nil
+		}
+	}
 }
 
 // RunFor runs a command with a time limit of its own and returns everything it printed, also

@@ -4,31 +4,21 @@ import Legend from '../components/Legend.astro';
 import Family from '../components/Family.astro';
 import Progress from '../components/Progress';
 import StatusTable from '../components/StatusTable';
-import OmarchyIcon from '../assets/omarchy-icon.svg';
 import status from '../data/status.json';
 import { ANNOUNCED, CHROMEBOOK_OMARCHY_LEGEND, FILTERS, GOOGLEBOOK_OMARCHY_LEGEND, GOOGLEBOOK_UPSTREAM_LEGEND, NVIDIA_OMARCHY_LEGEND, NVIDIA_UPSTREAM_LEGEND, OMARCHY_LEGEND, TONE, UPSTREAM_LEGEND } from '../lib/labels';
 import { PILL } from '../lib/tones';
-import { googlebookRows, nvidiaRows, snapdragonRows } from '../lib/rows';
+import { board, boardUrl } from '../lib/board.server';
 import { PARTS, PART_OPTIONS } from '../lib/parts';
 import ChipPills from '../components/ChipPills';
-import { PROGRESS_GROUPS, PROGRESS_PARTS, progressCounts, progressModels } from '../lib/progress';
+import { PROGRESS_GROUPS, PROGRESS_PARTS, progressCounts } from '../lib/progress';
 import Group from '../components/Group.astro';
 import ViewState from '../components/ViewState.astro';
 import ModeSwitch from '../components/ModeSwitch.astro';
 
 // The edge nightly image testers install, linked as the collector last found it
 const image = status.omarchy.image;
-const byName = <T extends { vendor: string; name: string }>(a: T, b: T) => a.vendor.localeCompare(b.vendor) || a.name.localeCompare(b.name);
-const rows = snapdragonRows().sort(byName);
-// The Snapdragon 7c, 8cx, 835 and 850 machines are the Windows on Arm PCs from before Snapdragon X, and Snapdragon C is the entry line beside
-// it, so both get their own table and stay out of the totals
-const OLDER = ['8cx', '8cx-gen1', '850', '835', '7c'];
-const current = rows.filter((row) => row.generation === 'x1' || row.generation === 'x2');
-const older = rows.filter((row) => OLDER.includes(row.generation));
-const entry = rows.filter((row) => row.generation === 'c');
-const googlebooks = googlebookRows().sort(byName);
-const chromebooks = googlebookRows('depthcharge').sort(byName);
-const nvidia = nvidiaRows().sort((a, b) => a.generation.localeCompare(b.generation) || byName(a, b));
+const { current, older, entry, googlebooks, chromebooks, nvidia } = board.tables;
+const models = board.models;
 
 // Whether it boots first, then the pieces in the order a model gets them
 const omarchyIds = ['bootable', 'acpi', 'tree', 'hwids', 'fw', 'machine'] as const;
@@ -107,7 +97,6 @@ const chromebookViews = [
 // The Googlebooks' Omarchy view gets the row of dots too, after the Chromebooks took their own copy of its columns
 googlebookViews[0].columns.push(HARDWARE_DOTS as never);
 const HELP = 'mt-2 max-w-3xl text-sm text-zinc-400';
-const models = progressModels();
 
 const collected = new Date(status.collected).toISOString().slice(0, 10);
 // Sources the last refresh couldn't reach, whose data is older than the rest
@@ -120,6 +109,7 @@ import { SHELL } from '../lib/shell';
 ---
 
 <Layout home title="Are we ARM yet? Linux on ARM PCs, model by model" description="Which ARM PCs boot Linux today, what works on each, and what every distro still needs upstream. Maintained and tested on Omarchy.">
+  <link slot="head" rel="preload" as="fetch" crossorigin="anonymous" href={boardUrl} data-board />
   <script is:inline slot="head" data-chips={PROGRESS_GROUPS.map((group) => group.key).join(' ')} data-uefi={PROGRESS_GROUPS.filter((group) => group.uefi).map((group) => group.key).join(' ')}>
     // The page opens in Hardware, which <html> carries from the start, unless its address names Bring-up
     // (view=bring-up) or one of a table's views within it (view=upstream, nvidia-view=upstream). This runs
@@ -162,7 +152,7 @@ import { SHELL } from '../lib/shell';
       <ChipPills client:load groups={PROGRESS_GROUPS} counts={progressCounts(models)} />
     </ModeSwitch>
 
-    <Progress client:load models={models} groups={PROGRESS_GROUPS} parts={PROGRESS_PARTS} />
+    <Progress client:load groups={PROGRESS_GROUPS} parts={PROGRESS_PARTS} />
 
     <Group id="snapdragon-pcs" chips="x1 x2 older c" title="Snapdragon PCs" total={current.length + older.length + entry.length}>
       Laptops, tablets and desktops sold with Windows or Linux. They start through UEFI and need a device tree, hardware IDs and firmware. Until Omarchy 4.6 is out, <a class={LINK} href="/docs/install">install from the edge image</a>, which has the newest fixes for these machines. <a class={LINK} href="#chromebooks-and-googlebooks">Chromebooks and Googlebooks</a> are further down.
@@ -183,7 +173,7 @@ import { SHELL } from '../lib/shell';
         <div class="mt-4">
           <StatusTable
             client:load
-            rows={current}
+            family="current"
             views={snapdragonViews}
             chips={[{ key: 'x1', label: 'Snapdragon X1' }, { key: 'x2', label: 'Snapdragon X2' }]}
             pageChips={['x1', 'x2']}
@@ -202,7 +192,7 @@ import { SHELL } from '../lib/shell';
       <div class="group/views mt-4" data-views data-view="hardware">
         <ViewState prefix="8cx-" views={snapdragonViews.map((v) => v.id)} />
         <div>
-          <StatusTable client:load rows={older} views={snapdragonViews} chips={[{ key: '8cx', label: '8cx Gen 3' }, { key: '8cx-gen1', label: '8cx Gen 1 and 2' }, { key: '850', label: '850' }, { key: '835', label: '835' }, { key: '7c', label: '7c' }]} urlPrefix="8cx-" exportName="arewearmyet-snapdragon-7c-8cx-835-850" exportTitle="Snapdragon 7c, 8cx, 835 and 850" />
+          <StatusTable client:load family="older" views={snapdragonViews} chips={[{ key: '8cx', label: '8cx Gen 3' }, { key: '8cx-gen1', label: '8cx Gen 1 and 2' }, { key: '850', label: '850' }, { key: '835', label: '835' }, { key: '7c', label: '7c' }]} urlPrefix="8cx-" exportName="arewearmyet-snapdragon-7c-8cx-835-850" exportTitle="Snapdragon 7c, 8cx, 835 and 850" />
         </div>
       </div>
     </Family>
@@ -214,7 +204,7 @@ import { SHELL } from '../lib/shell';
       <div class="group/views mt-4" data-views data-view="hardware">
         <ViewState prefix="c-" views={snapdragonViews.map((v) => v.id)} />
         <div>
-          <StatusTable client:load rows={entry} views={snapdragonViews} chips={[]} urlPrefix="c-" exportName="arewearmyet-snapdragon-c" exportTitle="Snapdragon C" />
+          <StatusTable client:load family="entry" views={snapdragonViews} chips={[]} urlPrefix="c-" exportName="arewearmyet-snapdragon-c" exportTitle="Snapdragon C" />
         </div>
       </div>
     </Family>
@@ -242,7 +232,7 @@ import { SHELL } from '../lib/shell';
           <Legend title="What the labels mean" groups={hardwareLegend(NVIDIA_OMARCHY_LEGEND[1])} keys={HARDWARE_KEYS} />
         </div>
         <div class="mt-4">
-          <StatusTable client:load rows={nvidia} views={nvidiaViews} chips={[{ key: 'n1x', label: 'NVIDIA N1x' }, { key: 'gb10', label: 'NVIDIA GB10' }]} pageChips={['n1x', 'gb10']} urlPrefix="nvidia-" exportName="arewearmyet-nvidia" exportTitle="NVIDIA N1x and GB10" />
+          <StatusTable client:load family="nvidia" views={nvidiaViews} chips={[{ key: 'n1x', label: 'NVIDIA N1x' }, { key: 'gb10', label: 'NVIDIA GB10' }]} pageChips={['n1x', 'gb10']} urlPrefix="nvidia-" exportName="arewearmyet-nvidia" exportTitle="NVIDIA N1x and GB10" />
         </div>
       </div>
     </Family>
@@ -270,7 +260,7 @@ import { SHELL } from '../lib/shell';
           <Legend title="What the labels mean" groups={GOOGLEBOOK_UPSTREAM_LEGEND} />
         </div>
         <div class="mt-4">
-          <StatusTable client:load rows={googlebooks} views={googlebookViews} chips={[{ key: 'x1', label: 'Snapdragon X1' }, { key: 'x2', label: 'Snapdragon X2' }]} urlPrefix="googlebook-" exportName="arewearmyet-googlebooks" exportTitle="Googlebooks with Snapdragon" />
+          <StatusTable client:load family="googlebooks" views={googlebookViews} chips={[{ key: 'x1', label: 'Snapdragon X1' }, { key: 'x2', label: 'Snapdragon X2' }]} urlPrefix="googlebook-" exportName="arewearmyet-googlebooks" exportTitle="Googlebooks with Snapdragon" />
         </div>
       </div>
     </Family>
@@ -291,7 +281,7 @@ import { SHELL } from '../lib/shell';
           <Legend title="What the labels mean" groups={GOOGLEBOOK_UPSTREAM_LEGEND} />
         </div>
         <div class="mt-4">
-          <StatusTable client:load rows={chromebooks} views={chromebookViews} chips={[{ key: '7c', label: 'Snapdragon 7c' }]} urlPrefix="chromebook-" exportName="arewearmyet-chromebooks" exportTitle="Chromebooks with Snapdragon" />
+          <StatusTable client:load family="chromebooks" views={chromebookViews} chips={[{ key: '7c', label: 'Snapdragon 7c' }]} urlPrefix="chromebook-" exportName="arewearmyet-chromebooks" exportTitle="Chromebooks with Snapdragon" />
         </div>
       </div>
     </Family>
@@ -327,7 +317,7 @@ import { SHELL } from '../lib/shell';
             {stale.map((entry) => `${STALE_NAME[entry.part] ?? entry.part} couldn't be reached and is from ${entry.since.slice(0, 10)}`).join('; ')}.
           </p>
         )}
-        <p class="mt-2">Made by the <a class={`${LINK} whitespace-nowrap`} href="https://omarchy.org"><OmarchyIcon class="mr-1 inline h-3.5 w-3.5 align-[-2px] text-[#9ece6a]" aria-hidden="true" />Omarchy</a> team. The code and data are <a class={LINK} href={REPO}>on GitHub</a>.</p>
+        <p class="mt-2">Made by <a class={`${LINK} whitespace-nowrap`} href="https://github.com/birkskyum">Birk Skyum</a>. The code and data are <a class={LINK} href={REPO}>on GitHub</a>.</p>
         <div class="mt-4 flex flex-wrap gap-3">
           <a href={`${REPO}/discussions/new?category=models`} class="rounded-md px-3 py-1.5 text-zinc-200 ring-1 ring-zinc-700 hover:bg-zinc-800">Add your model</a>
           <a href={`${REPO}/blob/main/data/models.yaml`} class="rounded-md px-3 py-1.5 text-zinc-200 ring-1 ring-zinc-700 hover:bg-zinc-800">Edit the model list</a>

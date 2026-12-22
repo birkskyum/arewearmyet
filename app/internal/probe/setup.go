@@ -78,14 +78,14 @@ var (
 	dkmsName   = regexp.MustCompile(`(?m)^\s*(?:BUILT_MODULE_NAME(?:\[\d+\])?|PACKAGE_NAME)\s*=\s*["']?([A-Za-z0-9_.\-]+)["']?`)
 )
 
-// setup reads what the computer runs that its distro didn't install.
-func setup(sys machine.System, run *report.Run) *report.Setup {
+// setup reads what the computer runs that its distro didn't install. foreign are the packages from
+// no repository.
+func setup(sys machine.System, run *report.Run, foreign map[string]bool) *report.Setup {
 	omarchy := isOmarchy(run)
 	found := &report.Setup{Live: Live(sys)}
 	if omarchy {
 		found.Options = ExtraOptions(sys.ReadAll("/proc/cmdline"))
 	}
-	foreign := foreignPackages(sys)
 
 	if omarchy {
 		// The kernel that is running, by the package it came from

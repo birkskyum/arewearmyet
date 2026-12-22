@@ -13,7 +13,10 @@ export const DOC_GROUPS: DocGroup[] = [
   },
   {
     title: 'Hardware test',
-    pages: [{ href: '/docs/hw-test', title: 'The hardware test', text: 'Running hw-test, what it tests and sends, handing a part to an agent, and every command.' }],
+    pages: [
+      { href: '/docs/hw-test', title: 'The hardware test', text: 'Running hw-test, what it tests and sends, handing a part to an agent, and every command.' },
+      { href: '/docs/checks', title: 'What each check means', text: 'What counts as working for every part, how it is measured, and where to look when it fails.' },
+    ],
   },
   {
     title: 'Agents and API',

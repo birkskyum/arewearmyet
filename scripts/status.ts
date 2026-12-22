@@ -5,6 +5,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parse } from 'yaml';
+import { lastChanged, type Dated } from './lastmod.ts';
 import { findingReports, startReports, startRuns, type Finding, type OwnerModel, type Report } from './starts.ts';
 
 // The channel testers install, from the edge nightly image
@@ -609,6 +610,11 @@ for (const [id, entry] of Object.entries<{ checks?: Record<string, { state: stri
     backed(`${id}, ${check}`, f);
   }
 }
+// The day each model's page last had something new on it, for the sitemap
+const LASTMOD = 'src/data/lastmod.json';
+const dated: Dated = existsSync(LASTMOD) ? JSON.parse(readFileSync(LASTMOD, 'utf8')) : {};
+const pageContents = Object.fromEntries([...rows, ...nvidia.map((model) => ({ ...model, kernel: nvidiaKernel }))].map((row) => [row.id, [row, findings.models?.[row.id] ?? null, owners[row.id] ?? null]]));
+writeFileSync(LASTMOD, JSON.stringify(lastChanged(dated, pageContents, new Date().toISOString().slice(0, 10)), null, 2) + '\n');
 // Which models each hardware ID (CHID) belongs to, from every ID file the board knows, which are systemd's, Ubuntu's
 // stubble and the ones Omarchy carries. A machine's own hardware IDs then name its model exactly, the way a
 // boot image picks its device tree. A file a model names itself (variants[].ids) belongs to that model only,

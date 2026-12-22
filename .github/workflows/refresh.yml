@@ -76,11 +76,12 @@ jobs:
         if: env.FULL == 'true'
         run: |
           collected='data/sources.json data/owners.json device-trees hwids reports acpi'
+          made='src/data/status.json src/data/lastmod.json worker/models.json'
           commit() {
-            git add $collected src/data/status.json worker/models.json
+            git add $collected $made
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh the data'
           }
-          git add $collected src/data/status.json worker/models.json
+          git add $collected $made
           if git diff --cached -U0 | grep -E '^[+-] ' | grep -vqE '"collected"'; then
             commit
             pushed=

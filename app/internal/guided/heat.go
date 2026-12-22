@@ -39,6 +39,7 @@ type heat struct {
 	// now is the last reading, waited the seconds spent cooling before or after the load.
 	now      deep.Sample
 	waited   int
+	cooling  deep.Cooling
 	results  []report.Result
 	handsOff bool
 	steady   bool
@@ -103,6 +104,7 @@ func (h *heat) tick() tea.Cmd {
 
 func (h *heat) start() tea.Cmd {
 	h.phase, h.waited, h.warming, h.results = "cooling", 0, nil, nil
+	h.cooling = deep.Cooling{}
 	// A computer that is warm from what it did before cools first, so the load has room to show
 	if degrees, cool := h.resting(); cool {
 		h.load()
@@ -149,7 +151,7 @@ func (h *heat) update(msg tea.Msg) tea.Cmd {
 			h.waited++
 			degrees, cool := h.resting()
 			h.now = deep.Sample{Hot: degrees}
-			if cool || time.Duration(h.waited)*time.Second >= deep.CoolFirst {
+			if cool || h.cooling.Settled(degrees) || time.Duration(h.waited)*time.Second >= deep.CoolFirst {
 				h.load()
 			}
 		case "load":
@@ -163,7 +165,7 @@ func (h *heat) update(msg tea.Msg) tea.Cmd {
 		case "after":
 			h.waited++
 			h.now.Hot = h.warming.Cooled()
-			if time.Duration(h.waited)*time.Second >= deep.CoolAfter {
+			if h.waited >= deep.CoolEnough && h.warming.Heat().Followed() || time.Duration(h.waited)*time.Second >= deep.CoolAfter {
 				// Only a person can say whether a fan that showed in no reading ran, or isn't there
 				if found := h.warming.Heat(); !sawFan(found) && found.Sensors > 0 && !h.handsOff {
 					h.phase = "ask"

@@ -1,6 +1,7 @@
 package probe
 
 import (
+	"errors"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -534,7 +535,7 @@ func TestAScreenOrKeyboardThatCameUpAfterTheDiskOpenedLeftThePromptWithoutIt(t *
 	}{
 		"dark, typed blind":       {bootLog("2.1", keyboardLine, "90.2", diskLine, "95.3", screenLine), report.Partial, "the prompt was dark and the password could be typed blind"},
 		"shown, no keyboard":      {bootLog("2.4", screenLine, "90.2", diskLine, "96.0", keyboardLine), report.Partial, "the prompt showed and the built-in keyboard wasn't ready for it"},
-		"dark and no keyboard":    {bootLog("90.2", diskLine, "95.3", screenLine, "96.0", keyboardLine), report.Broken, "the prompt was dark and the built-in keyboard wasn't ready for it"},
+		"dark and no keyboard":    {bootLog("0", "Booting Linux on physical CPU 0x0", "90.2", diskLine, "95.3", screenLine, "96.0", keyboardLine), report.Broken, "the prompt was dark and the built-in keyboard wasn't ready for it"},
 		"the firmware's console":  {bootLog("0.9", "fb0: EFI VGA frame buffer device", "2.1", keyboardLine, "40.0", "EXT4-fs (dm-0): mounted filesystem 1234 r/w with ordered data mode"), report.Works, "the screen came up at 0.9 s"},
 		"keyboard not in the log": {bootLog("2.4", screenLine, "90.2", diskLine), report.Works, "the screen came up at 2.4 s, and the encrypted disk opened at 90.2 s"},
 	} {
@@ -544,6 +545,32 @@ func TestAScreenOrKeyboardThatCameUpAfterTheDiskOpenedLeftThePromptWithoutIt(t *
 			t.Errorf("%s: got %q (%s), want %q with %q", name, result.State, result.Evidence, c.state, c.says)
 		}
 	}
+}
+
+func TestTheBootLogIsReadOnlyAsFarAsNeeded(t *testing.T) {
+	log := bootLog("2.1", keyboardLine, "2.4", screenLine, "90.2", diskLine) + strings.Repeat(bootLog("95", "something later"), 500)
+	lines := 0
+	sys := machine.System{Command: func(string, ...string) (string, error) { return log, nil }}
+	read := bootTimes(sys, func(at float64, line string) bool { lines++; return line != diskLine })
+	if !read || lines != 3 {
+		t.Errorf("read %d lines, %v", lines, read)
+	}
+	// The journal drops the start of a long boot. A screen that came up again days later says nothing
+	// of the prompt, so nothing is read from a log like that
+	late, asked := bootLog("96848", "docker0: port 1 entered blocking state", "96900", diskLine, "96950", screenLine), false
+	sys = machine.System{Command: func(string, ...string) (string, error) { return late, nil }}
+	if bootTimes(sys, func(float64, string) bool { asked = true; return true }) || asked {
+		t.Error("a log without its start was read")
+	}
+	// A log that broke off doesn't show that the keyboard never came up
+	root := t.TempDir()
+	write(t, root, "sys/class/dmi/id/chassis_type", "10\n")
+	cut := machine.System{Root: root, Command: func(string, ...string) (string, error) {
+		return bootLog("2.4", screenLine, "90.2", diskLine), errors.New("signal: killed")
+	}}
+	unlock(cut, &Facts{Encrypted: true, Laptop: true, Keyboard: "hid-over-i2c 048D:8987"}, func(check, state, evidence string) {
+		t.Errorf("measured from a log that broke off: %s %s, %s", check, state, evidence)
+	})
 }
 
 func TestThePasswordPromptIsNotMeasuredWhereTheLogDoesNotTell(t *testing.T) {
