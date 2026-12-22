@@ -87,3 +87,28 @@ test('only files with a hash in their name are used without asking first, and a 
   assert.deepEqual(rules, ['/_astro/*', '/data/board-*']);
   for (const file of globSync('_astro/**/*.*', { cwd: 'dist' })) assert.match(file, /\.[\w-]{8,}\.\w+$/, file);
 });
+
+test("a model's page says how the model does without JavaScript, and links every check to what it means", () => {
+  const meanings = new Set([...read('/docs/checks/index.html').matchAll(/<h3 id="([^"]+)"/g)].map((m) => m[1]));
+  const { models: owners } = JSON.parse(readFileSync('data/owners.json', 'utf8')) as { models: Record<string, { machines: number }> };
+  for (const path of models) {
+    const html = read(path + 'index.html');
+    assert.match(html, /data-verdict[^>]*>\s*<h2[^>]*>[^<]+<\/h2>\s*<p[^>]*>[A-Z][^<]+\./, `${path} doesn't say whether it boots`);
+    assert.ok(!/undefined|\[object|NaN/.test(html.replace(/<script[\s\S]*?<\/script>|props="[^"]*"/g, '')), `${path} shows a value that isn't there`);
+    for (const [, id] of html.matchAll(/href="\/docs\/checks\/#([^"]+)"/g)) assert.ok(meanings.has(id), `${path} links to a check ${id} that isn't explained`);
+    if (owners[path.split('/')[2]]) assert.match(html, /tested with hw-test/, `${path} doesn't say it was tested`);
+  }
+});
+
+test('model pages share little of their text', () => {
+  const texts = models.map((path) => {
+    const html = read(path + 'index.html');
+    const main = html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    return main.split(/(?<=[.:?]) /);
+  });
+  const pages = new Map<string, number>();
+  for (const text of texts) for (const sentence of new Set(text)) pages.set(sentence, (pages.get(sentence) ?? 0) + 1);
+  const words = (sentences: string[]) => sentences.join(' ').split(' ').length;
+  const shared = texts.map((text) => words(text.filter((sentence) => pages.get(sentence)! >= models.length / 2)) / words(text)).sort((a, b) => a - b);
+  assert.ok(shared[Math.floor(shared.length / 2)] < 0.2, 'What holds for every model belongs in the docs');
+});

@@ -1,189 +1,59 @@
 ---
-// One model's page. It says whether it boots and from which pieces, then shows every check past booting, with what's
-// written up in data/findings.yaml and owners' live results
+// The page of a Snapdragon PC, a Chromebook or a Googlebook, with the pieces it takes to start one and the files they are in
 import ModelLayout from '../../layouts/ModelLayout.astro';
-import CheckTable from '../../components/CheckTable';
-import { GENERATION, TONE, acpiCell, bootableCell, bootloaderCell, edgeStarts, deviceTreeCell, googlebookOmarchyCell, idsCell, linuxImageCell, machineCell, omarchyFirmwareCell, omarchyIdsCell, omarchyTreeCell, upstreamFirmwareCell, type Model } from '../../lib/labels';
-import { PILL } from '../../lib/tones';
-import { GROUPS, coverage, googlePageModels, modelChecks, modelExtra, pageModels } from '../../lib/checks';
+import { GENERATION, acpiCell, bootloaderCell, deviceTreeCell, idsCell, linuxImageCell, machineCell, omarchyFirmwareCell, omarchyIdsCell, omarchyTreeCell, upstreamFirmwareCell, type Model } from '../../lib/labels';
+import { googlePageModels, pageModels } from '../../lib/checks';
+import { dateText } from '../../lib/results';
 
 export function getStaticPaths() {
   return [...pageModels(), ...googlePageModels()].map((model) => ({ params: { id: model.id }, props: { model } }));
 }
 
 const model = Astro.props.model as Model;
-const rows = modelChecks(model);
-const extra = modelExtra(model);
-const cover = coverage(model);
-const REPO = 'https://github.com/birkskyum/arewearmyet';
 const LINK = 'underline decoration-zinc-600 underline-offset-2 hover:text-zinc-100 hover:decoration-zinc-300';
-const CARD = 'rounded-xl bg-zinc-900 p-5 ring-1 ring-zinc-800';
-const CODE = 'mt-2 overflow-x-auto rounded-md bg-zinc-950 p-3 text-xs text-zinc-300';
-const subtitle = [GENERATION[model.generation], model.released ? String(model.released).slice(0, 7) : null, model.chips.join(', '), model.modelNumbers.join(', ')].filter(Boolean).join(' · ');
+const subtitle = [GENERATION[model.generation], model.released ? dateText(String(model.released).slice(0, 7)) : null, model.chips.join(', '), model.modelNumbers.join(', ')].filter(Boolean).join(' · ');
 // A Chromebook or Googlebook starts through Google's own boot software, so what it takes to start
 // one is another set of pieces, which are a bootloader that lets another system in, a device tree and a Linux image
 const google = model.boot !== 'uefi';
 const pieces = google
   ? [
-      { name: 'Bootable', cell: googlebookOmarchyCell(model) },
       { name: 'Bootloader', cell: bootloaderCell(model) },
-      { name: 'Device tree', cell: omarchyTreeCell(model) },
+      { name: 'Device tree in Omarchy', cell: omarchyTreeCell(model) },
       { name: 'Linux image', cell: linuxImageCell(model) },
+      { name: 'Device tree in Linux', cell: deviceTreeCell(model) },
     ]
   : [
-      { name: 'Bootable', cell: bootableCell(model) },
-      { name: 'ACPI dump', cell: acpiCell(model) },
-      { name: 'Device tree', cell: omarchyTreeCell(model) },
-      { name: 'Hardware IDs', cell: omarchyIdsCell(model) },
-      { name: 'Firmware', cell: omarchyFirmwareCell(model) },
+      { name: 'Device tree in Omarchy', cell: omarchyTreeCell(model) },
+      { name: 'Hardware IDs in Omarchy', cell: omarchyIdsCell(model) },
+      { name: 'Firmware in Omarchy', cell: omarchyFirmwareCell(model) },
       { name: 'Who has one', cell: machineCell(model) },
-    ];
-const upstream = google
-  ? [{ name: 'Linux', cell: deviceTreeCell(model) }]
-  : [
-      { name: 'Linux', cell: deviceTreeCell(model) },
-      { name: 'systemd', cell: idsCell(model) },
+      { name: 'Device tree in Linux', cell: deviceTreeCell(model) },
+      { name: 'Hardware IDs in systemd', cell: idsCell(model) },
       { name: 'linux-firmware', cell: upstreamFirmwareCell(model) },
+      { name: 'ACPI dump', cell: acpiCell(model) },
     ];
-// Which channel has each piece Omarchy ships, in words, since the cells show a check and a phone has no hover text
-const WHERE: Record<string, string> = { stable: 'in stable', rc: 'in RC', edge: 'on edge only' };
-const shippedIn = [
-  ['Device tree', model.omarchy.deviceTree],
-  ['hardware IDs', google ? null : model.omarchy.ids],
-  ['firmware', google ? null : model.omarchy.firmwareChannel],
-]
-  .filter(([, channel]) => channel)
-  .map(([piece, channel]) => `${piece} ${WHERE[channel as string] ?? channel}`)
-  .join(', ')
-  .replace(/^(.)(.*)$/, (_all, first: string, rest: string) => `${first.toUpperCase()}${rest}.`);
-const links = [...(model.discussion ? [{ title: 'Discussion', url: model.discussion }] : []), ...extra.links];
-const sources = model.sources;
+const about = google ? `It starts through ${model.boot === 'android' ? 'an Android-style bootloader' : `ChromeOS's bootloader`} and not through UEFI, so Omarchy's install image doesn't start on it.` : undefined;
 const firmware = [...new Set(model.variants.flatMap((v) => v.firmwareNeeded ?? []))];
 const trees = model.variants.filter((v) => v.deviceTree?.file);
-const REPORT_TONE = { works: 'good', workaround: 'close', problems: 'wanted' } as const;
+const links = [
+  ...(model.discussion ? [{ title: 'Discussion', url: model.discussion }] : []),
+  ...(model.upstream.devicetreePosted ? [{ title: 'Device tree as posted to the kernel list', url: model.upstream.devicetreePosted }] : []),
+  ...(model.upstream.devicetreeOutOfTree ? [{ title: 'Device tree outside Linux', url: model.upstream.devicetreeOutOfTree }] : []),
+  ...(model.upstream.firmwareDownload ? [{ title: 'Where to get its firmware', url: model.upstream.firmwareDownload }] : []),
+  ...(model.upstream.idsCollected ? [{ title: 'Hardware IDs as sent in', url: model.upstream.idsCollected }] : []),
+  ...model.upstream.acpiUrls.map((url) => ({ title: 'ACPI dump', url })),
+  ...model.sources.map((url) => ({ title: new URL(url).hostname.replace(/^www\./, ''), url })),
+];
 ---
 
-<ModelLayout model={model} subtitle={subtitle}>
-    {model.notes && <p class="mt-4 max-w-3xl">{model.notes}</p>}
-
-    <section class="mt-8 grid gap-4 md:grid-cols-2">
-      <div class={CARD}>
-        <h2 class="text-sm font-semibold text-zinc-100">Booting with Omarchy</h2>
-        <dl class="mt-3 grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 text-sm">
-          {pieces.map((p) => (
-            <>
-              <dt class="text-zinc-400">{p.name}</dt>
-              <dd>{p.cell.href ? <a href={p.cell.href} class={`${PILL} ${TONE[p.cell.tone]} hover:brightness-125`} data-tip={p.cell.title}>{p.cell.label}</a> : <span class={`${PILL} ${TONE[p.cell.tone]}`} data-tip={p.cell.title}>{p.cell.label}</span>}</dd>
-            </>
-          ))}
-        </dl>
-        {shippedIn && <p class="mt-4 text-xs text-zinc-450">{shippedIn} A first version can be in stable while later fixes are still on edge only.</p>}
-        {google && <p class="mt-4 text-xs text-zinc-450">{model.boot === 'android' ? 'A Googlebook starts through an Android-style bootloader' : "A Chromebook starts through ChromeOS's bootloader"}, not through UEFI. Omarchy's install image doesn't start on it, so it needs no ACPI tables or hardware IDs, and getting past the bootloader comes first.</p>}
-      </div>
-      <div class={CARD}>
-        <h2 class="text-sm font-semibold text-zinc-100">Upstream, for every distro</h2>
-        <dl class="mt-3 grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 text-sm">
-          {upstream.map((p) => (
-            <>
-              <dt class="text-zinc-400">{p.name}</dt>
-              <dd>{p.cell.href ? <a href={p.cell.href} class={`${PILL} ${TONE[p.cell.tone]} hover:brightness-125`} data-tip={p.cell.title}>{p.cell.label}</a> : <span class={`${PILL} ${TONE[p.cell.tone]}`} data-tip={p.cell.title}>{p.cell.label}</span>}</dd>
-            </>
-          ))}
-        </dl>
-        <p class="mt-4 text-xs text-zinc-450">{cover.known} of {cover.total} checks are written up for this model on Omarchy, {cover.works} of them working.</p>
-      </div>
-    </section>
-
-    {model.reports.length > 0 && (
-      <section class="mt-8">
-        <h2 class="text-lg font-semibold text-zinc-100">Reports</h2>
-        <ul class="mt-3 space-y-3">
-          {model.reports.map((report) => (
-            <li class={CARD}>
-              <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-450">
-                <span class={`${PILL} ${TONE[REPORT_TONE[report.state as keyof typeof REPORT_TONE] ?? 'muted']}`}>{report.state === 'works' ? 'Works' : report.state === 'workaround' ? 'Workaround' : 'Problems'}</span>
-                {report.distro && <span class={`${PILL} ${TONE.muted}`}>{report.distro}</span>}
-                {report.variant && <span>{report.variant}</span>}
-                {report.checked && <span>{report.checked}</span>}
-                {report.from === 'hw-test' && <span>from hw-test</span>}
-                {report.from === 'findings' && <span>from its checks</span>}
-              </div>
-              <p class="mt-2 text-sm">{report.note}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
-
-    <section class="mt-10">
-      <div class="flex flex-wrap items-end justify-between gap-3">
-        <h2 class="text-lg font-semibold text-zinc-100">What works</h2>
-        <p class="text-xs text-zinc-450">Click a check to see what it means, how it's checked and every result.</p>
-      </div>
-      <div class="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-zinc-400">
-        <p><span class="text-zinc-200">Notes</span> are what people reported on Omarchy, each checked against its source. They can be old.</p>
-        <p><span class="text-zinc-200">Tested</span> is what <code class="rounded bg-zinc-800 px-1 py-0.5 text-xs">hw-test</code> found on people's machines, with the date.</p>
-      </div>
-      <div class="mt-4">
-        <CheckTable client:load model={model.id} groups={GROUPS} rows={rows} />
-      </div>
-    </section>
-
-    <section class="mt-10 rounded-xl bg-[#9ece6a]/10 p-5 ring-1 ring-[#9ece6a]/40">
-      <h2 class="text-base font-semibold text-[#9ece6a]">Own one? Test it</h2>
-      {google ? (
-        <p class="mt-2 text-sm text-zinc-300">Omarchy's install image doesn't start on Chromebooks and Googlebooks, so there is no installer for this one yet. {model.discussion ? <><a class={LINK} href={model.discussion}>The owner guide</a> says how to help it get there.</> : <><a class={LINK} href="/docs/help">How to help it get there</a>.</>} Once Omarchy runs on it by other means, the test below works as on any other machine.</p>
-      ) : (
-        <p class="mt-2 text-sm text-zinc-300">{edgeStarts(model) ? "Omarchy's edge image starts this model by itself." : "Omarchy's install image can't start this model by itself yet."} <a class={LINK} href={edgeStarts(model) ? '/docs/install' : '/docs/help'}>{edgeStarts(model) ? 'How to install it' : 'How to help it get there'}</a>.</p>
-      )}
-      <p class="mt-2 text-sm text-zinc-300">On Omarchy, Ubuntu, Fedora, NixOS, Debian, or Arch, install the hardware test once and run it. It measures what it can by itself (graphics, Wi-Fi and Bluetooth, sound, video decoding, temperatures), tests the rest with you, shows the results and puts them on this page tagged with your distro unless you say no. No serial numbers, addresses or names are sent, and a picture or recording it makes never leaves the computer.</p>
-      <pre class={CODE}><code>curl -fsSL https://arewearmyet.com/install.sh | sh
-hw-test</code></pre>
-      <p class="mt-3 text-sm text-zinc-300">Something doesn't work? <code class="rounded bg-zinc-800 px-1 py-0.5 text-xs">hw-test fix</code> hands it to your AI agent, with what was measured, where to look and where a fix goes. Any agent can also start from <a class={LINK} href="/docs/agents">arewearmyet.com/agents</a>.</p>
-    </section>
-
-    <section class="mt-10 grid gap-6 md:grid-cols-2 [&>div]:min-w-0 [&_code]:break-all">
-      {extra.details && (
-        <div class="md:col-span-2">
-          <h2 class="text-lg font-semibold text-zinc-100">Notes</h2>
-          {extra.details.split(/\n\n+/).map((paragraph) => <p class="mt-2 max-w-3xl">{paragraph}</p>)}
-        </div>
-      )}
-      {trees.length > 0 && (
-        <div>
-          <h2 class="text-base font-semibold text-zinc-100">Device trees</h2>
-          <ul class="mt-2 space-y-1 text-sm">
-            {trees.map((v) => (
-              <li><code class="text-zinc-300">{v.deviceTree.file}</code>{v.chip && <span class="text-zinc-450"> · {v.chip}</span>}<span class="text-zinc-450"> · {v.compatible}</span></li>
-            ))}
-          </ul>
-          {model.upstream.devicetreePosted && <p class="mt-2 text-sm"><a class={LINK} href={model.upstream.devicetreePosted}>Posted to the kernel list</a></p>}
-          {model.upstream.devicetreeOutOfTree && <p class="mt-1 text-sm"><a class={LINK} href={model.upstream.devicetreeOutOfTree}>Out-of-tree source</a></p>}
-        </div>
-      )}
-      {firmware.length > 0 && (
-        <div>
-          <h2 class="text-base font-semibold text-zinc-100">Firmware its tree loads</h2>
-          <ul class="mt-2 space-y-0.5 text-xs">
-            {firmware.map((file) => <li><code class="text-zinc-300">{file}</code></li>)}
-          </ul>
-          {model.upstream.firmwareDownload && <p class="mt-2 text-sm"><a class={LINK} href={model.upstream.firmwareDownload}>Where to get it</a></p>}
-        </div>
-      )}
-      {(links.length > 0 || sources.length > 0 || model.upstream.acpiUrls.length > 0) && (
-        <div class="md:col-span-2">
-          <h2 class="text-base font-semibold text-zinc-100">Links</h2>
-          <ul class="mt-2 space-y-1 text-sm">
-            {links.map((link) => <li><a class={LINK} href={link.url}>{link.title}</a></li>)}
-            {model.upstream.idsCollected && <li><a class={LINK} href={model.upstream.idsCollected}>Hardware IDs as sent in</a></li>}
-            {model.upstream.acpiUrls.map((url) => <li><a class={LINK} href={url}>ACPI dump</a></li>)}
-            {sources.map((url) => <li><a class={LINK} href={url}>{new URL(url).hostname.replace(/^www\./, '')}</a></li>)}
-          </ul>
-        </div>
-      )}
-    </section>
-
-    <p class="mt-10 text-xs text-zinc-450">
-      Machine-readable: <a class={LINK} href={`/api/models/${model.id}`}>/api/models/{model.id}</a>. Something wrong or missing? <a class={LINK} href={`${REPO}/edit/main/data/findings.yaml`}>Edit the findings</a> or {model.discussion ? <a class={LINK} href={model.discussion}>join the discussion</a> : <a class={LINK} href={`${REPO}/discussions/new?category=models`}>start a discussion</a>}.
-    </p>
+<ModelLayout model={model} subtitle={subtitle} pieces={pieces} about={about} links={links}>
+  {(trees.length > 0 || firmware.length > 0) && (
+    <details class="mt-4 text-sm">
+      <summary class={`cursor-pointer ${LINK}`}>Its device tree and firmware files</summary>
+      <ul class="mt-2 space-y-1 [overflow-wrap:anywhere]">
+        {trees.map((v) => <li><code class="text-zinc-300">{v.deviceTree.file}</code><span class="text-zinc-450">{v.chip && ` · ${v.chip}`} · {v.compatible}</span></li>)}
+        {firmware.map((file) => <li><code class="text-zinc-300">{file}</code></li>)}
+      </ul>
+    </details>
+  )}
 </ModelLayout>

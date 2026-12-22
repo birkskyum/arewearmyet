@@ -613,7 +613,7 @@ for (const [id, entry] of Object.entries<{ checks?: Record<string, { state: stri
 // The day each model's page last had something new on it, for the sitemap
 const LASTMOD = 'src/data/lastmod.json';
 const dated: Dated = existsSync(LASTMOD) ? JSON.parse(readFileSync(LASTMOD, 'utf8')) : {};
-const pageContents = Object.fromEntries([...rows, ...nvidia.map((model) => ({ ...model, kernel: nvidiaKernel }))].map((row) => [row.id, [row, findings.models?.[row.id] ?? null]]));
+const pageContents = Object.fromEntries([...rows, ...nvidia.map((model) => ({ ...model, kernel: nvidiaKernel }))].map((row) => [row.id, [row, findings.models?.[row.id] ?? null, owners[row.id] ?? null]]));
 writeFileSync(LASTMOD, JSON.stringify(lastChanged(dated, pageContents, new Date().toISOString().slice(0, 10)), null, 2) + '\n');
 // Which models each hardware ID (CHID) belongs to, from every ID file the board knows, which are systemd's, Ubuntu's
 // stubble and the ones Omarchy carries. A machine's own hardware IDs then name its model exactly, the way a

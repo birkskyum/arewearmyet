@@ -1,8 +1,9 @@
 // What a model page says in a search result, which is whether the model boots, then what works on it and what
 // doesn't, in the order people ask about.
-import { GENERATION, bootableCell, googlebookOmarchyCell, nvidiaOmarchyCell, type Model, type NvidiaModel } from './labels';
-import { modelChecks, saysHowItDoes, type CheckState } from './checks';
-import { modelName } from './model-pages';
+import { GENERATION, bootableCell, edgeStarts, googlebookOmarchyCell, nvidiaOmarchyCell, type Cell, type Model, type NvidiaModel } from './labels';
+import { standings, tally } from './known';
+import { modelName, modelPages } from './model-pages';
+import { dateText } from './results';
 
 /** Search engines cut a description off at about this many characters. */
 export const ROOM = 160;
@@ -13,6 +14,7 @@ const BOOTS: Record<string, string> = {
   works: `boots Linux by hand, with files Omarchy doesn't ship yet.`,
   workaround: 'boots Linux with Omarchy after a workaround.',
   problems: `doesn't reach the Omarchy desktop yet.`,
+  installer: `runs Linux with Omarchy, but the installer doesn't work on it yet.`,
   pr: 'boots Linux with Omarchy once open pull requests are merged.',
   carry: `can boot Linux, but Omarchy doesn't carry its files yet.`,
   'needs-ids': `doesn't boot Omarchy by itself yet. Its hardware IDs are missing.`,
@@ -27,14 +29,25 @@ const PARTS: [check: string, word: string, plural?: true][] = [
   ['bluetooth', 'Bluetooth'], ['microphones', 'microphones', true], ['video-decode', 'video decoding'], ['keyboard', 'keyboard'], ['touchpad', 'touchpad'], ['usb', 'USB ports', true],
 ];
 
-const isNvidia = (model: Model | NvidiaModel): model is NvidiaModel => model.generation === 'n1x' || model.generation === 'gb10';
+export const isNvidia = (model: Model | NvidiaModel): model is NvidiaModel => model.generation === 'n1x' || model.generation === 'gb10';
+
+/** The cell that says whether a model boots, whichever group it is in. */
+export const bootCell = (model: Model | NvidiaModel): Cell => (isNvidia(model) ? nvidiaOmarchyCell(model) : model.boot === 'uefi' ? bootableCell(model) : googlebookOmarchyCell(model));
+
+type Report = { state: string; note: string; checked?: string; from?: string; distro?: string; variant?: string };
+const reportsOf = (model: Model | NvidiaModel): Report[] => (isNvidia(model) ? [] : model.reports);
+/** A report made from a computer's checks (scripts/starts.ts), so of one that has Omarchy running. */
+const fromChecks = (report: Report) => report.from === 'hw-test' || report.from === 'findings';
+
+/** Whether a model boots, as a key. Where the checks of a running computer say the installer failed, it is the installer that is the problem. */
+function bootKey(model: Model | NvidiaModel): string {
+  const { key } = bootCell(model);
+  return key === 'problems' && reportsOf(model).filter((report) => report.state === 'problems').every(fromChecks) && !isNvidia(model) ? 'installer' : key;
+}
 
 function starts(model: Model | NvidiaModel): string {
-  if (isNvidia(model)) {
-    const { key } = nvidiaOmarchyCell(model);
-    return key === 'untested' ? `hasn't been tried with Omarchy yet.` : BOOTS[key];
-  }
-  return BOOTS[(model.boot === 'uefi' ? bootableCell(model) : googlebookOmarchyCell(model)).key];
+  const key = bootKey(model);
+  return isNvidia(model) && key === 'untested' ? `hasn't been tried with Omarchy yet.` : BOOTS[key];
 }
 
 type Part = { word: string; plural?: true };
@@ -53,9 +66,9 @@ export function describe(model: Model | NvidiaModel): string {
   const chip = name.includes('(') ? '' : ` (${GENERATION[model.generation]})`;
   const opening = `${name}${chip} ${starts(model)}`;
 
-  // Only what was seen on this model under Omarchy. What holds for its chip family is on the page
-  const found = new Map(modelChecks(model).filter((row) => row.from === 'model' && saysHowItDoes(row.finding!)).map((row) => [row.id, row.finding!.state]));
-  const having = (state: CheckState): Part[] => PARTS.filter(([check]) => found.get(check) === state).map(([, word, plural]) => ({ word, plural }));
+  // Only what was seen on this model under Omarchy, as its page says it
+  const found = standings(model);
+  const having = (state: string): Part[] => PARTS.filter(([check]) => found.get(check)?.state === state).map(([, word, plural]) => ({ word, plural }));
   const [works, partly, broken] = [having('works'), having('partial'), having('broken')];
 
   // As many parts as there is room for. What doesn't work is never dropped without being counted
@@ -77,4 +90,74 @@ export function pageTitle(model: Model | NvidiaModel): string {
   const short = `${modelName(model)} – Linux Support`;
   const full = `${short} & Hardware Compatibility`;
   return full.length <= 60 ? full : short;
+}
+
+const HEADS: Record<string, string> = {
+  boots: 'Boots Linux with Omarchy',
+  should: 'Should boot, nobody has confirmed it',
+  works: 'Boots Linux by hand',
+  workaround: 'Boots with a workaround',
+  problems: `Doesn't reach the desktop yet`,
+  installer: `Runs Omarchy, but the installer doesn't work`,
+  pr: 'Boots once pull requests are merged',
+  carry: `Omarchy doesn't carry its files yet`,
+  'needs-ids': 'Needs its hardware IDs',
+  'needs-deviceTree': 'Needs a device tree',
+  untested: 'Nobody has tried Omarchy on it',
+  notyet: `Doesn't boot yet`,
+};
+// Said in place of the cell's own explanation, which is longer and the same on every such model
+const SHORT: Record<string, string> = {
+  boots: 'The install image starts it by itself.',
+  should: 'Omarchy ships its device tree and hardware IDs, so the install image should start it by itself.',
+  works: 'An owner booted into Omarchy on it.',
+  workaround: 'An owner reached the Omarchy desktop, and it took a workaround.',
+  installer: 'An owner has Omarchy running on it, and the install image failed there.',
+};
+
+/** The box at the top of a model's page. It says whether the model boots, how much of it was tested, and what to do next. */
+export function verdict(model: Model | NvidiaModel) {
+  const cell = bootCell(model);
+  const key = bootKey(model);
+  const nvidia = isNvidia(model);
+  const google = !nvidia && model.boot !== 'uefi';
+  const installs = nvidia ? key !== 'untested' : !google && edgeStarts(model);
+  // A Chromebook's bootloader is another one than a Googlebook's, which the cell's explanation is about
+  const chromebook = !nvidia && model.boot === 'depthcharge' && key === 'notyet';
+  const text = chromebook ? `Nothing starts on it yet. It needs a Linux image for ChromeOS's bootloader.` : (!(nvidia && key === 'should') && SHORT[key]) || cell.meaning;
+
+  // What owners wrote about getting it to start. What was made from a computer's checks says less, so it is shown
+  // only where nobody wrote anything, and not where all it says is that the model works
+  const written = reportsOf(model).filter((report) => !fromChecks(report));
+  const made = reportsOf(model).filter((report) => fromChecks(report) && report.state !== 'works');
+  const reports = (written.length ? written : made).map((report) => ({ about: [report.distro, report.variant, report.checked && dateText(report.checked)].filter(Boolean).join(', '), note: report.note }));
+
+  const { works, trouble, machines, newest } = tally(model);
+  const tested = !machines
+    ? works + trouble || written.length || key !== 'should' || nvidia ? '' : 'Nobody has tested it on Omarchy yet.'
+    : newest
+      ? `${machines === 1 ? 'One computer has' : `${machines} computers have`} been tested with hw-test, most recently on ${dateText(newest.created)}${newest.kernel ? ` with kernel ${newest.kernel.replace(/-omarchy$/, '')}` : ''}.`
+      : `${machines === 1 ? 'One computer has' : `${machines} computers have`} been tested with hw-test on another distro, which says little about Omarchy.`;
+  const doing = `${works} ${works === 1 ? 'part works' : 'parts work'}`;
+  const parts = works && trouble ? `${doing}, and ${trouble} ${trouble === 1 ? `doesn't` : `don't`} fully.` : works ? `${doing}.` : trouble ? `${trouble} ${trouble === 1 ? `part doesn't` : `parts don't`} fully work.` : '';
+
+  const guide = !nvidia && model.discussion ? model.discussion : '/docs/help/';
+  const actions = key === 'installer' || key === 'problems'
+    ? [{ label: 'Help it get there', href: guide }, { label: 'Test yours', href: '/docs/hw-test/' }]
+    : installs
+    ? [{ label: 'Install it', href: '/docs/install/' }, { label: machines ? 'Test yours' : 'Be the first to test it', href: '/docs/hw-test/' }]
+    : [{ label: 'Help it get there', href: guide }];
+  return { head: HEADS[key], tone: cell.tone, text, tested: [tested, parts].filter(Boolean).join(' '), reports, actions };
+}
+
+/** Tested models a model nobody has tested is closest to, by the same maker where there are any, on the same chip. */
+export function related(model: Model | NvidiaModel) {
+  const { works, trouble } = tally(model);
+  if (works + trouble) return null;
+  const tested = modelPages.filter((other) => other.id !== model.id && other.generation === model.generation && (isNvidia(other) || other.boot === 'uefi') && tally(other).works)
+    .map((other) => ({ id: other.id, name: modelName(other), vendor: other.vendor, ...tally(other) }))
+    .sort((a, b) => b.machines - a.machines || b.works - a.works || a.name.localeCompare(b.name, 'en'));
+  const own = tested.filter((other) => other.vendor === model.vendor);
+  const list = (own.length ? own : tested).slice(0, 3);
+  return list.length ? { title: `Tested ${own.length ? `${model.vendor} ` : ''}models with the same chip`, list } : null;
 }

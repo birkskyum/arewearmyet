@@ -2,8 +2,9 @@
 // model. A part's colour is its state and its fill is the evidence. Solid means seen on Omarchy,
 // by hw-test or an owner. Nothing else counts, neither what another distro's users saw nor
 // what was found on another model of the same chip.
-import owners from '../../data/owners.json';
-import { countsAsStatus, modelChecks, type CheckState, type Subject } from './checks';
+import { modelChecks, type CheckState, type Subject } from './checks';
+import { ownersOf, ownFinding } from './known';
+import { overall, resultsHere, standing } from './results';
 import type { Tone } from './tones';
 
 export type Part = { id: string; title: string; question: string; checks: string[] };
@@ -25,50 +26,25 @@ export const PARTS: Part[] = [
 
 type Level = 'omarchy' | 'elsewhere';
 type Seen = { check: string; title: string; state: Exclude<CheckState, 'untested'>; level: Level; how: string };
-type Latest = { state: string; kernel: string | null; os?: string | null; needs?: { text: string } };
-type OwnerCheck = { machines: number; states: Record<string, number>; latest?: Latest[] };
-// A result is from Omarchy when its run says so, or, for results kept before runs said, when the kernel is Omarchy's
-const onOmarchy = (result: Latest) => (result.os ? /^omarchy/i.test(result.os) : /-omarchy/.test(result.kernel ?? ''));
-const OWNERS = (owners as { models: Record<string, { checks: Record<string, OwnerCheck> }> }).models;
-
-const overall = (states: string[]): 'works' | 'partial' | 'broken' => (states.every((s) => s === 'works') ? 'works' : states.every((s) => s === 'broken') ? 'broken' : 'partial');
-
 /** What is known about each check of a model, from the strongest evidence there is for it. */
 // A machine as the roll-up needs it. `bootable` is the channel whose image starts a Snapdragon PC
 type Machine = Subject & { bootable?: string };
 
 function seen(model: Machine): Map<string, Seen> {
   const out = new Map<string, Seen>();
-  const measured = OWNERS[model.id]?.checks ?? {};
-  const boots = ['stable', 'rc', 'edge'].includes(model.bootable ?? '');
+  const checks = ownersOf(model.id)?.checks ?? {};
   for (const row of modelChecks(model)) {
-    const title = row.title;
-    // Owners' results come from hw-test, on Omarchy and now and then on another distro. Only those from
-    // Omarchy say how the part does there. The others are a hint, like any finding from elsewhere
-    const latest = (measured[row.id]?.latest ?? []).filter((r) => r.state !== 'untested');
-    const here = latest.filter(onOmarchy);
-    if (here.length) {
-      // A part that works because of a change made on that computer doesn't work on Omarchy as it
-      // ships, so it counts as partly there
-      const changed = here.some((r) => r.needs && r.state === 'works');
-      const states = here.map((r) => (r.needs && r.state === 'works' ? 'partial' : r.state));
-      const state = states.every((s) => s === 'absent') ? 'absent' : overall(states.filter((s) => s !== 'absent'));
+    const finding = ownFinding(row);
+    const known = standing(finding, checks[row.id]);
+    if (!known) continue;
+    let how: string;
+    if (known.from === 'tests') {
+      const here = resultsHere(checks[row.id]);
       // The kernel says how current the result is, as a fault seen on an older kernel may be fixed since
       const kernel = here[0].kernel ? `, on ${here[0].kernel.replace(/-omarchy$/, '')}` : '';
-      out.set(row.id, { check: row.id, title, state, level: 'omarchy', how: (here.length === 1 ? `an owner's test` : `${here.length} owners' tests`) + kernel + (changed ? ', with a change made on the computer' : '') });
-      continue;
-    }
-    const finding = row.finding;
-    if (!finding || finding.state === 'untested') continue;
-    // What was found on one machine of a chip family is no result for another. The tests have
-    // already shown a part working on one model and not on its sibling. So only the model's own
-    // findings and tests count here. The family's note still shows on the model's page
-    if (row.from === 'family') continue;
-    if (countsAsStatus(finding)) {
-      out.set(row.id, { check: row.id, title, state: finding.state, level: 'omarchy', how: finding.basis === 'maker-spec' ? `the maker's description` : 'reported on Omarchy' + (finding.version ? `, on ${finding.version}` : '') });
-    }
-    // What another distro's users or a device tree's author reported is a lead for whoever
-    // fixes the part, shown in the check's details on the model's page. It is no status here
+      how = (here.length === 1 ? `an owner's test` : `${here.length} owners' tests`) + kernel + (here.some((r) => r.needs && r.state === 'works') ? ', with a change made on the computer' : '');
+    } else how = finding!.basis === 'maker-spec' ? `the maker's description` : 'reported on Omarchy' + (finding!.version ? `, on ${finding!.version}` : '');
+    out.set(row.id, { check: row.id, title: row.title, state: known.state, level: 'omarchy', how });
   }
   return out;
 }

@@ -33,6 +33,8 @@ const findings = parse(findingsRaw) as FindingsFile;
 
 export const GROUPS = checksFile.groups;
 export const CHECKS = checksFile.checks;
+/** What was seen across a chip family, which says nothing certain about one model of it. */
+export const FAMILIES = findings.families ?? {};
 
 // Generations whose family findings count for a model. The older Windows on Arm chips have none yet
 const FAMILY: Record<string, string> = { x1: 'x1', x2: 'x2' };
