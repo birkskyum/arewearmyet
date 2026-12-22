@@ -653,6 +653,8 @@ test('redirects /add-model to Models Discussions with allowlisted form params', 
 test("matches the installer's hardware reports without a model name or device tree", async () => {
   // Each report has a list of IDs in decreasing specificity. The last IDs often match other models.
   const examples = {
+    'samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7': 'samsung-galaxy-book4-edge-15',
+    'microsoft-corporation/surface-pro-13in-12th-ed-snapdragon/60d9e07d': 'microsoft-surface-pro-12th-edition',
     'asus/vivobook-s16-s3607na/0bbe273e': 'asus-vivobook-s16-s3607na',
     'microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon/191a6471': 'microsoft-surface-pro-12th-edition',
     'dell-inc/inspiron-14-5441/a1c78b83': 'dell-inspiron-14-5441',
@@ -665,6 +667,7 @@ test("matches the installer's hardware reports without a model name or device tr
     'microsoft-corporation/surface-pro-13in-12th-ed-snapdragon/18e69f34': 'microsoft-surface-pro-12th-edition',
     'hp/hp-omnibook-ultra-laptop-14-kg0xxx/37bd9560': 'hp-omnibook-ultra-14-kg0',
     'asus/zenbook-a14-ux3407na/32666605': 'asus-zenbook-a14-ux3407na',
+    'asustek-computer-inc/asus-vivobook-s-15-s5507qa-s5507qad/facf4b5e': 'asus-vivobook-s15-s5507',
   };
   for (const [dir, expected] of Object.entries(examples)) {
     const report = JSON.parse(readFileSync(`reports/${dir}/report.json`, 'utf8'));

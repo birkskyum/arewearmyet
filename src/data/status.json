@@ -3872,7 +3872,7 @@
     "firmware": 72,
     "googlebooks": 2,
     "chromebooks": 10,
-    "acpi": 52,
+    "acpi": 53,
     "acpiWanted": 3,
     "machine": {
       "team": 8,
@@ -7191,7 +7191,8 @@
         "acpiUrls": [
           "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-vivobook-s-15",
           "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-vivobook-s15-q5507",
-          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-vivobook-s15-s5507"
+          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/asus-vivobook-s15-s5507",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/93"
         ]
       },
       "variants": [
@@ -9103,7 +9104,8 @@
         "acpiUrls": [
           "https://github.com/aarch64-laptops/build/tree/HEAD/misc/dell-inspiron-14-5441-x1p-42-100",
           "https://github.com/aarch64-laptops/build/tree/HEAD/misc/dell-inspron-14-5441-x1p-64-100",
-          "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/dell-inc/inspiron-14-5441"
+          "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/dell-inc/inspiron-14-5441",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/83"
         ]
       },
       "variants": [
@@ -15967,7 +15969,8 @@
         "acpiUrls": [
           "https://github.com/aarch64-laptops/build/tree/HEAD/misc/microsoft-surface-pro-11",
           "https://github.com/linux-surface/acpidumps/tree/HEAD/surface_pro_11_qcom",
-          "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/microsoft-corporation/microsoft-surface-pro-11th-edition"
+          "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/microsoft-corporation/microsoft-surface-pro-11th-edition",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/79"
         ]
       },
       "variants": [
@@ -16710,6 +16713,8 @@
         "acpi": "collected",
         "acpiUrls": [
           "https://github.com/turbineBMW/omarchy-hardware-reports/pull/95",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/89",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/69",
           "https://github.com/turbineBMW/omarchy-hardware-reports/pull/87",
           "https://github.com/birkskyum/arewearmyet/tree/main/acpi/firmware/microsoft-surface-pro-12th-edition"
         ]
@@ -17360,8 +17365,10 @@
         "firmwareUpstream": "missing",
         "firmwareUpstreamMissing": [],
         "firmwareFolders": [],
-        "acpi": "missing",
-        "acpiUrls": []
+        "acpi": "collected",
+        "acpiUrls": [
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/90"
+        ]
       },
       "variants": [
         {
@@ -21420,9 +21427,7 @@
       "hp-omnibook-x-14-kr1xxx",
       "lenovo-thinkcentre-neo-50q-qc",
       "samsung-galaxy-book4-edge-16-np960xmb",
-      "samsung-galaxy-book6-edge-16",
-      "hardware-reports/asustek-computer-inc/asus-vivobook-s-15-s5507qa-s5507qad",
-      "hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7"
+      "samsung-galaxy-book6-edge-16"
     ]
   }
 }
