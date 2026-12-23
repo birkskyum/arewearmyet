@@ -9,7 +9,7 @@ values and can differ from a running machine where the firmware fills fields in 
 dumps published here first. Each folder's SOURCE.md says where its tables came from. The SoC serial number (SOSN)
 is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. Disassemble a table with `iasl -d`.
 
-99 of 118 models have at least one dump.
+100 of 118 models have at least one dump.
 
 | Model | Dumps |
 | --- | --- |
@@ -22,7 +22,7 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 | ASUS V400 AiO (VM441QA) | [firmware/asus-v400-aio-vm441qa](firmware/asus-v400-aio-vm441qa) |
 | ASUS V400 AiO (VM471QA) | [firmware/asus-v400-aio-vm471qa](firmware/asus-v400-aio-vm471qa) |
 | ASUS Vivobook 14 | [hardware-reports/asustek-computer-inc/asus-vivobook-14-x1407qa-x1407qa](../reports/asustek-computer-inc/asus-vivobook-14-x1407qa-x1407qa), [firmware/asus-vivobook-14-x1407qa](firmware/asus-vivobook-14-x1407qa) |
-| ASUS Vivobook S 15 | [asus-vivobook-s-15](aarch64-laptops/asus-vivobook-s-15), [asus-vivobook-s15-q5507](aarch64-laptops/asus-vivobook-s15-q5507), [asus-vivobook-s15-s5507](aarch64-laptops/asus-vivobook-s15-s5507) |
+| ASUS Vivobook S 15 | [asus-vivobook-s-15](aarch64-laptops/asus-vivobook-s-15), [asus-vivobook-s15-q5507](aarch64-laptops/asus-vivobook-s15-q5507), [asus-vivobook-s15-s5507](aarch64-laptops/asus-vivobook-s15-s5507), [hardware-reports/asustek-computer-inc/asus-vivobook-s-15-s5507qa-s5507qad](../reports/asustek-computer-inc/asus-vivobook-s-15-s5507qa-s5507qad) |
 | ASUS Vivobook S14 (S3407QA) | [arewearmyet/asus-vivobook-s14-s3407qa](asus-vivobook-s14-s3407qa), [hardware-reports/asustek-computer-inc/asus-vivobook-s-14-s3407qa-s3407qa](../reports/asustek-computer-inc/asus-vivobook-s-14-s3407qa-s3407qa) |
 | ASUS Vivobook S14 (S5408QA) | [firmware/asus-vivobook-s14-s5408qa](firmware/asus-vivobook-s14-s5408qa) |
 | ASUS Vivobook S14 Flip | [firmware/asus-vivobook-s14-flip-tp5408qa](firmware/asus-vivobook-s14-flip-tp5408qa) |
@@ -83,6 +83,7 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 | Microsoft Surface Pro 12-inch (2nd Edition) | [firmware/microsoft-surface-pro-12in-2nd-edition](firmware/microsoft-surface-pro-12in-2nd-edition) |
 | Microsoft Surface Pro 12th Edition | [hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon](../reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon), [hardware-reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon](../reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon), [firmware/microsoft-surface-pro-12th-edition](firmware/microsoft-surface-pro-12th-edition) |
 | Qualcomm Snapdragon Dev Kit for Windows | [qualcomm-snapdragon-dev-kit](aarch64-laptops/qualcomm-snapdragon-dev-kit) |
+| Samsung Galaxy Book4 Edge 15 | [hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7](../reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7) |
 | Samsung Galaxy Book4 Edge 16 | [hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/a220b319](../reports/samsung-electronics-co-ltd/galaxy-book4-edge/a220b319) |
 | Samsung Galaxy Book4 Edge 14 | [samsung-galaxybook4-edge](aarch64-laptops/samsung-galaxybook4-edge) |
 | Samsung Galaxy Book6 Edge 16 | [hardware-reports/samsung/galaxy-book6-edge-palf](../reports/samsung/galaxy-book6-edge-palf) |
@@ -130,7 +131,6 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 - Lenovo V15 G7 Q7X
 - Lenovo ThinkPad T14s Gen 7
 - Microsoft Surface Laptop 13-inch
-- Samsung Galaxy Book4 Edge 15
 - Samsung Galaxy Book5 Edge 5G
 - Samsung Galaxy Book6 Edge 5G
 - HYRICAN Study Pad One
@@ -153,5 +153,3 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 - [lenovo-thinkcentre-neo-50q-qc](aarch64-laptops/lenovo-thinkcentre-neo-50q-qc)
 - [samsung-galaxy-book4-edge-16-np960xmb](aarch64-laptops/samsung-galaxy-book4-edge-16-np960xmb)
 - [samsung-galaxy-book6-edge-16](aarch64-laptops/samsung-galaxy-book6-edge-16)
-- [hardware-reports/asustek-computer-inc/asus-vivobook-s-15-s5507qa-s5507qad](../reports/asustek-computer-inc/asus-vivobook-s-15-s5507qa-s5507qad)
-- [hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7](../reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7)
