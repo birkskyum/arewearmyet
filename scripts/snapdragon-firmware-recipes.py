@@ -276,6 +276,8 @@ def contents(dests):
         parts.append("modem")
     if any(b.startswith("qcslpi") for b in base):
         parts.append("sensor DSP")
+    if any(b.startswith("usb4-router-") for b in base):
+        parts.append("USB4 router")
     if "board.bin" in base:
         parts.append("Wi-Fi board")
     return human_list(parts)
@@ -294,13 +296,16 @@ def readme(name, who, paths, what, makers, chosen, wanted, provided):
     by = human_list(makers)
     wu = all(windows_update(packages[p]) for p in chosen)
     origin = f"the driver bundle {by} publishes for it on Windows Update" if wu else f"{by}'s own Windows driver download"
+    subject = "The audio DSP firmware" if "USB4 router" in what else "The firmware"
     L = [f"# {name}", "",
          f"{what[0].upper() + what[1:]} firmware for the {who}, from {origin}.", "",
-         f"The firmware only runs if {by} signed it for this board, so linux-firmware cannot carry it until {by} "
+         f"{subject} only runs if {by} signed it for this board, so linux-firmware cannot carry it until {by} "
          "submits it. The package holds no firmware itself. Its recipe downloads the driver "
          + ("cabinets below" if len(chosen) > 1 else "package below") + " when the "
          "package is built, unpacks " + ("them" if len(chosen) > 1 else "it") + " without running anything, checks every file against the SHA-256 it was matched to "
          "and installs it under the name the device tree asks for, compressed with xz.", ""]
+    if any("!bytes@" in w["src"][1] for w in wanted):
+        L += ["A source ending in `!bytes@N+L` means L bytes starting at byte offset N in the unpacked file.", ""]
     if any(windows_update(packages[p]) for p in chosen):
         L += ["Windows Update hands out short-lived links only, so a `wu://` source names the update ID, revision and "
               f"SHA-1 of a file, and [wudrivers]({WUDRIVERS_URL}) fetches a fresh link for it when the package builds. "
@@ -409,8 +414,9 @@ def recipe(name, who, paths):
     shipped_in = ("in the driver bundle it publishes for the machine on Windows Update, whose cabinets this recipe fetches "
                   "with wudrivers and unpacks without running anything" if all(windows_update(packages[p]) for p in chosen)
                   else "in its Windows driver download, which this recipe unpacks without running")
+    subject = "The audio DSP firmware" if "USB4 router" in what else "The firmware"
     L += comment(
-        f"{what[0].upper() + what[1:]} firmware for the {who}. The firmware only runs if it is signed for this "
+        f"{what[0].upper() + what[1:]} firmware for the {who}. {subject} only runs if it is signed for this "
         f"board by {human_list(makers)}, so linux-firmware cannot carry it until the OEM submits it. The OEM ships it "
         f"{shipped_in}. Each file is checked against the "
         "SHA-256 it was matched to and installed under the name the device tree requests, compressed with xz. The "
@@ -499,7 +505,20 @@ def recipe(name, who, paths):
     L += ["}", "", "package() {", '  local fw="$pkgdir/usr/lib/firmware"']
     for w in sorted(wanted, key=lambda w: w["dest"]):
         p, member = w["src"]
-        L.append(f"  install -Dm644 {q(p + '/' + member.replace('!/', '__x/'))} \"$fw\"/{q(w['dest'])}")
+        # Some firmware is a contiguous range in a driver, with no archive of its own.
+        member, marker, span = member.partition("!bytes@")
+        dest = f'"$fw"/{q(w["dest"])}'
+        src = q(p + "/" + member.replace("!/", "__x/"))
+        if marker:
+            valid("member", member, w["dest"])
+            match = re.fullmatch(r"([0-9]+)\+([1-9][0-9]*)", span)
+            if not match:
+                raise SystemExit(f"{name}: invalid byte range for {w['dest']}")
+            offset, length = match.groups()
+            L.append(f"  install -Dm644 /dev/null {dest}")
+            L.append(f"  dd if={src} of={dest} iflag=skip_bytes,count_bytes skip={offset} count={length} status=none")
+        else:
+            L.append(f"  install -Dm644 {src} {dest}")
     L += ["", "  # The bytes each file was matched to in the OEM's download.", "  (", '    cd "$fw"', "    sha256sum -c --quiet <<'SUMS'"]
     for w in sorted(wanted, key=lambda w: w["dest"]):
         L.append(f"{w['sha256']}  {w['dest']}")
