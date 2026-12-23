@@ -1400,6 +1400,11 @@ folders:
         sha256: "a3a75134e11f2d4eed88288c38f533cc66a3a5f8e13d2317238d79acb9417cd3"
         from:
           - { package: "samsung-basw-a4231a01-1063", member: "Graphics/qcdx8380_ss/qcdxkmsuc8380.mbn" }
+      - name: "qcvss8380.mbn"
+        size: 2310760
+        sha256: "ca1f8f001510279b03311f955e0bdfa46f6453df789203092cb4aa79a6ea4b90"
+        from:
+          - { package: "samsung-basw-a4231a01-1063", member: "Graphics/qcdx8380_ss/qcvss8380.mbn" }
   - path: "qcom/x1e80100/Thundercomm/DEVKIT"
     models: ["qualcomm-snapdragon-dev-kit-for-windows"]
     files:
