@@ -297,7 +297,7 @@ def readme(name, who, paths, what, makers, chosen, wanted, provided):
     L = [f"# {name}", "",
          f"{what[0].upper() + what[1:]} firmware for the {who}, from {origin}.", "",
          f"The firmware only runs if {by} signed it for this board, so linux-firmware cannot carry it until {by} "
-         "submits it. The package holds no firmware itself. Its recipe downloads the driver "
+         "submits it. The recipe holds no firmware itself. It downloads the driver "
          + ("cabinets below" if len(chosen) > 1 else "package below") + " when the "
          "package is built, unpacks " + ("them" if len(chosen) > 1 else "it") + " without running anything, checks every file against the SHA-256 it was matched to "
          "and installs it under the name the device tree asks for, compressed with xz.", ""]
