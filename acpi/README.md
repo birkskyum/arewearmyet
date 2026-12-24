@@ -153,3 +153,4 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 - [lenovo-thinkcentre-neo-50q-qc](aarch64-laptops/lenovo-thinkcentre-neo-50q-qc)
 - [samsung-galaxy-book4-edge-16-np960xmb](aarch64-laptops/samsung-galaxy-book4-edge-16-np960xmb)
 - [samsung-galaxy-book6-edge-16](aarch64-laptops/samsung-galaxy-book6-edge-16)
+- [hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/8c378436](../reports/samsung-electronics-co-ltd/galaxy-book4-edge/8c378436)

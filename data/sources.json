@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-23T05:27:42.937Z",
+  "collected": "2026-12-24T05:27:42.763Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -6365,6 +6365,18 @@
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/unknown/unknown/94bdf4be"
     },
     {
+      "folder": "hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/8c378436",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/97",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "cc135c4cc49e5833d0493ec295f82af32bf08bda",
+      "dir": "reports/samsung-electronics-co-ltd/galaxy-book4-edge/8c378436",
+      "pull": {
+        "number": 97,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
       "folder": "hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon",
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/95",
       "repo": "turbineBMW/omarchy-hardware-reports",
@@ -9214,7 +9226,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-26",
+        "kernel": "7.3.8-29",
         "systemd": "262.3-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -10508,7 +10520,8 @@
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/cdsp_dtbs.elf",
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcadsp8380.mbn",
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qccdsp8380.mbn",
-            "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcdxkmsuc8380.mbn"
+            "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcvss8380.mbn"
           ],
           "xiaomi-book-s-firmware": [
             "qcom/sc8180xp/Xiaomi/book-s/qcadsp8180.mbn",
@@ -10750,6 +10763,7 @@
         ],
         "patch": "linux-omarchy-aarch64/2592-arm64-dts-qcom-Add-hamoa-Samsung-Galaxy-Book4-Edge-d.patch",
         "firmware": [
+          "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcvss8380.mbn",
           "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcdxkmsuc8380.mbn",
           "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcadsp8380.mbn",
           "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/adsp_dtbs.elf",
@@ -13167,13 +13181,13 @@
       }
     ],
     "image": {
-      "version": "2026.12.22.551",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.22.551/omarchy-edge-2026.12.22.551-snapdragon.iso",
+      "version": "2026.12.23.552",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.23.552/omarchy-edge-2026.12.23.552-snapdragon.iso",
       "kernel": "7.3.8-26-omarchy"
     },
     "armImage": {
-      "version": "2026.12.22.551",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.22.551/omarchy-edge-2026.12.22.551-aarch64.iso",
+      "version": "2026.12.23.552",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.23.552/omarchy-edge-2026.12.23.552-aarch64.iso",
       "kernel": "7.3.8-26-omarchy"
     },
     "pulls": [
@@ -13195,7 +13209,7 @@
       },
       {
         "number": 6310,
-        "title": "linux-omarchy-dtbs (7.3-195): support ASUS Vivobook 14 X1407QAB, internal microphones, front camera and panel power-off in sleep",
+        "title": "linux-omarchy-dtbs (7.3-197): support ASUS Vivobook 14 X1407QAB, internal microphones, front camera and panel power-off in sleep",
         "url": "https://github.com/omacom/omarchy-pkgs/pull/6310",
         "draft": false,
         "deviceTrees": [],
