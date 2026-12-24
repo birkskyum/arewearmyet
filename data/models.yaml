@@ -1594,8 +1594,16 @@ models:
     model_numbers: ["MD62636", "MD62637", "MD62695"]
     variants:
       - { model: "S1 Elite", chip: "X1E-78-100", compatible: "medion,sprchrgd14s1" }
+      - { model: "S1", chip: "X1P-42-100", compatible: "medion,purwa-sprchrgd-14-s1" }
     acpi: ["medion-14-s1-elite-sprchrgd", "medion-14-s1-sprchrgd"]
+    devicetree_out_of_tree: "https://github.com/jglathe/linux_ms_dev_kit/blob/b3475fe5c11354680874211e8a07c742362ce1e1/arch/arm64/boot/dts/qcom/x1p42100-medion-sprchrgd-14-s1.dts"
+    devicetree_files:
+      - "https://raw.githubusercontent.com/jglathe/linux_ms_dev_kit/b3475fe5c11354680874211e8a07c742362ce1e1/arch/arm64/boot/dts/qcom/x1p42100-medion-sprchrgd-14-s1.dts"
+      - "https://raw.githubusercontent.com/jglathe/linux_ms_dev_kit/b3475fe5c11354680874211e8a07c742362ce1e1/arch/arm64/boot/dts/qcom/x1-medion-sprchrgd-14-s1.dtsi"
+      - "https://raw.githubusercontent.com/jglathe/linux_ms_dev_kit/b3475fe5c11354680874211e8a07c742362ce1e1/arch/arm64/boot/dts/qcom/purwa.dtsi"
+    notes: "Linux's device tree, x1e80100-medion-sprchrgd-14-s1.dts, and its hardware IDs are for the S1 Elite (X1E-78-100). The S1 with the X1P-42-100 (MD62695) has its own tree, x1p42100-medion-sprchrgd-14-s1.dts, in Jens Glathe's linux_ms_dev_kit. Its ACPI dump is medion-14-s1-sprchrgd, whose DSDT names SCP_PURWA. It loads its GPU, video and DSP firmware from qcom/x1p42100/Medion/sprchrgd-14-s1, which isn't confirmed against an X1P-42-100 unit yet."
     sources:
+      - https://discourse.ubuntu.com/t/ubuntu-concept-26-10-snapdragon-edition/88518/158
       - https://www.notebookcheck.net/Medion-SPRCHRGD-14-S1-Elite-review-A-stylish-Snapdragon-ultraportable-with-bags-of-stamina.873557.0.html
       - https://www.discounto.de/Angebot/SPRCHRGD-14-S1-MD62695-35-56-cm-14-Notebook-16-GB-RAM-512-GB-SSD-Qualcomm-Snapdragon-X-Plus-Windows-11-2880-x-1800-Aufloesung-10131081/
       - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/qcom/x1e80100-medion-sprchrgd-14-s1.dts
