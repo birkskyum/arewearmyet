@@ -38,3 +38,56 @@ func TestTheFamilyIsReadFromWhatTheMachineSaysOfItself(t *testing.T) {
 		}
 	}
 }
+
+func TestRockchipPlatformIsReadFromTheDeviceTree(t *testing.T) {
+	machineFor := func(files map[string]string) machine.System {
+		root := t.TempDir()
+		for path, text := range files {
+			os.MkdirAll(filepath.Dir(filepath.Join(root, path)), 0o755)
+			os.WriteFile(filepath.Join(root, path), []byte(text), 0o644)
+		}
+		return machine.Fixture(root)
+	}
+	board := map[string]string{
+		"proc/device-tree/compatible": "vendor,rk3576-board\x00rockchip,rk3576\x00",
+		"proc/device-tree/model":      "Vendor RK3576 Developer Board\x00",
+	}
+	if got := Platform(machineFor(board)); got != "rockchip" {
+		t.Errorf("Rockchip RK3576 platform: got %q, want rockchip", got)
+	}
+	if got := Family(machineFor(board)); got != Rockchip {
+		t.Errorf("Rockchip RK3576 family: got %q, want %q", got, Rockchip)
+	}
+	if got := RockchipSoc(machineFor(board)); got != "rk3576" {
+		t.Errorf("Rockchip RK3576 SoC: got %q, want rk3576", got)
+	}
+	if got := DeviceTreeModel(machineFor(board)); got != "Vendor RK3576 Developer Board" {
+		t.Errorf("device tree model: got %q", got)
+	}
+	// RK3588 boards are recognised by their own compatible, without being marked as tested.
+	rk3588 := map[string]string{
+		"proc/device-tree/compatible": "vendor,rk3588-board\x00rockchip,rk3588\x00",
+	}
+	if got := Platform(machineFor(rk3588)); got != "rockchip" || RockchipSoc(machineFor(rk3588)) != "rk3588" {
+		t.Errorf("RK3588 platform=%q soc=%q", Platform(machineFor(rk3588)), RockchipSoc(machineFor(rk3588)))
+	}
+	// RK3588S shares the RK3588 family name.
+	rk3588s := map[string]string{
+		"proc/device-tree/compatible": "vendor,rk3588s-board\x00rockchip,rk3588s\x00",
+	}
+	if got := Platform(machineFor(rk3588s)); got != "rockchip" || RockchipSoc(machineFor(rk3588s)) != "rk3588" {
+		t.Errorf("RK3588S platform=%q soc=%q", Platform(machineFor(rk3588s)), RockchipSoc(machineFor(rk3588s)))
+	}
+	// An Omarchy platform value naming Rockchip is accepted too.
+	asked := machineFor(board)
+	inner := asked.Command
+	asked.Command = func(name string, args ...string) (string, error) {
+		if name == "omarchy-hw-platform" {
+			return "aarch64-rockchip\n", nil
+		}
+		return inner(name, args...)
+	}
+	if got := Platform(asked); got != "rockchip" {
+		t.Errorf("omarchy-hw-platform aarch64-rockchip: got %q", got)
+	}
+}
