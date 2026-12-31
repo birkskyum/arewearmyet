@@ -4,7 +4,7 @@
 // what was found on another model of the same chip.
 import { modelChecks, type CheckState, type Subject } from './checks';
 import { ownersOf, ownFinding } from './known';
-import { overall, resultsHere, standing } from './results';
+import { overall, resultsNow, standing } from './results';
 import type { Tone } from './tones';
 
 export type Part = { id: string; title: string; question: string; checks: string[] };
@@ -39,7 +39,7 @@ function seen(model: Machine): Map<string, Seen> {
     if (!known) continue;
     let how: string;
     if (known.from === 'tests') {
-      const here = resultsHere(checks[row.id]);
+      const here = resultsNow(finding, checks[row.id]);
       // The kernel says how current the result is, as a fault seen on an older kernel may be fixed since
       const kernel = here[0].kernel ? `, on ${here[0].kernel.replace(/-omarchy$/, '')}` : '';
       how = (here.length === 1 ? `an owner's test` : `${here.length} owners' tests`) + kernel + (here.some((r) => r.needs && r.state === 'works') ? ', with a change made on the computer' : '');

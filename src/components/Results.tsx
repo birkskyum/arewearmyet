@@ -3,7 +3,7 @@
 // What each check means is on /docs/checks, once for every model.
 import { createSignal, For, onMount, Show, type JSX } from 'solid-js';
 import type { Finding } from '../lib/checks';
-import { countText, dateText, fromElsewhere, resultsHere, standing, stateOf, type Change, type Need, type OwnerCheck, type Owners, type Setup, type Standing, type State } from '../lib/results';
+import { countText, dateText, fromElsewhere, outdated, resultsHere, resultsNow, standing, stateOf, type Change, type Need, type OwnerCheck, type Owners, type Setup, type Standing, type State } from '../lib/results';
 import { PILL, TONE } from '../lib/tones';
 
 export type Row = { id: string; title: string; finding: Finding | null; expected: boolean };
@@ -121,11 +121,11 @@ export default function Results(props: { model: string; rows: Row[]; built: Owne
     return change ? ` The test measured ${LABEL[change.from.state].toLowerCase()} before it and ${LABEL[change.to.state].toLowerCase()} after.` : '';
   };
   // What a computer ran that isn't Omarchy's is a lead once computers disagree on a part, and noise before
-  const disagree = (id: string) => new Set(resultsHere(check(id)).map((r) => r.state)).size > 1;
+  const disagree = (row: Row) => new Set(resultsNow(row.finding, check(row.id)).map((r) => r.state)).size > 1;
 
   // The line that says the most. Where a part fails that is what the failing computer saw, and where it works, what is written up about it
   const line = (row: Row): string => {
-    const here = resultsHere(check(row.id));
+    const here = resultsNow(row.finding, check(row.id));
     const state = known(row)?.state;
     // That the maker lists a part says nothing once someone has tested it
     const written = (row.finding?.state !== 'untested' && row.finding?.note) || '';
@@ -208,8 +208,9 @@ export default function Results(props: { model: string; rows: Row[]; built: Owne
                           <span class="text-xs text-zinc-450">{[HOW[r.how] ?? r.how, r.kernel, dateText(r.created)].filter(Boolean).join(' · ')}</span>
                           <Show when={r.note}><span>{r.note}</span></Show>
                           <Show when={r.evidence}><code class="rounded bg-zinc-800 px-1 py-0.5 text-xs text-zinc-300 [overflow-wrap:anywhere]">{r.evidence}</code></Show>
+                          <Show when={outdated(r, row.finding)}>{(why) => <p class="basis-full text-xs text-zinc-450" data-outdated>{why()} It doesn't count here.</p>}</Show>
                           <Show when={r.needs}>{(need) => <p class="basis-full text-xs text-amber-200/90" data-needs>{needsText(need())}</p>}</Show>
-                          <Show when={disagree(row.id) && setupText(r.setup)}>{(text) => <p class="basis-full text-xs text-zinc-450" data-setup>{text()}</p>}</Show>
+                          <Show when={disagree(row) && setupText(r.setup)}>{(text) => <p class="basis-full text-xs text-zinc-450" data-setup>{text()}</p>}</Show>
                         </li>
                       )}
                     </For>

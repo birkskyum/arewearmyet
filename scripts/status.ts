@@ -5,13 +5,14 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parse } from 'yaml';
+import { olderOrSame } from '../src/lib/results.ts';
 import { lastChanged, type Dated } from './lastmod.ts';
 import { findingReports, startReports, startRuns, type Finding, type OwnerModel, type Report } from './starts.ts';
 
 // The channel testers install, from the edge nightly image
 const OMARCHY_CHANNEL = 'edge' as const;
 
-type Variant = { model?: string; chip?: string; display?: string; compatible?: string; ids?: string[]; borrowed?: boolean };
+type Variant = { model?: string; chip?: string; display?: string; compatible?: string; ids?: string[]; borrowed?: boolean; starts_since?: string };
 type Model = {
   id: string;
   vendor: string;
@@ -119,13 +120,14 @@ const shipped = Object.fromEntries(
       ...(source?.carriedIds ?? []).map((file) => carriedIds.find((ids) => ids.file === file)?.compatible),
     ];
     return [name, {
+      kernel: source?.kernel ?? null,
       trees: new Set(source?.deviceTrees ?? []),
       ids: new Set(compatibles.filter(Boolean) as string[]),
       idFiles: new Set([...(source?.hwids ?? []), ...(source?.carriedIds ?? [])]),
       firmware: new Map(Object.entries(source?.firmware ?? {}).flatMap(([pkg, files]) => files.map((file) => [file, pkg] as const))),
     }];
   }),
-) as Record<Channel, { trees: Set<string>; ids: Set<string>; idFiles: Set<string>; firmware: Map<string, string> }>;
+) as Record<Channel, { kernel: string | null; trees: Set<string>; ids: Set<string>; idFiles: Set<string>; firmware: Map<string, string> }>;
 const channelRank = (name: Channel | null) => (name ? CHANNELS.indexOf(name) : Infinity);
 const mostStable = (names: (Channel | null)[]) => [...names].filter(Boolean).sort((a, b) => channelRank(a) - channelRank(b))[0] ?? null;
 // Every Omarchy kernel carries the N1x and GB10 patches, so an NVIDIA model's kernel is the most stable channel's
@@ -163,8 +165,12 @@ function variantStatus(variant: Variant) {
   const treeHere = channelRank(treeChannel) <= channelRank(OMARCHY_CHANNEL);
   const idsHere = channelRank(idsChannel) <= channelRank(OMARCHY_CHANNEL);
   const computed = treeHere ? (idsHere ? 'should' : 'manual') : dt ? 'notCarried' : 'none';
-  // The most stable channel whose install image boots it, which takes its device tree and the hardware IDs that pick it
-  const bootChannel = treeChannel && idsChannel ? CHANNELS[Math.max(channelRank(treeChannel), channelRank(idsChannel))] : null;
+  // The most stable channel whose install image boots it, which takes its device tree and the hardware IDs that pick it,
+  // and a kernel as new as `starts_since` where an older one had the tree and didn't reach the desktop with it
+  const since = variant.starts_since;
+  const bootChannel = treeChannel && idsChannel
+    ? CHANNELS.slice(Math.max(channelRank(treeChannel), channelRank(idsChannel))).find((name) => !since || (shipped[name].kernel && olderOrSame(since, shipped[name].kernel!))) ?? null
+    : null;
   return {
     ...variant,
     computed,
@@ -360,7 +366,7 @@ const rows = models.map((model) => {
   // always counts. That it boots is said once, and only where no report is written up, since a
   // written report says more
   const written: Report[] = model.reports ?? [];
-  const found = [...startReports(owners[model.id]), ...findingReports(writtenUp[model.id]?.checks, startRuns(owners[model.id]))];
+  const found = [...startReports(owners[model.id], writtenUp[model.id]?.checks), ...findingReports(writtenUp[model.id]?.checks, startRuns(owners[model.id]))];
   const faults = found.filter((report) => report.state !== 'works');
   const boots = written.length === 0 && faults.length === 0 ? found.slice(0, 1) : [];
   const reports = [...written, ...faults, ...boots];

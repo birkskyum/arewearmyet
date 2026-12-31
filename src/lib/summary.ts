@@ -120,9 +120,11 @@ export function verdict(model: Model | NvidiaModel) {
   const nvidia = isNvidia(model);
   const google = !nvidia && model.boot !== 'uefi';
   const installs = nvidia ? key !== 'untested' : !google && edgeStarts(model);
+  // What a laptop needs reaches edge first, and the stable image is the one most people would take
+  const newer = !nvidia && (model.bootable === 'edge' || model.bootable === 'rc') ? model.bootable : null;
   // A Chromebook's bootloader is another one than a Googlebook's, which the cell's explanation is about
   const chromebook = !nvidia && model.boot === 'depthcharge' && key === 'notyet';
-  const text = chromebook ? `Nothing starts on it yet. It needs a Linux image for ChromeOS's bootloader.` : (!(nvidia && key === 'should') && SHORT[key]) || cell.meaning;
+  const text = chromebook ? `Nothing starts on it yet. It needs a Linux image for ChromeOS's bootloader.` : (newer && key === 'boots' ? `The install image from the ${newer} channel starts it by itself. The stable one doesn't have what it needs yet.` : !(nvidia && key === 'should') && SHORT[key]) || cell.meaning;
 
   // What owners wrote about getting it to start. What was made from a computer's checks says less, so it is shown
   // only where nobody wrote anything, and not where all it says is that the model works

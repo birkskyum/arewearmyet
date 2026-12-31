@@ -3,10 +3,12 @@
 // the run says the installer didn't start it or the disk password prompt didn't work. A prediction
 // from the pieces Omarchy ships can't know either of those, so what an owner saw comes first.
 
+import { outdated } from '../src/lib/results.ts';
+
 // `from` says a report is what owners' hw-test runs found, or what the model's written-up checks
 // (data/findings.yaml) imply, not one written up in data/models.yaml
 export type Report = { state: 'works' | 'workaround' | 'problems'; variant?: string; distro?: string; note: string; checked?: string; from?: 'hw-test' | 'findings' };
-export type OwnerResult = { state: string; kernel: string | null; os?: string | null; created?: string; needs?: unknown };
+export type OwnerResult = { state: string; kernel: string | null; os?: string | null; created?: string; run?: string; needs?: unknown };
 export type OwnerModel = { machines: number; checks?: Record<string, { latest?: OwnerResult[] }> };
 
 const START_CHECKS = [
@@ -38,14 +40,14 @@ export function startRuns(model: OwnerModel | undefined): Record<string, string>
   return out;
 }
 
-export function startReports(model: OwnerModel | undefined): Report[] {
+export function startReports(model: OwnerModel | undefined, findings: Record<string, Finding> = {}): Report[] {
   const checks = model?.checks ?? {};
   const here = (check: string) => (checks[check]?.latest ?? []).filter((result) => result.state !== 'untested' && onOmarchy(result));
   const runs = Object.keys(checks).flatMap(here);
   if (!runs.length) return [];
   // A part that works because of a change made on that computer doesn't work on Omarchy as it ships
   const found = (check: string) => {
-    const states = here(check).map((result) => (result.needs && result.state === 'works' ? 'partial' : result.state)).filter((state) => state !== 'absent');
+    const states = here(check).filter((result) => !outdated(result, findings[check])).map((result) => (result.needs && result.state === 'works' ? 'partial' : result.state)).filter((state) => state !== 'absent');
     return states.length === 0 ? null : states.every((state) => state === 'works') ? 'works' : states.every((state) => state === 'broken') ? 'broken' : 'partial';
   };
   const [installer, unlock] = START_CHECKS.map(([check]) => found(check)) as Found[];
@@ -60,7 +62,7 @@ export function startReports(model: OwnerModel | undefined): Report[] {
 // A check written up as seen on Omarchy on a model (data/findings.yaml) says an owner had Omarchy running
 // on it, whatever the check found. What the maker's description says, or what was seen on another
 // distro, says nothing about that.
-export type Finding = { state: string; basis?: string; checked?: string };
+export type Finding = { state: string; basis?: string; checked?: string; fixed_after?: string; set_aside?: Record<string, string> };
 // `since` holds the month of the newest run that has a result for a start check. A finding of that
 // check from the same month or earlier is out of date, as a fix may have come in since it was written
 export function findingReports(checks: Record<string, Finding> | undefined, since: Record<string, string> = {}): Report[] {

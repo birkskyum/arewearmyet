@@ -12,6 +12,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, realpathSync } from 'node:fs';
 import { parse } from 'yaml';
+import { outdated } from '../src/lib/results.ts';
 
 const SITE = 'https://arewearmyet.com';
 const REPO = 'birkskyum/arewearmyet';
@@ -27,7 +28,7 @@ export type Owners = {
   models: Record<string, { machines: number; checks: Record<string, OwnerCheck> }>;
   unmatched: { hardware: Record<string, string>; compatible: string | null; chids?: string[]; machines: number; runs: number; latest: string }[];
 };
-type Finding = { state: string; note?: string; basis?: string; where?: string };
+type Finding = { state: string; note?: string; basis?: string; where?: string; fixed_after?: string; set_aside?: Record<string, string> };
 export type Findings = { families?: Record<string, { checks?: Record<string, Finding> }>; models?: Record<string, { checks?: Record<string, Finding> }> };
 export type Known = { checks: { id: string; title: string }[]; models: { id: string; vendor: string; name: string; generation: string }[] };
 
@@ -115,7 +116,7 @@ export function digest(owners: Owners, findings: Findings, known: Known, modelDi
     for (const [id, check] of Object.entries(reported.checks)) {
       const what = title.get(id) ?? id;
       // What the machines saw on Omarchy, one result a machine
-      const here = check.latest.filter((result) => onOmarchy(result) && result.state !== 'untested');
+      const here = check.latest.filter((result) => onOmarchy(result) && result.state !== 'untested' && !outdated(result, own[id]));
       if (!here.length) continue;
       const states: Record<string, number> = {};
       for (const result of here) states[result.state] = (states[result.state] ?? 0) + 1;
