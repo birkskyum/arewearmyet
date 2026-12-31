@@ -16,13 +16,14 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { heldReports, keptReports } from './kept-reports.ts';
 
-// The first releases read, up to the newest one tagged. v5.10 is where the Snapdragon 7c Chromebooks'
-// trees came in
-const FIRST_KERNEL = 'v5.10';
+// The first releases read, up to the newest one tagged. v5.4 is where the first Windows on
+// Arm laptops' trees came in, the oldest here
+const FIRST_KERNEL = 'v5.4';
 const FIRST_SYSTEMD = 'v257';
-// Snapdragon X, X2 and 8cx Gen 3, the 7c Chromebooks, and the older Windows laptops' trees
-const DT_PATTERN = /^(x1|hamoa|purwa|glymur|mahua|kalambo|sc8280xp|sc7180-trogdor|sc7180-(acer|ecs|samsung|lenovo|tcl|apcsilmic)|sc8180x-(lenovo|microsoft|samsung)|sc8180xp-(dell|acer|lenovo|samsung|xiaomi)|sc7280-(samsung|hp)|sdm850|msm8998-(asus|hp|lenovo)).*\.dts$/;
-const DT_DIR = 'arch/arm64/boot/dts/qcom';
+// Snapdragon X, X2 and 8cx Gen 3, the 7c and MediaTek Chromebooks, and the older Windows laptops' trees
+const DT_PATTERN = /^(mt8(173-elm|183-kukui|186-corsola|188-geralt|189-(skywalker|jedi)|192-asurada|195-cherry|196-rauru)|x1|hamoa|purwa|glymur|mahua|kalambo|sc8280xp|sc7180-trogdor|sc7180-(acer|ecs|samsung|lenovo|tcl|apcsilmic)|sc8180x-(lenovo|microsoft|samsung)|sc8180xp-(dell|acer|lenovo|samsung|xiaomi)|sc7280-(samsung|hp)|sdm850|msm8998-(asus|hp|lenovo)).*\.dts$/;
+const DT_ROOT = 'arch/arm64/boot/dts';
+const DT_DIRS = ['qcom', 'mediatek'].map((maker) => `${DT_ROOT}/${maker}`);
 // samsung is the Galaxy Book S's folder (qcom/samsung/w767), which its tree has always named
 const FIRMWARE_SOCS = ['x1e80100', 'x1p42100', 'x126100', 'glymur', 'kalambo', 'sc8280xp', 'sc8180x', 'sc8180xp', 'sc7180', 'sc7180-trogdor', 'sc7280', 'sdm850', 'msm8998', 'samsung'];
 // Omarchy's package channels. Its own repository carries the kernel and the makers' firmware
@@ -176,6 +177,7 @@ function linuxNextCheckout(): string {
       try {
         execFileSync('git', ['-C', dir, 'fetch', '-q', '--depth', '1', url, 'master'], { stdio: 'inherit', timeout: 120_000 });
         execFileSync('git', ['-C', dir, 'reset', '-q', '--hard', 'FETCH_HEAD'], { stdio: 'inherit' });
+        execFileSync('git', ['-C', dir, 'sparse-checkout', 'set', ...DT_DIRS], { stdio: 'inherit' });
         return dir;
       } catch {
         console.warn(`linux-next didn't fetch from ${new URL(url).hostname}`);
@@ -187,7 +189,7 @@ function linuxNextCheckout(): string {
   for (const url of LINUX_NEXT) {
     try {
       execFileSync('git', ['clone', '-q', '--depth', '1', '--filter=blob:none', '--sparse', url, dir], { stdio: 'inherit', timeout: 300_000 });
-      execFileSync('git', ['-C', dir, 'sparse-checkout', 'set', DT_DIR], { stdio: 'inherit' });
+      execFileSync('git', ['-C', dir, 'sparse-checkout', 'set', ...DT_DIRS], { stdio: 'inherit' });
       return dir;
     } catch {
       console.warn(`linux-next didn't clone from ${new URL(url).hostname}`);
@@ -211,21 +213,23 @@ async function collectDeviceTrees(next: string) {
   const kernelReleases = releasesFrom('torvalds/linux', FIRST_KERNEL);
   const firstRelease = new Map<string, string>();
   for (const release of kernelReleases) {
-    const names = await listDir('torvalds/linux', release, DT_DIR);
-    for (const name of names ?? []) {
-      if (DT_PATTERN.test(name) && !firstRelease.has(name)) firstRelease.set(name, release);
+    for (const dir of DT_DIRS) {
+      for (const name of (await listDir('torvalds/linux', release, dir)) ?? []) {
+        if (DT_PATTERN.test(name) && !firstRelease.has(name)) firstRelease.set(name, release);
+      }
     }
   }
   const nextTag = execFileSync('git', ['-C', next, 'log', '-1', '--format=%s'], { encoding: 'utf8' }).match(/\d{8}/)?.[0];
-  const nextNames = readdirSync(join(next, DT_DIR)).filter((name) => DT_PATTERN.test(name));
+  const nextDirs = DT_DIRS.map((dir) => join(next, dir));
+  const nextNames = nextDirs.flatMap((dir) => readdirSync(dir)).filter((name) => DT_PATTERN.test(name));
   const names = [...new Set([...firstRelease.keys(), ...nextNames])].sort();
   return {
     kernelReleases,
     linuxNext: nextTag,
     deviceTrees: names.map((file) => {
       const inNext = nextNames.includes(file);
-      const source = inNext ? readFileSync(join(next, DT_DIR, file), 'utf8') : '';
-      const firmware = inNext ? dtFirmware(join(next, DT_DIR), file) : [];
+      const source = inNext ? readFileSync(join(nextDirs.find((dir) => existsSync(join(dir, file)))!, file), 'utf8') : '';
+      const firmware = inNext ? dtFirmware(nextDirs, file) : [];
       return { file, firstRelease: firstRelease.get(file) ?? null, inNext, ...parseDts(source), firmware };
     }),
   };
@@ -355,7 +359,7 @@ function channelContents(repo: Package[], core: Package[]) {
   return {
     kernel: kernel?.version ?? null,
     systemd: systemd?.version ?? null,
-    deviceTrees: names(trees, /^boot\/dtbs\/linux-omarchy\/qcom\/([^/]+)\.dtb$/).map((name) => `${name}.dts`).filter((file) => DT_PATTERN.test(file)),
+    deviceTrees: names(trees, /^boot\/dtbs\/linux-omarchy\/(?:qcom|mediatek)\/([^/]+)\.dtb$/).map((name) => `${name}.dts`).filter((file) => DT_PATTERN.test(file)),
     hwids: names(systemd?.files, /^usr\/lib\/systemd\/boot\/hwids\/aa64\/([^/]+\.json)$/),
     carriedIds: names(trees, /^usr\/lib\/systemd\/boot\/hwids\/aa64\/linux-omarchy\/([^/]+\.json)$/),
     firmware,
@@ -366,7 +370,7 @@ function channelContents(repo: Package[], core: Package[]) {
 function patchDeviceTrees(text: string) {
   const added = new Map<string, string>();
   for (const section of text.split(/^diff --git /m)) {
-    const file = section.match(/^--- \/dev\/null\n\+\+\+ b\/arch\/arm64\/boot\/dts\/qcom\/(\S+)$/m)?.[1];
+    const file = section.match(/^--- \/dev\/null\n\+\+\+ b\/arch\/arm64\/boot\/dts\/(?:qcom|mediatek)\/(\S+)$/m)?.[1];
     if (!file) continue;
     added.set(file, section.split('\n').filter((line) => line.startsWith('+') && !line.startsWith('+++')).map((line) => line.slice(1)).join('\n'));
   }
@@ -402,15 +406,16 @@ function omarchyKernelRecipe() {
   // firmware takes in a later patch's change to it and a .dtsi that another patch adds. A Linux tree a
   // patch changes starts from its linux-next copy
   const replay = mkdtempSync(join(tmpdir(), 'arewearmyet-replay-'));
-  const linuxTrees = join(tmpdir(), 'arewearmyet-linux-next', DT_DIR);
+  const linuxNext = join(tmpdir(), 'arewearmyet-linux-next');
+  const linuxTrees = DT_DIRS.map((dir) => join(linuxNext, dir));
   for (const folder of [OMARCHY_KERNEL_RECIPE, OMARCHY_TREES_RECIPE].filter((folder) => existsSync(join(dir, folder)))) {
     for (const patch of readdirSync(join(dir, folder)).filter((name) => name.endsWith('.patch')).sort()) {
       const text = readFileSync(join(dir, folder, patch), 'utf8');
       added.push(...patchDeviceTrees(text).map((dt) => ({ ...dt, patch: `${folder.split('/').pop()}/${patch}` })));
       for (const section of text.split(/^diff --git /m).slice(1)) {
-        const path = section.match(/^\+\+\+ b\/(arch\/arm64\/boot\/dts\/qcom\/\S+\.dtsi?)$/m)?.[1];
+        const path = section.match(/^\+\+\+ b\/(arch\/arm64\/boot\/dts\/(?:qcom|mediatek)\/\S+\.dtsi?)$/m)?.[1];
         if (!path) continue;
-        const linuxCopy = join(linuxTrees, path.split('/').pop()!);
+        const linuxCopy = join(linuxNext, path);
         if (!/^--- \/dev\/null$/m.test(section) && !existsSync(join(replay, path))) {
           if (!existsSync(linuxCopy)) continue;
           mkdirSync(dirname(join(replay, path)), { recursive: true });
@@ -424,12 +429,12 @@ function omarchyKernelRecipe() {
       }
     }
   }
-  const replayTrees = join(replay, 'arch/arm64/boot/dts/qcom');
-  for (const dt of added) dt.firmware = dtFirmware([replayTrees, linuxTrees], dt.file);
+  const replayTrees = DT_DIRS.map((dir) => join(replay, dir));
+  for (const dt of added) dt.firmware = dtFirmware([...replayTrees, ...linuxTrees], dt.file);
   // Linux trees whose firmware the patches change, like the HP Envy x2's, which Linux leaves without any
   const changedFirmware: Record<string, string[]> = {};
-  for (const file of readdirSync(linuxTrees).filter((name) => DT_PATTERN.test(name))) {
-    const ours = dtFirmware([replayTrees, linuxTrees], file);
+  for (const file of linuxTrees.flatMap((dir) => readdirSync(dir)).filter((name) => DT_PATTERN.test(name))) {
+    const ours = dtFirmware([...replayTrees, ...linuxTrees], file);
     if (ours.join('\n') !== dtFirmware(linuxTrees, file).join('\n')) changedFirmware[file] = ours;
   }
   rmSync(replay, { recursive: true, force: true });

@@ -1,6 +1,12 @@
 {
-  "collected": "2026-12-31T14:52:17.278Z",
+  "collected": "2026-12-31T16:25:51.242Z",
   "kernelReleases": [
+    "v5.4",
+    "v5.5",
+    "v5.6",
+    "v5.7",
+    "v5.8",
+    "v5.9",
     "v5.10",
     "v5.11",
     "v5.12",
@@ -289,7 +295,7 @@
     },
     {
       "file": "msm8998-asus-novago-tp370ql.dts",
-      "firstRelease": "v5.10",
+      "firstRelease": "v5.4",
       "inNext": true,
       "model": "Asus NovaGo TP370QL",
       "compatible": [
@@ -300,7 +306,7 @@
     },
     {
       "file": "msm8998-hp-envy-x2.dts",
-      "firstRelease": "v5.10",
+      "firstRelease": "v5.4",
       "inNext": true,
       "model": "HP Envy x2",
       "compatible": [
@@ -311,7 +317,7 @@
     },
     {
       "file": "msm8998-lenovo-miix-630.dts",
-      "firstRelease": "v5.10",
+      "firstRelease": "v5.4",
       "inNext": true,
       "model": "Lenovo Miix 630",
       "compatible": [
@@ -325,6 +331,824 @@
         "qcom/msm8998/LENOVO/81F1/qcslpi8998.mbn",
         "qcom/msm8998/LENOVO/81F1/qcvss8998.mbn"
       ]
+    },
+    {
+      "file": "mt8173-elm-hana-rev7.dts",
+      "firstRelease": "v5.8",
+      "inNext": true,
+      "model": "Google Hanawl",
+      "compatible": [
+        "google,hana-rev7",
+        "mediatek,mt8173"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8173-elm-hana.dts",
+      "firstRelease": "v5.8",
+      "inNext": true,
+      "model": "Google Hana",
+      "compatible": [
+        "google,hana-rev6",
+        "google,hana-rev5",
+        "google,hana-rev4",
+        "google,hana-rev3",
+        "google,hana",
+        "mediatek,mt8173"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8173-elm.dts",
+      "firstRelease": "v5.8",
+      "inNext": true,
+      "model": "Google Elm",
+      "compatible": [
+        "google,elm-rev8",
+        "google,elm-rev7",
+        "google,elm-rev6",
+        "google,elm-rev5",
+        "google,elm-rev4",
+        "google,elm-rev3",
+        "google,elm",
+        "mediatek,mt8173"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-jacuzzi-burnet.dts",
+      "firstRelease": "v5.14",
+      "inNext": true,
+      "model": "Google burnet board",
+      "compatible": [
+        "google,burnet",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-jacuzzi-cozmo.dts",
+      "firstRelease": "v5.17",
+      "inNext": true,
+      "model": "Google cozmo board",
+      "compatible": [
+        "google,cozmo",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-jacuzzi-damu.dts",
+      "firstRelease": "v5.13",
+      "inNext": true,
+      "model": "Google damu board",
+      "compatible": [
+        "google,damu",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-jacuzzi-fennel-sku1.dts",
+      "firstRelease": "v5.14",
+      "inNext": true,
+      "model": "Google fennel sku1 board",
+      "compatible": [
+        "google,fennel-sku1",
+        "google,fennel",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-jacuzzi-fennel-sku6.dts",
+      "firstRelease": "v5.14",
+      "inNext": true,
+      "model": "Google fennel sku6 board",
+      "compatible": [
+        "google,fennel-sku6",
+        "google,fennel",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-jacuzzi-fennel-sku7.dts",
+      "firstRelease": "v5.17",
+      "inNext": true,
+      "model": "Google fennel sku7 board",
+      "compatible": [
+        "google,fennel-sku7",
+        "google,fennel",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-jacuzzi-fennel14-sku2.dts",
+      "firstRelease": "v5.17",
+      "inNext": true,
+      "model": "Google fennel14 sku2 board",
+      "compatible": [
+        "google,fennel-sku2",
+        "google,fennel",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-jacuzzi-fennel14.dts",
+      "firstRelease": "v5.14",
+      "inNext": true,
+      "model": "Google fennel14 sku0 board",
+      "compatible": [
+        "google,fennel-sku0",
+        "google,fennel",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-jacuzzi-juniper-sku16.dts",
+      "firstRelease": "v5.13",
+      "inNext": true,
+      "model": "Google juniper sku16 board",
+      "compatible": [
+        "google,juniper-sku16",
+        "google,juniper",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-jacuzzi-kappa.dts",
+      "firstRelease": "v5.14",
+      "inNext": true,
+      "model": "Google kappa board",
+      "compatible": [
+        "google,kappa",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-jacuzzi-kenzo.dts",
+      "firstRelease": "v5.14",
+      "inNext": true,
+      "model": "Google kenzo sku17 board",
+      "compatible": [
+        "google,juniper-sku17",
+        "google,juniper",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-jacuzzi-makomo-sku0.dts",
+      "firstRelease": "v6.8",
+      "inNext": true,
+      "model": "Google makomo sku0 board",
+      "compatible": [
+        "google,makomo-sku0",
+        "google,makomo",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-jacuzzi-makomo-sku1.dts",
+      "firstRelease": "v6.8",
+      "inNext": true,
+      "model": "Google makomo sku1 board",
+      "compatible": [
+        "google,makomo-sku1",
+        "google,makomo",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-jacuzzi-pico.dts",
+      "firstRelease": "v6.8",
+      "inNext": true,
+      "model": "Google pico board",
+      "compatible": [
+        "google,pico-sku1",
+        "google,pico",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-jacuzzi-pico6.dts",
+      "firstRelease": "v6.8",
+      "inNext": true,
+      "model": "Google pico6 board",
+      "compatible": [
+        "google,pico-sku2",
+        "google,pico",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-jacuzzi-willow-sku0.dts",
+      "firstRelease": "v5.14",
+      "inNext": true,
+      "model": "Google willow board sku0",
+      "compatible": [
+        "google,willow-sku0",
+        "google,willow",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-jacuzzi-willow-sku1.dts",
+      "firstRelease": "v5.14",
+      "inNext": true,
+      "model": "Google willow board sku1",
+      "compatible": [
+        "google,willow-sku1",
+        "google,willow",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-kakadu-sku22.dts",
+      "firstRelease": "v5.17",
+      "inNext": true,
+      "model": "MediaTek kakadu board sku22",
+      "compatible": [
+        "google,kakadu-rev3-sku22",
+        "google,kakadu-rev2-sku22",
+        "google,kakadu",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-kakadu.dts",
+      "firstRelease": "v5.13",
+      "inNext": true,
+      "model": "MediaTek kakadu board",
+      "compatible": [
+        "google,kakadu-rev3",
+        "google,kakadu-rev2",
+        "google,kakadu",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-katsu-sku32.dts",
+      "firstRelease": "v6.8",
+      "inNext": true,
+      "model": "Google katsu board",
+      "compatible": [
+        "google,katsu-sku32",
+        "google,katsu",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-katsu-sku38.dts",
+      "firstRelease": "v6.8",
+      "inNext": true,
+      "model": "Google katsu sku38 board",
+      "compatible": [
+        "google,katsu-sku38",
+        "google,katsu",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-kodama-sku16.dts",
+      "firstRelease": "v5.13",
+      "inNext": true,
+      "model": "MediaTek kodama sku16 board",
+      "compatible": [
+        "google,kodama-sku16",
+        "google,kodama",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-kodama-sku272.dts",
+      "firstRelease": "v5.13",
+      "inNext": true,
+      "model": "MediaTek kodama sku272 board",
+      "compatible": [
+        "google,kodama-sku272",
+        "google,kodama",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-kodama-sku288.dts",
+      "firstRelease": "v5.13",
+      "inNext": true,
+      "model": "MediaTek kodama sku288 board",
+      "compatible": [
+        "google,kodama-sku288",
+        "google,kodama",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-kodama-sku32.dts",
+      "firstRelease": "v5.13",
+      "inNext": true,
+      "model": "MediaTek kodama sku32 board",
+      "compatible": [
+        "google,kodama-sku32",
+        "google,kodama",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-krane-sku0.dts",
+      "firstRelease": "v5.12",
+      "inNext": true,
+      "model": "MediaTek krane sku0 board",
+      "compatible": [
+        "google,krane-sku0",
+        "google,krane",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8183-kukui-krane-sku176.dts",
+      "firstRelease": "v5.9",
+      "inNext": true,
+      "model": "MediaTek krane sku176 board",
+      "compatible": [
+        "google,krane-sku176",
+        "google,krane",
+        "mediatek,mt8183"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-chinchou-sku0.dts",
+      "firstRelease": "v6.14",
+      "inNext": true,
+      "model": "Google chinchou CZ1104CM2A/CZ1204CM2A",
+      "compatible": [
+        "google,chinchou-sku0",
+        "google,chinchou-sku2",
+        "google,chinchou-sku4",
+        "google,chinchou-sku5",
+        "google,chinchou",
+        "mediatek,mt8186"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-chinchou-sku1.dts",
+      "firstRelease": "v6.14",
+      "inNext": true,
+      "model": "Google chinchou CZ1104FM2A/CZ1204FM2A/CZ1104CM2A/CZ1204CM2A",
+      "compatible": [
+        "google,chinchou-sku1",
+        "google,chinchou-sku3",
+        "google,chinchou-sku6",
+        "google,chinchou-sku7",
+        "google,chinchou-sku17",
+        "google,chinchou-sku20",
+        "google,chinchou-sku22",
+        "google,chinchou-sku23",
+        "google,chinchou",
+        "mediatek,mt8186"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-chinchou-sku16.dts",
+      "firstRelease": "v6.14",
+      "inNext": true,
+      "model": "Google chinchou CZ1104FM2A/CZ1204FM2A",
+      "compatible": [
+        "google,chinchou-sku16",
+        "google,chinchou-sku18",
+        "google,chinchou-sku19",
+        "google,chinchou-sku21",
+        "google,chinchou",
+        "mediatek,mt8186"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-magneton-sku393216.dts",
+      "firstRelease": "v6.9",
+      "inNext": true,
+      "model": "Google Magneton board",
+      "compatible": [
+        "google,steelix-sku393219",
+        "google,steelix-sku393216",
+        "google,steelix",
+        "mediatek,mt8186"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-magneton-sku393217.dts",
+      "firstRelease": "v6.9",
+      "inNext": true,
+      "model": "Google Magneton board",
+      "compatible": [
+        "google,steelix-sku393220",
+        "google,steelix-sku393217",
+        "google,steelix",
+        "mediatek,mt8186"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-magneton-sku393218.dts",
+      "firstRelease": "v6.9",
+      "inNext": true,
+      "model": "Google Magneton board",
+      "compatible": [
+        "google,steelix-sku393221",
+        "google,steelix-sku393218",
+        "google,steelix",
+        "mediatek,mt8186"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-ponyta-sku0.dts",
+      "firstRelease": "v6.16",
+      "inNext": true,
+      "model": "Google Ponyta sku0 board",
+      "compatible": [
+        "google,ponyta-sku0",
+        "google,ponyta",
+        "mediatek,mt8186"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-ponyta-sku1.dts",
+      "firstRelease": "v6.16",
+      "inNext": true,
+      "model": "Google Ponyta sku1 board",
+      "compatible": [
+        "google,ponyta-sku1",
+        "google,ponyta",
+        "mediatek,mt8186"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-rusty-sku196608.dts",
+      "firstRelease": "v6.9",
+      "inNext": true,
+      "model": "Google Rusty board",
+      "compatible": [
+        "google,steelix-sku196609",
+        "google,steelix-sku196608",
+        "google,steelix",
+        "mediatek,mt8186"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-squirtle.dts",
+      "firstRelease": "v6.17",
+      "inNext": true,
+      "model": "Google squirtle board",
+      "compatible": [
+        "google,squirtle",
+        "mediatek,mt8186"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-starmie-sku0.dts",
+      "firstRelease": "v6.14",
+      "inNext": true,
+      "model": "Google Starmie sku0 board",
+      "compatible": [
+        "google,starmie-sku0",
+        "google,starmie-sku2",
+        "google,starmie-sku3",
+        "google,starmie",
+        "mediatek,mt8186"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-starmie-sku1.dts",
+      "firstRelease": "v6.14",
+      "inNext": true,
+      "model": "Google Starmie sku1 board",
+      "compatible": [
+        "google,starmie-sku1",
+        "google,starmie-sku4",
+        "google,starmie",
+        "mediatek,mt8186"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-steelix-sku131072.dts",
+      "firstRelease": "v6.9",
+      "inNext": true,
+      "model": "Google Steelix board",
+      "compatible": [
+        "google,steelix-sku131072",
+        "google,steelix",
+        "mediatek,mt8186"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-steelix-sku131073.dts",
+      "firstRelease": "v6.9",
+      "inNext": true,
+      "model": "Google Steelix board",
+      "compatible": [
+        "google,steelix-sku131073",
+        "google,steelix",
+        "mediatek,mt8186"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-tentacool-sku327681.dts",
+      "firstRelease": "v6.9",
+      "inNext": true,
+      "model": "Google Tentacool board",
+      "compatible": [
+        "google,tentacruel-sku327681",
+        "google,tentacruel",
+        "mediatek,mt8186"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-tentacool-sku327683.dts",
+      "firstRelease": "v6.9",
+      "inNext": true,
+      "compatible": [
+        "google,tentacruel-sku327683",
+        "google,tentacruel",
+        "mediatek,mt8186"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-tentacruel-sku262144.dts",
+      "firstRelease": "v6.9",
+      "inNext": true,
+      "model": "Google Tentacruel board",
+      "compatible": [
+        "google,tentacruel-sku262147",
+        "google,tentacruel-sku262146",
+        "google,tentacruel-sku262145",
+        "google,tentacruel-sku262144",
+        "google,tentacruel",
+        "mediatek,mt8186"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-tentacruel-sku262148.dts",
+      "firstRelease": "v6.9",
+      "inNext": true,
+      "compatible": [
+        "google,tentacruel-sku262151",
+        "google,tentacruel-sku262150",
+        "google,tentacruel-sku262149",
+        "google,tentacruel-sku262148",
+        "google,tentacruel",
+        "mediatek,mt8186"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-voltorb-sku589824.dts",
+      "firstRelease": "v6.11",
+      "inNext": false,
+      "compatible": [],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-voltorb-sku589825.dts",
+      "firstRelease": "v6.11",
+      "inNext": false,
+      "compatible": [],
+      "firmware": []
+    },
+    {
+      "file": "mt8186-corsola-voltorb.dts",
+      "firstRelease": "v6.17",
+      "inNext": true,
+      "model": "Google Voltorb board",
+      "compatible": [
+        "google,voltorb",
+        "mediatek,mt8186"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8188-geralt-ciri-sku0.dts",
+      "firstRelease": "v6.14",
+      "inNext": true,
+      "model": "Google Ciri sku0 board",
+      "compatible": [
+        "google,ciri-sku0",
+        "google,ciri",
+        "mediatek,mt8188"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8188-geralt-ciri-sku1.dts",
+      "firstRelease": "v6.14",
+      "inNext": true,
+      "model": "Google Ciri sku1 board",
+      "compatible": [
+        "google,ciri-sku1",
+        "google,ciri",
+        "mediatek,mt8188"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8188-geralt-ciri-sku2.dts",
+      "firstRelease": "v6.14",
+      "inNext": true,
+      "model": "Google Ciri sku2 board",
+      "compatible": [
+        "google,ciri-sku2",
+        "google,ciri",
+        "mediatek,mt8188"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8188-geralt-ciri-sku3.dts",
+      "firstRelease": "v6.14",
+      "inNext": true,
+      "model": "Google Ciri sku3 board",
+      "compatible": [
+        "google,ciri-sku3",
+        "google,ciri",
+        "mediatek,mt8188"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8188-geralt-ciri-sku4.dts",
+      "firstRelease": "v6.14",
+      "inNext": true,
+      "model": "Google Ciri sku4 board (rev4)",
+      "compatible": [
+        "google,ciri-sku4",
+        "google,ciri",
+        "mediatek,mt8188"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8188-geralt-ciri-sku5.dts",
+      "firstRelease": "v6.14",
+      "inNext": true,
+      "model": "Google Ciri sku5 board (rev4)",
+      "compatible": [
+        "google,ciri-sku5",
+        "google,ciri",
+        "mediatek,mt8188"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8188-geralt-ciri-sku6.dts",
+      "firstRelease": "v6.14",
+      "inNext": true,
+      "model": "Google Ciri sku6 board (rev4)",
+      "compatible": [
+        "google,ciri-sku6",
+        "google,ciri",
+        "mediatek,mt8188"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8188-geralt-ciri-sku7.dts",
+      "firstRelease": "v6.14",
+      "inNext": true,
+      "model": "Google Ciri sku7 board (rev4)",
+      "compatible": [
+        "google,ciri-sku7",
+        "google,ciri",
+        "mediatek,mt8188"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8192-asurada-hayato-r1.dts",
+      "firstRelease": "v6.0",
+      "inNext": true,
+      "model": "Google Hayato rev1",
+      "compatible": [
+        "google,hayato-rev1",
+        "google,hayato",
+        "mediatek,mt8192"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8192-asurada-hayato-r5-sku2.dts",
+      "firstRelease": "v6.7",
+      "inNext": false,
+      "compatible": [],
+      "firmware": []
+    },
+    {
+      "file": "mt8192-asurada-spherion-r0.dts",
+      "firstRelease": "v6.0",
+      "inNext": true,
+      "model": "Google Spherion (rev0 - 3)",
+      "compatible": [
+        "google,spherion-rev3",
+        "google,spherion-rev2",
+        "google,spherion-rev1",
+        "google,spherion-rev0",
+        "google,spherion",
+        "mediatek,mt8192"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8192-asurada-spherion-r4.dts",
+      "firstRelease": "v6.7",
+      "inNext": false,
+      "compatible": [],
+      "firmware": []
+    },
+    {
+      "file": "mt8195-cherry-dojo-r1.dts",
+      "firstRelease": "v6.11",
+      "inNext": true,
+      "model": "HP Dojo (sku 1, 3, 5, 7) board",
+      "compatible": [
+        "google,dojo-sku7",
+        "google,dojo-sku5",
+        "google,dojo-sku3",
+        "google,dojo-sku1",
+        "google,dojo",
+        "mediatek,mt8195"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8195-cherry-tomato-r1.dts",
+      "firstRelease": "v6.0",
+      "inNext": true,
+      "model": "Acer Tomato (rev1) board",
+      "compatible": [
+        "google,tomato-rev1",
+        "google,tomato",
+        "mediatek,mt8195"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8195-cherry-tomato-r2.dts",
+      "firstRelease": "v6.0",
+      "inNext": true,
+      "model": "Acer Tomato (rev2) board",
+      "compatible": [
+        "google,tomato-rev2",
+        "google,tomato",
+        "mediatek,mt8195"
+      ],
+      "firmware": []
+    },
+    {
+      "file": "mt8195-cherry-tomato-r3.dts",
+      "firstRelease": "v6.0",
+      "inNext": true,
+      "model": "Acer Tomato (rev3 - 4) board",
+      "compatible": [
+        "google,tomato-rev4",
+        "google,tomato-rev3",
+        "google,tomato",
+        "mediatek,mt8195"
+      ],
+      "firmware": []
     },
     {
       "file": "purwa-iot-evk.dts",
@@ -1331,7 +2155,7 @@
     },
     {
       "file": "sdm850-lenovo-yoga-c630.dts",
-      "firstRelease": "v5.10",
+      "firstRelease": "v5.4",
       "inNext": true,
       "model": "Lenovo Yoga C630",
       "compatible": [
@@ -10178,6 +11002,16 @@
             "qcom/x1p42100/LENOVO/83N3/qccdsp8380.mbn",
             "qcom/x1p42100/LENOVO/83N3/qcdxkmsucpurwa.mbn",
             "qcom/x1p42100/LENOVO/83N3/qcvss8380_pa.mbn"
+          ],
+          "lenovo-ideapad-slim-5-15q8y11-firmware": [
+            "qcom/glymur/LENOVO/83RL/adsp_dtbs.elf",
+            "qcom/glymur/LENOVO/83RL/adspr.jsn",
+            "qcom/glymur/LENOVO/83RL/adsps.jsn",
+            "qcom/glymur/LENOVO/83RL/adspua.jsn",
+            "qcom/glymur/LENOVO/83RL/cdsp_dtbs.elf",
+            "qcom/glymur/LENOVO/83RL/qcadsp8480.mbn",
+            "qcom/glymur/LENOVO/83RL/qccdsp8480.mbn",
+            "qcom/glymur/LENOVO/83RL/qcvss8480-rel0048.mbn"
           ],
           "lenovo-ideapad-slim-5x-firmware": [
             "qcom/x1p42100/LENOVO/83HL/adsp_dtbs.elf",

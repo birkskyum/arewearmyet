@@ -14,7 +14,7 @@ type Model = { id: string; vendor: string; name: string; devicetree_posted?: str
 type Entry = { state: 'posted' | 'out-of-tree'; source: string; files: string[]; note?: string };
 
 const models: Model[] = parse(readFileSync('data/models.yaml', 'utf8')).models;
-const DT_DIR = 'arch/arm64/boot/dts/qcom/';
+const DT_DIR = /^arch\/arm64\/boot\/dts\/(?:qcom|mediatek)\//;
 
 // A URL pinned to a commit, like a commit's .patch, never changes, so it is kept in .cache/trees and fetched once;
 // `--fresh` fetches it again
@@ -58,8 +58,8 @@ function newTrees(patch: string) {
   const dir = mkdtempSync(join(tmpdir(), 'trees-'));
   for (const section of patch.split(/^diff --git /m).slice(1)) {
     const path = section.match(/^\+\+\+ b\/(\S+)$/m)?.[1];
-    if (!path?.startsWith(DT_DIR) || !/\.dtsi?$/.test(path)) continue;
-    const name = path.slice(DT_DIR.length);
+    if (!path || !DT_DIR.test(path) || !/\.dtsi?$/.test(path)) continue;
+    const name = path.replace(DT_DIR, '');
     if (!trees.has(name) && !/^--- \/dev\/null$/m.test(section)) continue;
     try {
       execFileSync('patch', ['-p1', '-s', '-f', '-d', dir], { input: 'diff --git ' + section, stdio: ['pipe', 'ignore', 'pipe'] });
