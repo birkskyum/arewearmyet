@@ -220,6 +220,8 @@ function splitVendorName(raw: string): { vendor: string; name: string } {
 
 function guessGeneration(chip: string): string {
   const c = chip.toLowerCase();
+  const mediatek = c.match(/\bmt8(?:173|183|186|188|189|192|195|196)/);
+  if (mediatek) return mediatek[0];
   if (/\bgb10\b/.test(c)) return 'gb10';
   if (/\bn1x\b|\bn1\b|nvidia/.test(c)) return 'n1x';
   if (/\bx2[ep]?\b|glymur|mahua|kalambo/.test(c)) return 'x2';

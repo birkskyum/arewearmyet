@@ -313,13 +313,13 @@ function parseSide(value: unknown): Side | null {
  * 83ED for the Yoga Slim 7x or 14-fe0 for HP's OmniBook X 14-fe0xxx.
  */
 function match(params: URLSearchParams) {
-  // "family" is the line a pull request for the machine opens with. Every model the board matches has a
-  // Snapdragon chip. Chromebooks and Googlebooks, which start through Google's own boot software, are
-  // arm-dragon-google, and the ones that came with Windows arm-dragon-msft. NVIDIA machines, which start
-  // through ACPI, are arm-nvidia. Apple machines (arm-apple) are not on the board, so the test names them itself
+  // "family" is the line a pull request for the machine opens with. Chromebooks and Googlebooks with a
+  // Snapdragon chip, which start through Google's own boot software, are arm-dragon-google, and the
+  // Snapdragon PCs that came with Windows arm-dragon-msft. NVIDIA machines, which start through ACPI, are
+  // arm-nvidia. Omarchy has no family for the Chromebooks with a MediaTek chip yet, so theirs is null. Apple machines (arm-apple) are not on the board, so the test names them itself
   const found = (model: Index['models'][number], by: string) => ({
     model: model.id, by, vendor: model.vendor, name: model.name, generation: model.generation, boot: model.boot,
-    family: model.boot === 'acpi' ? 'arm-nvidia' : model.boot === 'depthcharge' || model.boot === 'android' ? 'arm-dragon-google' : 'arm-dragon-msft',
+    family: model.generation.startsWith('mt') ? null : model.boot === 'acpi' ? 'arm-nvidia' : model.boot === 'depthcharge' || model.boot === 'android' ? 'arm-dragon-google' : 'arm-dragon-msft',
     page: `${SITE}/models/${model.id}`,
     // The linux-omarchy version on each of Omarchy's channels as of the site's last build, to compare the machine's with
     kernels: INDEX.kernels ?? {},
@@ -342,6 +342,10 @@ function match(params: URLSearchParams) {
       }
     }
     if (byIds) break;
+    // Google sold several Chromebooks on one board, and nothing the machine says tells them apart
+    if (models.length > 1 && models[0].boot === 'depthcharge') {
+      return { model: null, by: null, hint: `These models share the ${c} device tree: ${models.map((m) => m.id).join(', ')}. The name under the computer or in ChromeOS says which it is.` };
+    }
     return found(models[0], 'compatible');
   }
   if (byIds) return found(byIds, 'hardware IDs');

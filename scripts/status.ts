@@ -16,7 +16,7 @@ type Model = {
   id: string;
   vendor: string;
   name: string;
-  generation: 'x1' | 'x2' | '8cx' | 'c' | '7c' | '8cx-gen1' | '850' | '835';
+  generation: 'x1' | 'x2' | '8cx' | 'c' | '7c' | '8cx-gen1' | '850' | '835' | 'mt8173' | 'mt8183' | 'mt8186' | 'mt8188' | 'mt8189' | 'mt8192' | 'mt8195' | 'mt8196';
   form?: string;
   released?: string | number;
   model_numbers?: string[];
@@ -565,7 +565,7 @@ const summary = {
 
 // Anything the sources know that no model claims yet, so the list can be completed
 const unmatched = {
-  deviceTrees: deviceTrees.filter((dt) => !used.deviceTrees.has(dt.file) && !/(crd|iot|evk|qcp|qcb|som)/.test(dt.file)).map((dt) => ({ file: dt.file, model: dt.model, compatible: dt.compatible[0] })),
+  deviceTrees: deviceTrees.filter((dt) => dt.inNext && !used.deviceTrees.has(dt.file) && !/(crd|iot|evk|qcp|qcb|som)/.test(dt.file)).map((dt) => ({ file: dt.file, model: dt.model, compatible: dt.compatible[0] })),
   ids: systemdIds.filter((ids) => !used.ids.has(ids.file) && !ignore.ids?.includes(ids.file)).map((ids) => ({ file: ids.file, name: ids.name, compatible: ids.compatible })),
   firmware: firmwareFolders.filter((folder) => !used.firmware.has(folder.path) && !ignore.firmware?.includes(folder.path)).map((folder) => folder.path),
   acpi: acpiDumps.filter((dump) => !used.acpi.has(dump.folder) && !ignore.acpi?.includes(dump.folder)).map((dump) => dump.folder),

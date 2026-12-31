@@ -8,7 +8,7 @@ const vendors = Map.groupBy(modelPages, (model) => model.vendor);
 const vendorId = (vendor: string) => vendor.toLowerCase().replace(/\s+/g, '-');
 ---
 
-<Layout title="ARM PC models by manufacturer · Are we ARM yet?" description="Find Linux support, firmware and hardware test results for Snapdragon and NVIDIA ARM laptops, tablets and desktops by manufacturer and model." breadcrumb="Models">
+<Layout title="ARM PC models by manufacturer · Are we ARM yet?" description="Find Linux support, firmware and hardware test results for Snapdragon, NVIDIA and MediaTek ARM laptops, tablets and desktops by manufacturer and model." breadcrumb="Models">
   <main class={`${SHELL} py-10 text-zinc-400`}>
     <h1 class="text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">ARM PC models</h1>
     <p class="mt-3 max-w-3xl">Browse {modelPages.length} models from {vendors.size} manufacturers. Choose a model to see what boots, which parts work on Linux and what still needs testing.</p>

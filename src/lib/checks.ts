@@ -74,6 +74,7 @@ const WHERE_LISTED = ['touchscreen', 'fingerprint', 'modem', 'hdmi'];
 const DESKS = new Set(['desktop', 'devkit', 'all-in-one']);
 function notOn(model: Subject, check: string): Finding | null {
   if (NVIDIA.has(model.generation) && QUALCOMM_ONLY.includes(check)) return { state: 'absent', note: 'A Qualcomm processor. NVIDIA machines have no such part.', basis: 'maker-spec' };
+  if (model.generation.startsWith('mt') && QUALCOMM_ONLY.includes(check)) return { state: 'absent', note: 'A Qualcomm processor. MediaTek machines have no such part.', basis: 'maker-spec' };
   if ((model.form === 'desktop' || model.form === 'devkit') && LAPTOP_ONLY.includes(check)) return { state: 'absent', note: 'A desktop or mini PC, without a screen, keyboard, touchpad, battery, camera or microphone of its own.', basis: 'maker-spec' };
   if (model.form === 'all-in-one' && ALL_IN_ONE_LACKS.includes(check)) return { state: 'absent', note: 'An all-in-one, with a screen of its own and no built-in keyboard, touchpad or battery.', basis: 'maker-spec' };
   return null;

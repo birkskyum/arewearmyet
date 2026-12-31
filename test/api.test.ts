@@ -104,6 +104,14 @@ test('finds a machine by its device tree, then by its model number', async () =>
   const chromebook = await call('GET', '/api/match?compatible=google,lazor-rev1');
   assert.equal(chromebook.body.model, 'acer-chromebook-spin-513-cp513-1h');
   assert.equal(chromebook.body.family, 'arm-dragon-google');
+  // A MediaTek Chromebook is found the same way, and has no family yet
+  const mediatek = await call('GET', '/api/match?compatible=google,krane-sku176,google,krane,mediatek,mt8183'.replace(/,(google|mediatek),/g, '%20$1,'));
+  assert.equal(mediatek.body.model, 'lenovo-chromebook-duet');
+  assert.equal(mediatek.body.family, null);
+  // Several models are on the Hana board with one tree between them, so none is named and the hint lists them
+  const hana = await call('GET', '/api/match?compatible=google,hana-rev6');
+  assert.equal(hana.body.model, null);
+  assert.match(hana.body.hint, /lenovo-chromebook-s330/);
   assert.equal((await call('GET', '/api/match?compatible=google,mica')).body.family, 'arm-dragon-google');
 });
 

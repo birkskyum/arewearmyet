@@ -1,7 +1,8 @@
 # Every ARM PC model the board tracks. One entry per hardware model. Variants
 # that Linux describes with separate device trees are listed inside it.
 #
-#   generation     x1 (Snapdragon X), x2 (Snapdragon X2), 8cx (8cx Gen 3), c (Snapdragon C) or 7c (Snapdragon 7c)
+#   generation     x1 (Snapdragon X), x2 (Snapdragon X2), 8cx (8cx Gen 3), c (Snapdragon C) or 7c (Snapdragon 7c),
+#                  or a MediaTek Chromebook's part number, like mt8186
 #   chips          the processors it's sold with
 #   variants       one per device tree. compatible is the tree's first
 #                  compatible string, also for trees that are only posted or
@@ -263,6 +264,276 @@ models:
     sources:
       - https://news.acer.com/acer-broadens-portfolio
       - https://www.notebookcheck.net/Acer-Swift-Spin-14-AI-SFSP14-Q51T-Reviews-and-Specs.1393057.0.html
+
+  - id: acer-chromebook-r13
+    vendor: "Acer"
+    name: "Chromebook R13"
+    generation: mt8173
+    form: 2-in-1
+    released: "2016-09"
+    chips: ["MT8173"]
+    model_numbers: ["CB5-312T"]
+    variants:
+      - { compatible: "google,elm-rev8" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Elm. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8173-elm.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_oak/readme.md
+
+  - id: acer-chromebook-314-cb314-2h
+    vendor: "Acer"
+    name: "Chromebook 314 (CB314-2H)"
+    generation: mt8183
+    chips: ["MT8183"]
+    model_numbers: ["CB314-2H", "CB314-2HT"]
+    variants:
+      - { compatible: "google,cozmo" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Cozmo. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-cozmo.dts
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_kukui/readme.md
+
+  - id: acer-chromebook-spin-311-cp311-3h
+    vendor: "Acer"
+    name: "Chromebook Spin 311 (CP311-3H)"
+    generation: mt8183
+    form: 2-in-1
+    released: "2020-06"
+    chips: ["MT8183"]
+    model_numbers: ["CP311-3H"]
+    variants:
+      - { compatible: "google,juniper-sku16" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Juniper. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-juniper-sku16.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_kukui/readme.md
+
+  - id: acer-chromebook-311-cb311-11h
+    vendor: "Acer"
+    name: "Chromebook 311 (CB311-11H)"
+    generation: mt8183
+    chips: ["MT8183"]
+    model_numbers: ["CB311-11H", "CB311-11HT"]
+    variants:
+      - { compatible: "google,juniper-sku17" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Kenzo. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-kenzo.dts
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_kukui/readme.md
+
+  - id: acer-chromebook-spin-311-r722t
+    vendor: "Acer"
+    name: "Chromebook Spin 311 (R722T)"
+    generation: mt8183
+    form: 2-in-1
+    released: "2021"
+    chips: ["MT8183"]
+    model_numbers: ["R722T"]
+    variants:
+      - { compatible: "google,pico-sku1" }
+      - { compatible: "google,pico-sku2" }
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Pico."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-pico.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+
+  - id: acer-chromebook-311-c722
+    vendor: "Acer"
+    name: "Chromebook 311 (C722)"
+    generation: mt8183
+    chips: ["MT8183"]
+    model_numbers: ["C722", "C722T"]
+    variants:
+      - { compatible: "google,willow-sku0" }
+      - { compatible: "google,willow-sku1" }
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Willow."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-willow-sku0.dts
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: acer-chromebook-311-c723
+    vendor: "Acer"
+    name: "Chromebook 311 (C723)"
+    generation: mt8186
+    chips: ["MT8186"]
+    model_numbers: ["C723", "C723T"]
+    variants:
+      - { compatible: "google,voltorb" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Voltorb. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8186-corsola-voltorb.dts
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_corsola/readme.md
+
+  - id: acer-chromebook-spin-311-r724t
+    vendor: "Acer"
+    name: "Chromebook Spin 311 (R724T)"
+    generation: mt8186
+    form: 2-in-1
+    chips: ["MT8186"]
+    model_numbers: ["R724T"]
+    variants:
+      - { compatible: "google,squirtle" }
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Squirtle."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8186-corsola-squirtle.dts
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: acer-chromebook-tab-311
+    vendor: "Acer"
+    name: "Chromebook Tab 311"
+    generation: mt8186
+    form: tablet
+    chips: ["MT8186"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Wyrdeer."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/corsola/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: acer-chromebook-311-c725
+    vendor: "Acer"
+    name: "Chromebook 311 (C725)"
+    generation: mt8189
+    chips: ["MT8189"]
+    model_numbers: ["C725", "C725T"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Jye."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: acer-chromebook-311-cboa311-2h
+    vendor: "Acer"
+    name: "Chromebook 311 (CBOA311-2H)"
+    generation: mt8189
+    chips: ["MT8189"]
+    model_numbers: ["CBOA311-2H", "CBOA311-2HT", "CBO311-2H", "CBO311-2HT"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Starros. Acer also sells it as the Gateway Chromebook 311."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: acer-chromebook-314-c925
+    vendor: "Acer"
+    name: "Chromebook 314 (C925)"
+    generation: mt8189
+    chips: ["MT8189"]
+    model_numbers: ["C925", "C925T", "CBOA314-2H", "CBOA314-2HT", "CBO314-2H", "CBO314-2HT"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Grogu. Acer also sells it as the Gateway Chromebook 314."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: acer-chromebook-315-cb315-8h
+    vendor: "Acer"
+    name: "Chromebook 315 (CB315-8H)"
+    generation: mt8189
+    chips: ["MT8189"]
+    model_numbers: ["CB315-8H", "CB315-8HT"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Shaak."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: acer-chromebook-spin-311-r725t
+    vendor: "Acer"
+    name: "Chromebook Spin 311 (R725T)"
+    generation: mt8189
+    form: 2-in-1
+    chips: ["MT8189"]
+    model_numbers: ["R725T"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Baze."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: acer-chromebook-514-cb514-2h
+    vendor: "Acer"
+    name: "Chromebook 514 (CB514-2H)"
+    generation: mt8192
+    released: "2021-10"
+    chips: ["MT8192"]
+    model_numbers: ["CB514-2H", "CB514-2HT"]
+    variants:
+      - { compatible: "google,spherion-rev3" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Spherion. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8192-asurada-spherion-r0.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_asurada/readme.md
+
+  - id: acer-chromebook-spin-513-cp513-2h
+    vendor: "Acer"
+    name: "Chromebook Spin 513 (CP513-2H)"
+    generation: mt8195
+    form: 2-in-1
+    chips: ["MT8195"]
+    model_numbers: ["CP513-2H"]
+    variants:
+      - { compatible: "google,tomato-rev1" }
+      - { compatible: "google,tomato-rev2" }
+      - { compatible: "google,tomato-rev4" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Tomato. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8195-cherry-tomato-r1.dts
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_cherry/readme.md
+
+  - id: acer-chromebook-plus-spin-514-cp514-5hn
+    vendor: "Acer"
+    name: "Chromebook Plus Spin 514 (CP514-5HN)"
+    generation: mt8196
+    form: 2-in-1
+    chips: ["MT8196"]
+    model_numbers: ["CP514-5HN", "CPE594-2N", "CPE584-1N"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Hylia."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/rauru/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
 
 
   # Anduril
@@ -648,6 +919,275 @@ models:
       - https://www.howtogeek.com/the-first-snapdragon-x2-laptops-arrive-in-the-usheres-what-you-need-to-know/
       - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
 
+  - id: asus-chromebook-c202xa-and-c203xa
+    vendor: "ASUS"
+    name: "Chromebook C202XA and C203XA"
+    generation: mt8173
+    released: "2019-12"
+    chips: ["MT8173"]
+    model_numbers: ["C202XA", "C203XA"]
+    variants:
+      - { compatible: "google,hana-rev6" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Hana. Google sold several Chromebooks on this board, and Linux has one tree for them all. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8173-elm-hana.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_oak/readme.md
+
+  - id: asus-chromebook-flip-cm3-cm3200fva
+    vendor: "ASUS"
+    name: "Chromebook Flip CM3 (CM3200FVA)"
+    generation: mt8183
+    form: 2-in-1
+    chips: ["MT8183"]
+    model_numbers: ["CM3200FVA"]
+    variants:
+      - { compatible: "google,damu" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Damu. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-damu.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_kukui/readme.md
+
+  - id: asus-chromebook-detachable-cm3
+    vendor: "ASUS"
+    name: "Chromebook Detachable CM3"
+    generation: mt8183
+    form: tablet
+    chips: ["MT8183"]
+    model_numbers: ["CM3000"]
+    variants:
+      - { compatible: "google,kakadu-rev3" }
+      - { compatible: "google,kakadu-rev3-sku22" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Kakadu. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8183-kukui-kakadu.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_kukui/readme.md
+
+  - id: asus-chromebook-detachable-cz1
+    vendor: "ASUS"
+    name: "Chromebook Detachable CZ1"
+    generation: mt8183
+    form: tablet
+    released: "2021-06"
+    chips: ["MT8183"]
+    variants:
+      - { compatible: "google,katsu-sku32" }
+      - { compatible: "google,katsu-sku38" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Katsu. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8183-kukui-katsu-sku32.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_kukui/readme.md
+
+  - id: asus-chromebook-cz11-and-cz12-mt8186
+    vendor: "ASUS"
+    name: "Chromebook CZ11 and CZ12 (MT8186)"
+    generation: mt8186
+    released: "2024-06"
+    chips: ["MT8186"]
+    model_numbers: ["CZ1104CM2A", "CZ1204CM2A"]
+    variants:
+      - { compatible: "google,chinchou-sku0" }
+      - { compatible: "google,chinchou-sku1" }
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Chinchou. Linux has one tree that the CZ11 and CZ12 share with their Flip versions."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8186-corsola-chinchou-sku0.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+
+  - id: asus-chromebook-cz11-flip-and-cz12-flip-mt8186
+    vendor: "ASUS"
+    name: "Chromebook CZ11 Flip and CZ12 Flip (MT8186)"
+    generation: mt8186
+    form: 2-in-1
+    released: "2024-06"
+    chips: ["MT8186"]
+    model_numbers: ["CZ1104FM2A", "CZ1204FM2A"]
+    variants:
+      - { compatible: "google,chinchou-sku16" }
+      - { compatible: "google,chinchou-sku1" }
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Chinchou360. Linux has one tree that the CZ11 and CZ12 share with their Flip versions."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8186-corsola-chinchou-sku16.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+
+  - id: asus-chromebook-cm14-cm1402c
+    vendor: "ASUS"
+    name: "Chromebook CM14 (CM1402C)"
+    generation: mt8186
+    released: "2023-03"
+    chips: ["MT8186"]
+    model_numbers: ["CM1402C"]
+    variants:
+      - { compatible: "google,tentacruel-sku327681" }
+      - { compatible: "google,tentacruel-sku327683" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Tentacool. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8186-corsola-tentacool-sku327681.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_corsola/readme.md
+
+  - id: asus-chromebook-cm14-flip-cm1402f
+    vendor: "ASUS"
+    name: "Chromebook CM14 Flip (CM1402F)"
+    generation: mt8186
+    form: 2-in-1
+    released: "2023-03"
+    chips: ["MT8186"]
+    model_numbers: ["CM1402F"]
+    variants:
+      - { compatible: "google,tentacruel-sku262147" }
+      - { compatible: "google,tentacruel-sku262151" }
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Tentacruel."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8186-corsola-tentacruel-sku262144.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+
+  - id: asus-chromebook-cm30-detachable
+    vendor: "ASUS"
+    name: "Chromebook CM30 Detachable"
+    generation: mt8186
+    form: tablet
+    chips: ["MT8186"]
+    model_numbers: ["CM3001"]
+    variants:
+      - { compatible: "google,starmie-sku0" }
+      - { compatible: "google,starmie-sku1" }
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Starmie."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8186-corsola-starmie-sku0.dts
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: asus-chromebook-cz11-and-cz12-mt8189
+    vendor: "ASUS"
+    name: "Chromebook CZ11 and CZ12 (MT8189)"
+    generation: mt8189
+    released: "2026-01"
+    chips: ["MT8189"]
+    model_numbers: ["CZ1104C", "CZ1204C"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Anakin."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+
+  - id: asus-chromebook-cz11-flip-and-cz12-flip-mt8189
+    vendor: "ASUS"
+    name: "Chromebook CZ11 Flip and CZ12 Flip (MT8189)"
+    generation: mt8189
+    form: 2-in-1
+    released: "2026-01"
+    chips: ["MT8189"]
+    model_numbers: ["CZ1104F", "CZ1204F"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Anakin360."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+
+  - id: asus-chromebook-cm14-cm1405
+    vendor: "ASUS"
+    name: "Chromebook CM14 (CM1405)"
+    generation: mt8189
+    released: "2026-03"
+    chips: ["MT8189"]
+    model_numbers: ["CM1405", "CM1406", "CL1405", "CL1406"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Tarkin."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+
+  - id: asus-chromebook-cm15-cm1505
+    vendor: "ASUS"
+    name: "Chromebook CM15 (CM1505)"
+    generation: mt8189
+    released: "2026-03"
+    chips: ["MT8189"]
+    model_numbers: ["CM1505", "CL1505"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Phasma."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+
+  - id: asus-chromebook-cm32-detachable
+    vendor: "ASUS"
+    name: "Chromebook CM32 Detachable"
+    generation: mt8189
+    form: tablet
+    released: "2026-04"
+    chips: ["MT8189"]
+    model_numbers: ["CM3206DM4A", "CL3206DM4A"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Padme."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+
+  - id: asus-chromebook-flip-cm3-cm3200fm1a
+    vendor: "ASUS"
+    name: "Chromebook Flip CM3 (CM3200FM1A)"
+    generation: mt8192
+    form: 2-in-1
+    chips: ["MT8192"]
+    model_numbers: ["CM3200FM1A"]
+    variants:
+      - { compatible: "google,hayato-rev1" }
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Hayato."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8192-asurada-hayato-r1.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+
+
+  # Centerm
+  - id: centerm-chromebook-m311a
+    vendor: "Centerm"
+    name: "Chromebook M311A"
+    generation: mt8186
+    chips: ["MT8186"]
+    model_numbers: ["M311A"]
+    variants:
+      - { compatible: "google,ponyta-sku0" }
+      - { compatible: "google,ponyta-sku1" }
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Ponyta."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8186-corsola-ponyta-sku0.dts
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
 
   # Dell
   - id: dell-inspiron-14-5441
@@ -756,6 +1296,46 @@ models:
       - https://www.energystar.gov/productfinder/product/certified-computers/details/4689114
       - https://9to5google.com/2026/09/21/googlebook-launch/
 
+  - id: dell-chromebook-11-c1126m
+    vendor: "Dell"
+    name: "Chromebook 11 (C1126M)"
+    generation: mt8189
+    chips: ["MT8189"]
+    model_numbers: ["C1126M"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Vader."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: dell-chromebook-11-2-in-1-c1126m
+    vendor: "Dell"
+    name: "Chromebook 11 2-in-1 (C1126M)"
+    generation: mt8189
+    form: 2-in-1
+    chips: ["MT8189"]
+    model_numbers: ["C1126M"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Vader360."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: dell-chromebook-14-c1426m
+    vendor: "Dell"
+    name: "Chromebook 14 (C1426M)"
+    generation: mt8189
+    chips: ["MT8189"]
+    model_numbers: ["C1426M"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Sidious."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
 
   # Dynabook
   - id: dynabook-xd5
@@ -796,6 +1376,32 @@ models:
       - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dtsi
       - https://helentech.jp/special/chromeos-board-codename-list/
 
+  - id: dynabook-chromebook-c11
+    vendor: "Dynabook"
+    name: "Chromebook C11"
+    generation: mt8186
+    form: 2-in-1
+    chips: ["MT8186"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Ponyta360. Linux has trees for Ponyta, the laptop version of its board."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/corsola/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: dynabook-chromebook-c70
+    vendor: "Dynabook"
+    name: "Chromebook C70"
+    generation: mt8186
+    form: tablet
+    chips: ["MT8186"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Wugtrio."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/corsola/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
 
   # Fujitsu
   - id: fujitsu-fmv-note-u-snapdragon
@@ -812,6 +1418,20 @@ models:
       - https://github.com/turbineBMW/omarchy-hardware-reports/issues/70
       - https://pc.watch.impress.co.jp/docs/column/ubiq/2077242.html
       - https://www.fmworld.net/fmv/note_u_q/2610/spec/
+
+  - id: fujitsu-fmv-chromebook-11k
+    vendor: "Fujitsu"
+    name: "FMV Chromebook 11K"
+    generation: mt8186
+    form: 2-in-1
+    chips: ["MT8186"]
+    model_numbers: ["FMVWK", "FMVCB"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Kyogre."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/corsola/Kconfig
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
 
 
   # Honor
@@ -1195,10 +1815,12 @@ models:
       - { compatible: "google,coachz-sku0" }
     boot: depthcharge
     bootloader: unlockable
-    notes: "Google's board name for it is CoachZ."
+    linux_image: boots
+    notes: "Google's board name for it is CoachZ. Velvet OS's Debian image starts on it."
     sources:
       - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi
       - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_trogdor/readme.md
 
   - id: hp-fortis-11-g9-q-chromebook
     vendor: "HP"
@@ -1213,6 +1835,160 @@ models:
     sources:
       - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/qcom/sc7180-trogdor-kingoftown.dts
       - https://helentech.jp/special/chromeos-board-codename-list/
+
+  - id: hp-chromebook-x360-11mk-g3-ee
+    vendor: "HP"
+    name: "Chromebook x360 11MK G3 EE"
+    generation: mt8183
+    form: 2-in-1
+    released: "2021-01"
+    chips: ["MT8183"]
+    variants:
+      - { compatible: "google,burnet" }
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Burnet."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-burnet.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+
+  - id: hp-chromebook-11mk-g9-ee
+    vendor: "HP"
+    name: "Chromebook 11MK G9 EE"
+    generation: mt8183
+    released: "2021-01"
+    chips: ["MT8183"]
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Esche. Linux has no tree of its own for it. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/kukui/Kconfig
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_kukui/readme.md
+
+  - id: hp-chromebook-11a
+    vendor: "HP"
+    name: "Chromebook 11a"
+    generation: mt8183
+    chips: ["MT8183"]
+    model_numbers: ["11a-na0xxx", "11a-ne0xxx"]
+    variants:
+      - { compatible: "google,kappa" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Kappa. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-kappa.dts
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_kukui/readme.md
+
+  - id: hp-chromebook-g1m-11
+    vendor: "HP"
+    name: "Chromebook G1m 11"
+    generation: mt8186
+    chips: ["MT8186"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Skitty."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/corsola/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: hp-fortis-g1m-11-chromebook
+    vendor: "HP"
+    name: "Fortis G1m 11 Chromebook"
+    generation: mt8186
+    released: "2024-12"
+    chips: ["MT8186"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Keldeo."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/corsola/Kconfig
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+
+  - id: hp-fortis-flip-g1m-11-chromebook
+    vendor: "HP"
+    name: "Fortis Flip G1m 11 Chromebook"
+    generation: mt8186
+    form: 2-in-1
+    released: "2024-12"
+    chips: ["MT8186"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Veluza."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/corsola/Kconfig
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+
+  - id: hp-chromebook-14a-14a-nm0
+    vendor: "HP"
+    name: "Chromebook 14a (14a-nm0)"
+    generation: mt8189
+    chips: ["MT8189"]
+    model_numbers: ["14a-nm0xxx"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Dooku."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: hp-fortis-g2m-11-chromebook
+    vendor: "HP"
+    name: "Fortis G2m 11 Chromebook"
+    generation: mt8189
+    chips: ["MT8189"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Kylo."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: hp-fortis-flip-g2m-11-chromebook
+    vendor: "HP"
+    name: "Fortis Flip G2m 11 Chromebook"
+    generation: mt8189
+    form: 2-in-1
+    chips: ["MT8189"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Jaina."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: hp-fortis-g2m-14-chromebook
+    vendor: "HP"
+    name: "Fortis G2m 14 Chromebook"
+    generation: mt8189
+    chips: ["MT8189"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Leia."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: hp-chromebook-x360-13b
+    vendor: "HP"
+    name: "Chromebook x360 13b"
+    generation: mt8195
+    form: 2-in-1
+    released: "2022-09"
+    chips: ["MT8195"]
+    model_numbers: ["13b-ca0xxx"]
+    variants:
+      - { compatible: "google,dojo-sku7" }
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Dojo."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8195-cherry-dojo-r1.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
 
 
   # HUMAIN
@@ -1569,10 +2345,12 @@ models:
       - { compatible: "google,wormdingler-sku1025" }
     boot: depthcharge
     bootloader: unlockable
-    notes: "Google's board name for it is Wormdingler."
+    linux_image: boots
+    notes: "Google's board name for it is Wormdingler. Velvet OS's Debian image starts on it."
     sources:
       - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/qcom/sc7180-trogdor-wormdingler.dtsi
       - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_trogdor/readme.md
 
   - id: lenovo-chromebook-duet-5
     vendor: "Lenovo"
@@ -1588,10 +2366,334 @@ models:
       - { compatible: "google,homestar" }
     boot: depthcharge
     bootloader: unlockable
-    notes: "Google's board name for it is Homestar."
+    linux_image: boots
+    notes: "Google's board name for it is Homestar. Velvet OS's Debian image starts on it."
     sources:
       - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/qcom/sc7180-trogdor-homestar.dtsi
       - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_trogdor/readme.md
+
+  - id: lenovo-n23-yoga-flex-11-and-300e-chromebook
+    vendor: "Lenovo"
+    name: "N23 Yoga, Flex 11 and 300e Chromebook"
+    generation: mt8173
+    form: 2-in-1
+    released: "2017-03"
+    chips: ["MT8173"]
+    variants:
+      - { compatible: "google,hana-rev6" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Hana. Google sold several Chromebooks on this board, and Linux has one tree for them all. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8173-elm-hana.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_oak/readme.md
+
+  - id: lenovo-chromebook-c330
+    vendor: "Lenovo"
+    name: "Chromebook C330"
+    generation: mt8173
+    form: 2-in-1
+    released: "2018-08"
+    chips: ["MT8173"]
+    variants:
+      - { compatible: "google,hana-rev6" }
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Hana. Google sold several Chromebooks on this board, and Linux has one tree for them all."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8173-elm-hana.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+
+  - id: lenovo-chromebook-s330
+    vendor: "Lenovo"
+    name: "Chromebook S330"
+    generation: mt8173
+    released: "2018-09"
+    chips: ["MT8173"]
+    variants:
+      - { compatible: "google,hana-rev6" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Hana. Google sold several Chromebooks on this board, and Linux has one tree for them all. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8173-elm-hana.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_oak/readme.md
+
+  - id: lenovo-100e-chromebook-2nd-gen-mediatek
+    vendor: "Lenovo"
+    name: "100e Chromebook 2nd Gen (MediaTek)"
+    generation: mt8173
+    released: "2019-02"
+    chips: ["MT8173"]
+    variants:
+      - { compatible: "google,hana-rev6" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Hana. Google sold several Chromebooks on this board, and Linux has one tree for them all. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8173-elm-hana.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_oak/readme.md
+
+  - id: lenovo-300e-chromebook-2nd-gen-mediatek
+    vendor: "Lenovo"
+    name: "300e Chromebook 2nd Gen (MediaTek)"
+    generation: mt8173
+    form: 2-in-1
+    released: "2019-02"
+    chips: ["MT8173"]
+    variants:
+      - { compatible: "google,hana-rev6" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Hana. Google sold several Chromebooks on this board, and Linux has one tree for them all. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8173-elm-hana.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_oak/readme.md
+
+  - id: lenovo-ideapad-flex-3-chromebook-mediatek
+    vendor: "Lenovo"
+    name: "IdeaPad Flex 3 Chromebook (MediaTek)"
+    generation: mt8183
+    form: 2-in-1
+    chips: ["MT8183"]
+    variants:
+      - { compatible: "google,fennel-sku1" }
+      - { compatible: "google,fennel-sku6" }
+      - { compatible: "google,fennel-sku7" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Fennel. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-fennel-sku1.dts
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_kukui/readme.md
+
+  - id: lenovo-ideapad-3-chromebook-mediatek
+    vendor: "Lenovo"
+    name: "IdeaPad 3 Chromebook (MediaTek)"
+    generation: mt8183
+    chips: ["MT8183"]
+    variants:
+      - { compatible: "google,fennel-sku2" }
+      - { compatible: "google,fennel-sku0" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Fennel14. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-fennel14-sku2.dts
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_kukui/readme.md
+
+  - id: lenovo-100e-chromebook-2nd-gen-mt8183
+    vendor: "Lenovo"
+    name: "100e Chromebook 2nd Gen (MT8183)"
+    generation: mt8183
+    chips: ["MT8183"]
+    variants:
+      - { compatible: "google,makomo-sku0" }
+      - { compatible: "google,makomo-sku1" }
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Makomo."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8183-kukui-jacuzzi-makomo-sku0.dts
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: lenovo-10e-chromebook-tablet
+    vendor: "Lenovo"
+    name: "10e Chromebook Tablet"
+    generation: mt8183
+    form: tablet
+    released: "2020-01"
+    chips: ["MT8183"]
+    variants:
+      - { compatible: "google,kodama-sku16" }
+      - { compatible: "google,kodama-sku272" }
+      - { compatible: "google,kodama-sku288" }
+      - { compatible: "google,kodama-sku32" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Kodama. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8183-kukui-kodama-sku16.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_kukui/readme.md
+
+  - id: lenovo-chromebook-duet
+    vendor: "Lenovo"
+    name: "Chromebook Duet"
+    generation: mt8183
+    form: tablet
+    released: "2020-01"
+    chips: ["MT8183"]
+    variants:
+      - { compatible: "google,krane-sku0" }
+      - { compatible: "google,krane-sku176" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Krane. Lenovo also sells it as the IdeaPad Duet Chromebook. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8183-kukui-krane-sku0.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_kukui/readme.md
+
+  - id: lenovo-ideapad-slim-3-chromebook-14m868
+    vendor: "Lenovo"
+    name: "IdeaPad Slim 3 Chromebook (14M868)"
+    generation: mt8186
+    released: "2023-01"
+    chips: ["MT8186"]
+    model_numbers: ["14M868"]
+    variants:
+      - { compatible: "google,steelix-sku393219" }
+      - { compatible: "google,steelix-sku393220" }
+      - { compatible: "google,steelix-sku393221" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Magneton. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8186-corsola-magneton-sku393216.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_corsola/readme.md
+
+  - id: lenovo-100e-chromebook-gen-4-mediatek
+    vendor: "Lenovo"
+    name: "100e Chromebook Gen 4 (MediaTek)"
+    generation: mt8186
+    released: "2023-01"
+    chips: ["MT8186"]
+    variants:
+      - { compatible: "google,steelix-sku196609" }
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Rusty."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8186-corsola-rusty-sku196608.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+
+  - id: lenovo-300e-yoga-chromebook-gen-4
+    vendor: "Lenovo"
+    name: "300e Yoga Chromebook Gen 4"
+    generation: mt8186
+    form: 2-in-1
+    released: "2023-01"
+    chips: ["MT8186"]
+    variants:
+      - { compatible: "google,steelix-sku131072" }
+      - { compatible: "google,steelix-sku131073" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Steelix. Velvet OS's Debian image starts on it."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8186-corsola-steelix-sku131072.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_corsola/readme.md
+
+  - id: lenovo-chromebook-duet-11-gen-9
+    vendor: "Lenovo"
+    name: "Chromebook Duet 11 Gen 9"
+    generation: mt8188
+    form: tablet
+    released: "2024-08"
+    chips: ["MT8188"]
+    variants:
+      - { compatible: "google,ciri-sku0" }
+      - { compatible: "google,ciri-sku1" }
+      - { compatible: "google,ciri-sku2" }
+      - { compatible: "google,ciri-sku3" }
+      - { compatible: "google,ciri-sku4" }
+      - { compatible: "google,ciri-sku5" }
+      - { compatible: "google,ciri-sku6" }
+      - { compatible: "google,ciri-sku7" }
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Ciri. The Chromebook Duet EDU G2 is the same model. Velvet OS's experimental Debian image starts on it, with a kernel made from ChromeOS's."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8188-geralt-ciri-sku0.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_geralt/readme.md
+
+  - id: lenovo-chromebook-m-14-gen-11
+    vendor: "Lenovo"
+    name: "Chromebook m 14 Gen 11"
+    generation: mt8189
+    chips: ["MT8189"]
+    model_numbers: ["14M8911"]
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Quigon. Velvet OS's experimental Debian image starts on it, with a kernel made from ChromeOS's. Its test lists the board as Obiwan, the 100e Gen 5's."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_skywalker/readme.md
+
+  - id: lenovo-chromebook-m-15-gen-10
+    vendor: "Lenovo"
+    name: "Chromebook m 15 Gen 10"
+    generation: mt8189
+    chips: ["MT8189"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Mace."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: lenovo-chromebook-100e-gen-5-mediatek
+    vendor: "Lenovo"
+    name: "Chromebook 100e Gen 5 (MediaTek)"
+    generation: mt8189
+    chips: ["MT8189"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Obiwan."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: lenovo-chromebook-500e-2-in-1-gen-5-mediatek
+    vendor: "Lenovo"
+    name: "Chromebook 500e 2-in-1 Gen 5 (MediaTek)"
+    generation: mt8189
+    form: 2-in-1
+    chips: ["MT8189"]
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Yoda."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/skywalker/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+
+  - id: lenovo-chromebook-plus-14-gen-10
+    vendor: "Lenovo"
+    name: "Chromebook Plus 14 Gen 10"
+    generation: mt8196
+    chips: ["MT8196"]
+    boot: depthcharge
+    bootloader: unlockable
+    linux_image: boots
+    notes: "Google's board name for it is Navi. Velvet OS's experimental Debian image starts on it, with a kernel made from ChromeOS's."
+    sources:
+      - https://github.com/coreboot/coreboot/blob/main/src/mainboard/google/rauru/Kconfig
+      - https://dl.google.com/dl/edgedl/chromeos/recovery/recovery2.json
+      - https://github.com/velvet-os/imagebuilder/blob/main/systems/chromebook_rauru/readme.md
 
 
   # Medion
@@ -1833,6 +2935,38 @@ models:
       - https://helentech.jp/special/chromeos-board-codename-list/
 
 
+  # Poin2
+  - id: poin2-chromebook-11c
+    vendor: "Poin2"
+    name: "Chromebook 11C"
+    generation: mt8173
+    released: "2017-11"
+    chips: ["MT8173"]
+    variants:
+      - { compatible: "google,hana-rev7" }
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Hanawl."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8173-elm-hana-rev7.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+
+  - id: poin2-chromebook-14
+    vendor: "Poin2"
+    name: "Chromebook 14"
+    generation: mt8173
+    released: "2017-08"
+    chips: ["MT8173"]
+    variants:
+      - { compatible: "google,hana-rev6" }
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Hana. Google sold several Chromebooks on this board, and Linux has one tree for them all."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8173-elm-hana.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
+
+
   # Prowise
   - id: prowise-chromebook-360-g1
     vendor: "Prowise"
@@ -1850,6 +2984,20 @@ models:
     sources:
       - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/qcom/sc7180-trogdor-pazquel360.dtsi
       - https://helentech.jp/special/chromeos-board-codename-list/
+
+  - id: prowise-chromebook-eduline-and-eduline-360
+    vendor: "Prowise"
+    name: "Chromebook Eduline and Eduline 360"
+    generation: mt8173
+    chips: ["MT8173"]
+    variants:
+      - { compatible: "google,hana-rev6" }
+    boot: depthcharge
+    bootloader: unlockable
+    notes: "Google's board name for it is Hana. Google sold several Chromebooks on this board, and Linux has one tree for them all."
+    sources:
+      - https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/mediatek/mt8173-elm-hana.dts
+      - https://www.chromium.org/chromium-os/developer-library/reference/development/developer-information-for-chrome-os-devices/
 
 
   # Qualcomm

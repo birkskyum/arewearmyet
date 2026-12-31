@@ -43,6 +43,74 @@
     "hash": "0628a3b67e43",
     "date": "2026-12-31"
   },
+  "acer-chromebook-r13": {
+    "hash": "0368d24bb5dd",
+    "date": "2026-12-31"
+  },
+  "acer-chromebook-314-cb314-2h": {
+    "hash": "3b8f688ea9c8",
+    "date": "2026-12-31"
+  },
+  "acer-chromebook-spin-311-cp311-3h": {
+    "hash": "307853ac17fc",
+    "date": "2026-12-31"
+  },
+  "acer-chromebook-311-cb311-11h": {
+    "hash": "f699d301df4f",
+    "date": "2026-12-31"
+  },
+  "acer-chromebook-spin-311-r722t": {
+    "hash": "924128de3d0b",
+    "date": "2026-12-31"
+  },
+  "acer-chromebook-311-c722": {
+    "hash": "d252b39b8723",
+    "date": "2026-12-31"
+  },
+  "acer-chromebook-311-c723": {
+    "hash": "6584373cfd03",
+    "date": "2026-12-31"
+  },
+  "acer-chromebook-spin-311-r724t": {
+    "hash": "274ce0738b07",
+    "date": "2026-12-31"
+  },
+  "acer-chromebook-tab-311": {
+    "hash": "d7e4388f0d5d",
+    "date": "2026-12-31"
+  },
+  "acer-chromebook-311-c725": {
+    "hash": "9625585ddc5e",
+    "date": "2026-12-31"
+  },
+  "acer-chromebook-311-cboa311-2h": {
+    "hash": "4bf291f4f89f",
+    "date": "2026-12-31"
+  },
+  "acer-chromebook-314-c925": {
+    "hash": "53f5ff0534ed",
+    "date": "2026-12-31"
+  },
+  "acer-chromebook-315-cb315-8h": {
+    "hash": "27958014ecd6",
+    "date": "2026-12-31"
+  },
+  "acer-chromebook-spin-311-r725t": {
+    "hash": "6dbe465e113c",
+    "date": "2026-12-31"
+  },
+  "acer-chromebook-514-cb514-2h": {
+    "hash": "f2bec4621703",
+    "date": "2026-12-31"
+  },
+  "acer-chromebook-spin-513-cp513-2h": {
+    "hash": "c5c5c0f71c5e",
+    "date": "2026-12-31"
+  },
+  "acer-chromebook-plus-spin-514-cp514-5hn": {
+    "hash": "f504dc323029",
+    "date": "2026-12-31"
+  },
   "anduril-bluechip": {
     "hash": "b771f194c5a4",
     "date": "2026-12-05"
@@ -123,6 +191,70 @@
     "hash": "05fb67dee164",
     "date": "2026-12-31"
   },
+  "asus-chromebook-c202xa-and-c203xa": {
+    "hash": "764f6d417b98",
+    "date": "2026-12-31"
+  },
+  "asus-chromebook-flip-cm3-cm3200fva": {
+    "hash": "aade91b438c9",
+    "date": "2026-12-31"
+  },
+  "asus-chromebook-detachable-cm3": {
+    "hash": "d829ac352096",
+    "date": "2026-12-31"
+  },
+  "asus-chromebook-detachable-cz1": {
+    "hash": "0470682071f8",
+    "date": "2026-12-31"
+  },
+  "asus-chromebook-cz11-and-cz12-mt8186": {
+    "hash": "e9805995bb2a",
+    "date": "2026-12-31"
+  },
+  "asus-chromebook-cz11-flip-and-cz12-flip-mt8186": {
+    "hash": "96e07ba12180",
+    "date": "2026-12-31"
+  },
+  "asus-chromebook-cm14-cm1402c": {
+    "hash": "dac4f062fe21",
+    "date": "2026-12-31"
+  },
+  "asus-chromebook-cm14-flip-cm1402f": {
+    "hash": "547e08c3d3b9",
+    "date": "2026-12-31"
+  },
+  "asus-chromebook-cm30-detachable": {
+    "hash": "e4424588fee9",
+    "date": "2026-12-31"
+  },
+  "asus-chromebook-cz11-and-cz12-mt8189": {
+    "hash": "72662596052b",
+    "date": "2026-12-31"
+  },
+  "asus-chromebook-cz11-flip-and-cz12-flip-mt8189": {
+    "hash": "50103c7612e3",
+    "date": "2026-12-31"
+  },
+  "asus-chromebook-cm14-cm1405": {
+    "hash": "b5c03cfe8f75",
+    "date": "2026-12-31"
+  },
+  "asus-chromebook-cm15-cm1505": {
+    "hash": "d5b157160ecf",
+    "date": "2026-12-31"
+  },
+  "asus-chromebook-cm32-detachable": {
+    "hash": "dab924d70f6e",
+    "date": "2026-12-31"
+  },
+  "asus-chromebook-flip-cm3-cm3200fm1a": {
+    "hash": "4b7ae53a7f90",
+    "date": "2026-12-31"
+  },
+  "centerm-chromebook-m311a": {
+    "hash": "47bc697a9281",
+    "date": "2026-12-31"
+  },
   "dell-inspiron-14-5441": {
     "hash": "af5c7195b236",
     "date": "2026-12-22"
@@ -147,6 +279,18 @@
     "hash": "0937821a68cc",
     "date": "2026-12-23"
   },
+  "dell-chromebook-11-c1126m": {
+    "hash": "02c1f36c66b6",
+    "date": "2026-12-31"
+  },
+  "dell-chromebook-11-2-in-1-c1126m": {
+    "hash": "7d390e13d1bd",
+    "date": "2026-12-31"
+  },
+  "dell-chromebook-14-c1426m": {
+    "hash": "00954dbb75c1",
+    "date": "2026-12-31"
+  },
   "dynabook-xd5": {
     "hash": "35a36b8e1153",
     "date": "2026-12-05"
@@ -155,9 +299,21 @@
     "hash": "c19a17696c93",
     "date": "2026-11-16"
   },
+  "dynabook-chromebook-c11": {
+    "hash": "ab4dd5675976",
+    "date": "2026-12-31"
+  },
+  "dynabook-chromebook-c70": {
+    "hash": "dc78ae063acd",
+    "date": "2026-12-31"
+  },
   "fujitsu-fmv-note-u-snapdragon": {
     "hash": "d99ea6401a94",
     "date": "2026-12-17"
+  },
+  "fujitsu-fmv-chromebook-11k": {
+    "hash": "71f7b611a646",
+    "date": "2026-12-31"
   },
   "honor-magicbook-art-14-snapdragon": {
     "hash": "19c34fbe2079",
@@ -240,12 +396,56 @@
     "date": "2026-12-05"
   },
   "hp-chromebook-x2-11": {
-    "hash": "08c758748bea",
-    "date": "2026-11-16"
+    "hash": "876cccb3e872",
+    "date": "2026-12-31"
   },
   "hp-fortis-11-g9-q-chromebook": {
     "hash": "635d39423b1b",
     "date": "2026-11-11"
+  },
+  "hp-chromebook-x360-11mk-g3-ee": {
+    "hash": "b96f33ce5506",
+    "date": "2026-12-31"
+  },
+  "hp-chromebook-11mk-g9-ee": {
+    "hash": "3fc07a5a126b",
+    "date": "2026-12-31"
+  },
+  "hp-chromebook-11a": {
+    "hash": "1e24df2f1e84",
+    "date": "2026-12-31"
+  },
+  "hp-chromebook-g1m-11": {
+    "hash": "27cb00af3b00",
+    "date": "2026-12-31"
+  },
+  "hp-fortis-g1m-11-chromebook": {
+    "hash": "e54ae15e0b7c",
+    "date": "2026-12-31"
+  },
+  "hp-fortis-flip-g1m-11-chromebook": {
+    "hash": "2909083d7799",
+    "date": "2026-12-31"
+  },
+  "hp-chromebook-14a-14a-nm0": {
+    "hash": "d1a339faff57",
+    "date": "2026-12-31"
+  },
+  "hp-fortis-g2m-11-chromebook": {
+    "hash": "e1db8325801c",
+    "date": "2026-12-31"
+  },
+  "hp-fortis-flip-g2m-11-chromebook": {
+    "hash": "6fbc43db40fa",
+    "date": "2026-12-31"
+  },
+  "hp-fortis-g2m-14-chromebook": {
+    "hash": "2dc3110f31d7",
+    "date": "2026-12-31"
+  },
+  "hp-chromebook-x360-13b": {
+    "hash": "05e02dd8876b",
+    "date": "2026-12-31"
   },
   "humain-horizon": {
     "hash": "82da70c2a797",
@@ -308,8 +508,8 @@
     "date": "2026-12-05"
   },
   "lenovo-ideapad-slim-5x-15q8y11": {
-    "hash": "eb76af8fab7d",
-    "date": "2026-12-05"
+    "hash": "8313dd8b4033",
+    "date": "2026-12-31"
   },
   "lenovo-thinkbook-14-gen-9-q8y": {
     "hash": "ac2b03c0b0da",
@@ -324,12 +524,88 @@
     "date": "2026-12-31"
   },
   "lenovo-chromebook-duet-3": {
-    "hash": "5e458d4aeed1",
-    "date": "2026-11-11"
+    "hash": "ebe8636f7897",
+    "date": "2026-12-31"
   },
   "lenovo-chromebook-duet-5": {
-    "hash": "c30c2f694a5d",
-    "date": "2026-11-11"
+    "hash": "3abdca634197",
+    "date": "2026-12-31"
+  },
+  "lenovo-n23-yoga-flex-11-and-300e-chromebook": {
+    "hash": "206daf5a0bf4",
+    "date": "2026-12-31"
+  },
+  "lenovo-chromebook-c330": {
+    "hash": "381987a353f6",
+    "date": "2026-12-31"
+  },
+  "lenovo-chromebook-s330": {
+    "hash": "6ae2d1b8aa26",
+    "date": "2026-12-31"
+  },
+  "lenovo-100e-chromebook-2nd-gen-mediatek": {
+    "hash": "f61b7ab40b23",
+    "date": "2026-12-31"
+  },
+  "lenovo-300e-chromebook-2nd-gen-mediatek": {
+    "hash": "a35eeaa197eb",
+    "date": "2026-12-31"
+  },
+  "lenovo-ideapad-flex-3-chromebook-mediatek": {
+    "hash": "954d5992c959",
+    "date": "2026-12-31"
+  },
+  "lenovo-ideapad-3-chromebook-mediatek": {
+    "hash": "9eef972a67b9",
+    "date": "2026-12-31"
+  },
+  "lenovo-100e-chromebook-2nd-gen-mt8183": {
+    "hash": "8f98eb70ea9a",
+    "date": "2026-12-31"
+  },
+  "lenovo-10e-chromebook-tablet": {
+    "hash": "966ea41e3ea6",
+    "date": "2026-12-31"
+  },
+  "lenovo-chromebook-duet": {
+    "hash": "4c2e12b1f136",
+    "date": "2026-12-31"
+  },
+  "lenovo-ideapad-slim-3-chromebook-14m868": {
+    "hash": "68afdc600df9",
+    "date": "2026-12-31"
+  },
+  "lenovo-100e-chromebook-gen-4-mediatek": {
+    "hash": "4cf9870e8e24",
+    "date": "2026-12-31"
+  },
+  "lenovo-300e-yoga-chromebook-gen-4": {
+    "hash": "d9b467d45a3c",
+    "date": "2026-12-31"
+  },
+  "lenovo-chromebook-duet-11-gen-9": {
+    "hash": "8a38d119d755",
+    "date": "2026-12-31"
+  },
+  "lenovo-chromebook-m-14-gen-11": {
+    "hash": "5f31c758c1db",
+    "date": "2026-12-31"
+  },
+  "lenovo-chromebook-m-15-gen-10": {
+    "hash": "b610c88ac717",
+    "date": "2026-12-31"
+  },
+  "lenovo-chromebook-100e-gen-5-mediatek": {
+    "hash": "953450b8e348",
+    "date": "2026-12-31"
+  },
+  "lenovo-chromebook-500e-2-in-1-gen-5-mediatek": {
+    "hash": "20c1eb13c861",
+    "date": "2026-12-31"
+  },
+  "lenovo-chromebook-plus-14-gen-10": {
+    "hash": "b8556634cb90",
+    "date": "2026-12-31"
   },
   "medion-sprchrgd-14-s1": {
     "hash": "883660e9e35e",
@@ -379,9 +655,21 @@
     "hash": "22d54e7ae973",
     "date": "2026-11-11"
   },
+  "poin2-chromebook-11c": {
+    "hash": "5cfd596084b7",
+    "date": "2026-12-31"
+  },
+  "poin2-chromebook-14": {
+    "hash": "4aa1074cca6a",
+    "date": "2026-12-31"
+  },
   "prowise-chromebook-360-g1": {
     "hash": "574be4eeedab",
     "date": "2026-11-11"
+  },
+  "prowise-chromebook-eduline-and-eduline-360": {
+    "hash": "37a0803953d5",
+    "date": "2026-12-31"
   },
   "qualcomm-snapdragon-dev-kit-for-windows": {
     "hash": "a9c2c039ddfa",
@@ -440,7 +728,7 @@
     "date": "2026-12-05"
   },
   "asus-novago-tp370ql": {
-    "hash": "3835d4e8c548",
+    "hash": "08169bdd9ef1",
     "date": "2026-12-31"
   },
   "dell-inspiron-14-3420-snapdragon": {
@@ -460,7 +748,7 @@
     "date": "2026-11-19"
   },
   "hp-envy-x2-snapdragon": {
-    "hash": "5d4f4bbc4b23",
+    "hash": "3aa682bc3d02",
     "date": "2026-12-31"
   },
   "huawei-matebook-e-2019": {
@@ -480,12 +768,12 @@
     "date": "2026-12-05"
   },
   "lenovo-miix-630": {
-    "hash": "1d67c518b08f",
-    "date": "2026-12-05"
+    "hash": "ac93f1f5462e",
+    "date": "2026-12-31"
   },
   "lenovo-yoga-c630": {
-    "hash": "44cf784f6146",
-    "date": "2026-12-05"
+    "hash": "c210e00fae88",
+    "date": "2026-12-31"
   },
   "microsoft-surface-pro-x": {
     "hash": "9136d52c5bb3",

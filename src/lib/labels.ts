@@ -171,7 +171,8 @@ export const GOOGLEBOOK_OMARCHY_LEGEND: Group[] = [
 
 // Chromebooks get the same columns, with ChromeOS's bootloader, which starts another system in developer mode
 export const CHROMEBOOK_OMARCHY_LEGEND: Group[] = GOOGLEBOOK_OMARCHY_LEGEND.map((group, i) =>
-  i === 0 ? { ...group, question: `Whether ChromeOS's bootloader lets owners start another system. Developer mode does, and turning it on wipes the laptop.` } : group,
+  i === 0 ? { ...group, question: `Whether ChromeOS's bootloader lets owners start another system. Developer mode does, and turning it on wipes the laptop.` }
+    : i === 1 ? { ...group, question: `The description of the hardware that Linux needs, in Omarchy's kernel.` } : group,
 );
 
 // The upstream view, which is its device tree in Linux itself
@@ -356,7 +357,7 @@ export function nvidiaLinuxCell(model: NvidiaModel): Cell {
   return cell(STATES.nvidiaLinux, model.linux);
 }
 
-export const GENERATION: Record<string, string> = { x1: 'Snapdragon X1', x2: 'Snapdragon X2', '8cx': 'Snapdragon 8cx Gen 3', '8cx-gen1': 'Snapdragon 8cx Gen 1 and 2', '850': 'Snapdragon 850', '835': 'Snapdragon 835', c: 'Snapdragon C', '7c': 'Snapdragon 7c', n1x: 'NVIDIA N1x', gb10: 'NVIDIA GB10' };
+export const GENERATION: Record<string, string> = { x1: 'Snapdragon X1', x2: 'Snapdragon X2', '8cx': 'Snapdragon 8cx Gen 3', '8cx-gen1': 'Snapdragon 8cx Gen 1 and 2', '850': 'Snapdragon 850', '835': 'Snapdragon 835', c: 'Snapdragon C', '7c': 'Snapdragon 7c', mt8173: 'MediaTek MT8173', mt8183: 'MediaTek Kompanio 500', mt8186: 'MediaTek Kompanio 520', mt8188: 'MediaTek Kompanio 838', mt8189: 'MediaTek Kompanio 540', mt8192: 'MediaTek Kompanio 820', mt8195: 'MediaTek Kompanio 1200', mt8196: 'MediaTek Kompanio Ultra 910', n1x: 'NVIDIA N1x', gb10: 'NVIDIA GB10' };
 
 // The choices a column header's filter offers, one per state, in legend order. "Linux 6.x" and
 // "systemd 2xx" stand for any release, so their filter choices say so.

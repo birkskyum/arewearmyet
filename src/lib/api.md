@@ -204,7 +204,7 @@ curl 'https://arewearmyet.com/api/match?compatible=lenovo,yoga-slim7x'
 }
 ```
 
-`by` is `hardware IDs`, `compatible` or `model number`. `family` is the line a pull request for the computer opens with. It is `arm-dragon-msft` for a Snapdragon PC that came with Windows, `arm-dragon-google` for a Chromebook or Googlebook, and `arm-nvidia` for an NVIDIA machine. An NVIDIA machine starts through ACPI (`"boot": "acpi"`), has no hardware ID list or device tree, and is found by the model number in `product`, `sku` or `family` together with `vendor`. `kernels` is the `linux-omarchy` version on each of Omarchy's channels when the site was last built, to tell a computer that is behind. A computer the board doesn't know gets `{"model": null, "by": null, "hint": "..."}` with status `200`.
+`by` is `hardware IDs`, `compatible` or `model number`. `family` is the line a pull request for the computer opens with. It is `arm-dragon-msft` for a Snapdragon PC that came with Windows, `arm-dragon-google` for a Chromebook or Googlebook with a Snapdragon chip, and `arm-nvidia` for an NVIDIA machine. It is `null` for a Chromebook with a MediaTek chip, which Omarchy has no family for yet. Several Chromebooks can share one device tree, and then `model` is `null` and `hint` names them. An NVIDIA machine starts through ACPI (`"boot": "acpi"`), has no hardware ID list or device tree, and is found by the model number in `product`, `sku` or `family` together with `vendor`. `kernels` is the `linux-omarchy` version on each of Omarchy's channels when the site was last built, to tell a computer that is behind. A computer the board doesn't know gets `{"model": null, "by": null, "hint": "..."}` with status `200`.
 
 ### `GET /api/owners`
 

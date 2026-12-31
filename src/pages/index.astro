@@ -5,7 +5,7 @@ import Family from '../components/Family.astro';
 import Progress from '../components/Progress';
 import StatusTable from '../components/StatusTable';
 import status from '../data/status.json';
-import { ANNOUNCED, CHROMEBOOK_OMARCHY_LEGEND, FILTERS, GOOGLEBOOK_OMARCHY_LEGEND, GOOGLEBOOK_UPSTREAM_LEGEND, NVIDIA_OMARCHY_LEGEND, NVIDIA_UPSTREAM_LEGEND, OMARCHY_LEGEND, TONE, UPSTREAM_LEGEND } from '../lib/labels';
+import { ANNOUNCED, CHROMEBOOK_OMARCHY_LEGEND, FILTERS, GENERATION, GOOGLEBOOK_OMARCHY_LEGEND, GOOGLEBOOK_UPSTREAM_LEGEND, NVIDIA_OMARCHY_LEGEND, NVIDIA_UPSTREAM_LEGEND, OMARCHY_LEGEND, TONE, UPSTREAM_LEGEND } from '../lib/labels';
 import { PILL } from '../lib/tones';
 import { board, boardUrl } from '../lib/board.server';
 import { PARTS, PART_OPTIONS } from '../lib/parts';
@@ -89,6 +89,8 @@ const googlebookViews = [
   ] },
   hardwareView({ id: 'omarchy', header: GOOGLEBOOK_OMARCHY_LEGEND[3].column, question: GOOGLEBOOK_OMARCHY_LEGEND[3].question, options: FILTERS.googlebookOmarchy }),
 ];
+// The Snapdragon 7c first, then MediaTek's chips by part number, as many as the table has
+const chromebookChips = [...new Set(chromebooks.map((row) => row.generation))].sort().map((key) => ({ key, label: GENERATION[key] }));
 const chromebookViews = [
   { ...googlebookViews[0], columns: [...googlebookViews[0].columns.map((column, i) => ({ ...column, question: CHROMEBOOK_OMARCHY_LEGEND[i].question })), HARDWARE_DOTS] },
   { ...googlebookViews[1], columns: [{ ...googlebookViews[1].columns[0], options: FILTERS.chromebookDeviceTree }] },
@@ -265,9 +267,9 @@ import { SHELL } from '../lib/shell';
       </div>
     </Family>
 
-    <Family id="chromebooks" chips="google" title="Chromebooks with Snapdragon" total={chromebooks.length}>
+    <Family id="chromebooks" chips="google" title="Chromebooks" total={chromebooks.length}>
       <p class="max-w-3xl text-sm text-zinc-400">
-        Arm Chromebooks start through ChromeOS's bootloader instead of UEFI, so like the Googlebooks they need no ACPI tables or hardware IDs, and Omarchy's ARM image doesn't start on them. Their device trees have been in Linux for years, so what they need is a Linux image built for that bootloader, which developer mode lets them start.
+        Arm Chromebooks start through ChromeOS's bootloader instead of UEFI, so like the Googlebooks they need no ACPI tables or hardware IDs, and Omarchy's ARM image doesn't start on them. Developer mode lets them start one built for that bootloader. Linux has device trees for most of them, but not yet for the ones with MediaTek's Kompanio 540 and Kompanio Ultra 910. Omarchy's kernel package carries none of these trees yet. The Debian images from <a class={LINK} href="https://github.com/velvet-os/imagebuilder">Velvet OS</a> already start on the models marked Starts under Bring-up.
       </p>
       <div class="group/views mt-4" data-views data-view="hardware">
         <ViewState prefix="chromebook-" views={chromebookViews.map((v) => v.id)} />
@@ -281,7 +283,7 @@ import { SHELL } from '../lib/shell';
           <Legend title="What the labels mean" groups={GOOGLEBOOK_UPSTREAM_LEGEND} />
         </div>
         <div class="mt-4">
-          <StatusTable client:load family="chromebooks" views={chromebookViews} chips={[{ key: '7c', label: 'Snapdragon 7c' }]} urlPrefix="chromebook-" exportName="arewearmyet-chromebooks" exportTitle="Chromebooks with Snapdragon" />
+          <StatusTable client:load family="chromebooks" views={chromebookViews} chips={chromebookChips} urlPrefix="chromebook-" exportName="arewearmyet-chromebooks" exportTitle="Chromebooks" />
         </div>
       </div>
     </Family>
