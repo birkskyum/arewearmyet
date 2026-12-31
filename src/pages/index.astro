@@ -154,11 +154,13 @@ import { SHELL } from '../lib/shell';
       <ChipPills client:load groups={PROGRESS_GROUPS} counts={progressCounts(models)} />
     </ModeSwitch>
 
-    <Progress client:load groups={PROGRESS_GROUPS} parts={PROGRESS_PARTS} />
-
     <Group id="snapdragon-pcs" chips="x1 x2 older c" title="Snapdragon PCs" total={current.length + older.length + entry.length}>
       Laptops, tablets and desktops sold with Windows or Linux. They start through UEFI and need a device tree, hardware IDs and firmware. Until Omarchy 4.6 is out, <a class={LINK} href="/docs/install">install from the edge image</a>, which has the newest fixes for these machines. <a class={LINK} href="#chromebooks-and-googlebooks">Chromebooks and Googlebooks</a> are further down.
     </Group>
+
+    <div data-chips="x1 x2 older c">
+      <Progress client:load id="progress" title="Snapdragon PCs" groups={PROGRESS_GROUPS.filter((group) => group.maker === 'Snapdragon')} parts={PROGRESS_PARTS} />
+    </div>
 
     <Family id="snapdragon" chips="x1 x2" title="Snapdragon X1 and X2" total={current.length}>
       <div class="group/views" data-views data-view="hardware">
@@ -215,6 +217,10 @@ import { SHELL } from '../lib/shell';
       Laptops and desktops with NVIDIA's N1x and GB10 chips. They start through UEFI and describe their own hardware, so a model needs only a kernel with the drivers.
     </Group>
 
+    <div data-chips="n1x gb10">
+      <Progress client:visible id="progress-nvidia" title="NVIDIA PCs" groups={PROGRESS_GROUPS.filter((group) => group.maker === 'NVIDIA')} parts={PROGRESS_PARTS} />
+    </div>
+
     <Family id="nvidia" chips="n1x gb10" title="NVIDIA N1x and GB10" total={nvidia.length}>
       <p class="max-w-3xl text-sm text-zinc-400">
         NVIDIA's ARM laptops and desktops start through ACPI, so they need no device tree or hardware IDs. Omarchy's kernel carries the patches they need, which Linux itself doesn't have yet, so what counts here is whether someone has booted into Omarchy on them.
@@ -242,6 +248,10 @@ import { SHELL } from '../lib/shell';
     <Group id="chromebooks-and-googlebooks" chips="google" title="Chromebooks and Googlebooks" total={googlebooks.length + chromebooks.length}>
       They start through Google's own boot software instead of UEFI, so getting past the bootloader comes first.
     </Group>
+
+    <div data-chips="google">
+      <Progress client:visible id="progress-google" title="Chromebooks and Googlebooks" groups={PROGRESS_GROUPS.filter((group) => group.maker === '')} parts={PROGRESS_PARTS} />
+    </div>
 
     <Family id="googlebooks" chips="google" title="Googlebooks with Snapdragon" total={googlebooks.length}>
       <p class="max-w-3xl text-sm text-zinc-400">

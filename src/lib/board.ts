@@ -1,4 +1,4 @@
-// All seven Solid islands wait for one shared, preloaded snapshot before hydrating.
+// All the Solid islands wait for one shared, preloaded snapshot before hydrating.
 // Use its content hash from the HTML so that a refresh cannot mix builds.
 type Board = typeof import('./board.server').board;
 

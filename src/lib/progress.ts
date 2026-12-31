@@ -1,5 +1,5 @@
-// The bars at the top of the home page count every model on it, and its buttons narrow them to one kind
-// of chip. Every model's state in each bar is worked out here at build time, so the island only counts
+// The bars under each group's heading on the home page count its models, and the buttons in the sticky bar narrow them
+// to one kind of chip. Every model's state in each bar is worked out here at build time, so the island only counts
 import status from '../data/status.json';
 import { bootableCell, googlebookOmarchyCell, nvidiaOmarchyCell, type Cell } from './labels';
 import { PARTS, modelParts } from './parts';

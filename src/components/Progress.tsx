@@ -1,5 +1,5 @@
-// The bars at the top of the home page, which count every model on it, or the chip chosen with the buttons in the
-// sticky bar (ChipPills.tsx). What works shows whether the models boot and the parts past booting, and
+// The bars under a group's heading on the home page, for Snapdragon PCs, NVIDIA PCs, and Chromebooks and Googlebooks.
+// They count the group's models, or the chip chosen with the buttons in the sticky bar (ChipPills.tsx). What works shows whether the models boot and the parts past booting, and
 // Bring-up the pieces a Snapdragon PC that starts through UEFI needs. Each model is one cell, coloured by
 // its state and linking to its table
 import { createEffect, createMemo, createSignal, For, Show, type JSX } from 'solid-js';
@@ -8,6 +8,9 @@ import { chosenChip } from '../lib/chip-choice';
 import type { BootKind, PieceKind, ProgressGroup, ProgressModel } from '../lib/progress';
 
 type Props = {
+  id: string;
+  title: string;
+  // The chips these bars count
   groups: ProgressGroup[];
   parts: { title: string; question: string }[];
 };
@@ -126,15 +129,16 @@ export default function Progress(props: Props) {
   // The chosen chip reaches the bars once they are drawn, so they first match the built page
   const [chosen, setChosen] = createSignal('all');
   createEffect(() => setChosen(chosenChip()));
-  const uefi = (key: string) => props.groups.find((group) => group.key === key)?.uefi ?? false;
-  // Bring-up has no bars for NVIDIA's and Google's machines, so with one of them chosen it counts every model it has bars for
-  const pieceChoice = () => (uefi(chosen()) ? chosen() : 'all');
+  // Another group's chip leaves the bars whole. What works hides them then, and Bring-up shows every section
+  const choice = () => (props.groups.some((group) => group.key === chosen()) ? chosen() : 'all');
 
-  const withPieces = board.models.filter((model) => model.pieces);
+  const models = board.models.filter((model) => props.groups.some((group) => group.key === model.group));
+  // Only a Snapdragon PC that starts through UEFI needs the pieces, so the other groups have no bars in Bring-up
+  const withPieces = models.filter((model) => model.pieces);
   const table = (model: ProgressModel, view = '') => `/?${view}${model.prefix}q=${encodeURIComponent(model.name)}#${model.anchor}`;
 
   const bootCells: Cell[] = ordered(
-    board.models.map((model) => ({
+    models.map((model) => ({
       model,
       name: model.name,
       kind: model.boot.kind,
@@ -169,7 +173,7 @@ export default function Progress(props: Props) {
   const partBars = props.parts.map((part, i) => ({
     part,
     cells: ordered(
-      board.models.flatMap((model) => {
+      models.flatMap((model) => {
         const state = model.parts[i];
         if (!state) return [];
         const kind = partKind(state.kind);
@@ -178,6 +182,8 @@ export default function Progress(props: Props) {
       PART_KINDS,
     ),
   }));
+  // Nine bars of untested models say no more than a line does
+  const tested = partBars.some((bar) => bar.cells.some((cell) => cell.kind !== 'unknown'));
   const partCount = (part: Props['parts'][number]) => (shown: Cell[]): Count => {
     const n = (key: string) => shown.filter((cell) => cell.kind === key).length;
     const tested = n('omarchy-works') + n('omarchy-partial') + n('omarchy-broken');
@@ -205,10 +211,10 @@ export default function Progress(props: Props) {
   };
 
   return (
-    <section class="mt-12 scroll-mt-28" id="progress" aria-label="How far the models are">
+    <section class={`mt-8 scroll-mt-28 ${withPieces.length ? '' : 'hidden hw:block'}`} id={props.id} aria-label={`How far the ${props.title} are`}>
       <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-        <h2 class="hidden text-lg font-semibold text-zinc-50 hw:block">Booting, then part by part</h2>
-        <h2 class="text-lg font-semibold text-zinc-50 hw:hidden">Omarchy and upstream</h2>
+        <h3 class="hidden text-lg font-semibold text-zinc-50 hw:block">{tested ? 'Booting, then part by part' : 'Booting'}</h3>
+        <h3 class="text-lg font-semibold text-zinc-50 hw:hidden">Omarchy and upstream</h3>
         <ul class="hidden flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-400 hw:flex">
           <For each={PART_KINDS.slice(0, 3)}>{(kind) => <li class="flex items-center gap-1.5"><span class={`size-2.5 rounded-[2px] ${kind.color}`}></span>{kind.label}</li>}</For>
           <li class="flex items-center gap-1.5"><span class={`size-2.5 rounded-[2px] ${SHOULD}`}></span>Should boot</li>
@@ -223,13 +229,20 @@ export default function Progress(props: Props) {
       </div>
 
       <dl class="mt-5 hidden gap-x-8 gap-y-5 sm:grid-cols-2 hw:grid">
-        <Bar title="Bootable" cells={bootCells} choice={chosen()} count={bootCount} />
-        <For each={partBars}>{(bar) => <Bar title={bar.part.title} cells={bar.cells} choice={chosen()} count={partCount(bar.part)} />}</For>
+        <Bar title="Bootable" cells={bootCells} choice={choice()} count={bootCount} />
+        <Show when={tested}>
+          <For each={partBars}>{(bar) => <Bar title={bar.part.title} cells={bar.cells} choice={choice()} count={partCount(bar.part)} />}</For>
+        </Show>
       </dl>
+      <Show when={!tested}>
+        <p class="mt-5 hidden text-sm text-zinc-400 hw:block">Nobody has tested the parts past booting on Omarchy yet. Their bars show up here with the first result.</p>
+      </Show>
 
-      <dl class="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2 hw:hidden">
-        <For each={pieceBars}>{(bar, i) => <Bar title={bar.piece.label} cells={bar.cells} choice={pieceChoice()} count={pieceCount(i())} />}</For>
-      </dl>
+      <Show when={withPieces.length > 0}>
+        <dl class="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2 hw:hidden">
+          <For each={pieceBars}>{(bar, i) => <Bar title={bar.piece.label} cells={bar.cells} choice={choice()} count={pieceCount(i())} />}</For>
+        </dl>
+      </Show>
     </section>
   );
 }
