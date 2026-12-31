@@ -90,6 +90,8 @@ models:
     released: "2026-09"
     chips: ["C1-10-100"]
     model_numbers: ["AG15-Q31P"]
+    acpi: ["hardware-reports/acer/aspire-ag15-q31p"]
+    ids_collected: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/102"
     sources:
       - https://news.acer.com/acer-broadens-portfolio
       - https://www.acer.com/gb-en/laptops/aspire/aspire-go-snapdragon/pdp/NX.W3JEK.002
@@ -256,6 +258,8 @@ models:
     devicetree_out_of_tree: "https://github.com/omacom/omarchy-pkgs/pull/2786"
     devicetree_files:
       - "https://raw.githubusercontent.com/omacom/omarchy-pkgs/dea8af7e/pkgbuilds/linux-omarchy-dtbs/0025-arm64-dts-qcom-Add-the-Acer-Swift-Spin-14-AI.patch#mahua-acer-swift-sfsp14-q51t.dts"
+    reports:
+      - { state: "works", note: "Among the verified models in Omarchy's manual. It needs linux-omarchy-dtbs 7.3-220 or newer, on edge since 30 December. Older versions start it with the Acer Aspire 1's device tree and it restarts during start-up (omacom/omarchy-pkgs#7254).", checked: "2026-12" }
     sources:
       - https://news.acer.com/acer-broadens-portfolio
       - https://www.notebookcheck.net/Acer-Swift-Spin-14-AI-SFSP14-Q51T-Reviews-and-Specs.1393057.0.html
@@ -405,7 +409,8 @@ models:
     chips: ["X1-26-100"]
     model_numbers: ["S3407QA"]
     variants:
-      - { chip: "X1-26-100", compatible: "asus,vivobook-s14-s3407qa" }
+      - { model: "OLED", chip: "X1-26-100", compatible: "asus,vivobook-s14-s3407qa" }
+      - { model: "LCD", chip: "X1-26-100", compatible: "asus,vivobook-s14-s3407qa-lcd" }
     acpi: ["arewearmyet/asus-vivobook-s14-s3407qa", "hardware-reports/asustek-computer-inc/asus-vivobook-s-14-s3407qa-s3407qa"]
     devicetree_out_of_tree: "https://github.com/omacom/omarchy-pkgs/pull/2315"
     devicetree_files:
@@ -1087,8 +1092,9 @@ models:
     chips: ["X2E-90-100", "X2E-84-100", "X2P-64-100"]
     model_numbers: ["14-kg0xxx"]
     variants:
-      - { compatible: "hp,omnibook-ultra-kg0xxx" }
-    notes: "Its tree is for the 18-core X2E-90-100. The X2E-84-100 and X2P-64-100 units have Mahua chips, which need a tree on mahua.dtsi."
+      - { chip: "X2E-90-100", compatible: "hp,omnibook-ultra-kg0xxx" }
+      - { chip: "X2E-84-100", compatible: "hp,omnibook-ultra-kg0xxx-mahua" }
+    notes: "The 18-core X2E-90-100 and the 12-core X2E-84-100 each have a tree. The hardware IDs for the 12-core one cover the D9KL5UA so far. Other 12-core units still get the 18-core tree, which restarts them during start-up."
     acpi: ["arewearmyet/hp-omnibook-ultra-14-kg0", "hardware-reports/hp/hp-omnibook-ultra-laptop-14-kg0xxx"]
     ids_collected: "https://github.com/birkskyum/arewearmyet/tree/main/acpi/hp-omnibook-ultra-14-kg0"
     devicetree_posted: "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261108-hp-omnibook-v2-v3-2-f489fd0bdf33@oss.qualcomm.com/"
@@ -1147,7 +1153,8 @@ models:
     model_numbers: ["14-kr1xxx", "8F46"]
     variants:
       - { compatible: "hp,omnibook-x16-cp1", borrowed: true, ids: ["mahua-hp-omnibook-x16.json"] }
-    notes: "HP builds it on the OmniBook X 16's mainboard (board 8F46, driver pack sp172895), so the X2P-64-100 and X2E-80-100 units take that tree and firmware. The X 16's hardware IDs include the one HP's own bundles use, made from the family and the board alone (103C_5335M8 HP OmniBook X, 8F46), which the X 14 shares, so systemd-stub picks the X 16 tree on it too. Inferred from the shared board, not from an X 14's own report. The X2P-42-100 units have the 6-core Kalambo chip and need a tree on kalambo.dtsi. The 2025 14-kr0 is a Snapdragon X model on board 8F45, listed on its own."
+      - { chip: "X2P-42-100", compatible: "hp,omnibook-x14-kr1xxx" }
+    notes: "HP builds it on the OmniBook X 16's mainboard (board 8F46, driver pack sp172895), so the X2P-64-100 and X2E-80-100 units take that tree and firmware. The X 16's hardware IDs include the one HP's own bundles use, made from the family and the board alone (103C_5335M8 HP OmniBook X, 8F46), which the X 14 shares, so systemd-stub picks the X 16 tree on it too. Inferred from the shared board, not from an X 14's own report. The X2P-42-100 units have the 6-core Kalambo chip and a tree of their own. The 2025 14-kr0 is a Snapdragon X model on board 8F45, listed on its own."
     acpi: ["hardware-reports/hp/hp-omnibook-x-laptop-14-kr1xxx"]
     sources:
       - https://www.hp.com/au-en/shop/laptops-tablets/personal-laptops/omnibook-x-laptops/hp-omnibook-x-laptop-next-gen-ai-14-kr1000qu-d8qf4pa.html
@@ -1524,6 +1531,8 @@ models:
     notes: "Its tree is for the Mahua X2E-80-100. The X2P-42-100 units have the 6-core Kalambo chip and need a tree on kalambo.dtsi."
     firmware: ["qcom/glymur/LENOVO/22A8"]
     devicetree_posted: "https://patchwork.kernel.org/project/linux-arm-msm/patch/20260929221821.505551-3-srinivas.kandagatla@oss.qualcomm.com/"
+    reports:
+      - { state: "works", note: "Runs Omarchy from edge on the 22A7 with the 12-core X2 Elite and the LCD, since linux-omarchy-dtbs 7.3-208 and omacom/omarchy#25219. Tested on 7.3.8-37-omarchy (omacom/omarchy-pkgs#6922).", checked: "2026-12" }
     sources:
       - https://psref.lenovo.com/Product/ThinkPad/ThinkPad_T14s_Gen_7_Snapdragon
       - https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/tree/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
@@ -1537,8 +1546,9 @@ models:
     chips: ["X2E-88-100", "X2E-80-100", "X2P-42-100"]
     model_numbers: ["14Q8Y11", "83QR"]
     variants:
-      - { model: "14Q8Y11", compatible: "lenovo,yoga-slim7x-gen11" }
-    notes: "Its tree is for the 18-core X2E-88-100. The X2E-80-100 units have the Mahua chip and the X2P-42-100 ones the 6-core Kalambo chip, which need trees on mahua.dtsi and kalambo.dtsi."
+      - { chip: "X2E-88-100", compatible: "lenovo,yoga-slim7x-gen11" }
+      - { chip: "X2P-42-100", compatible: "lenovo,yoga-slim7x-gen11-kalambo" }
+    notes: "The 18-core X2E-88-100 and the 6-core X2P-42-100 each have a tree. The X2E-80-100 units have the Mahua chip, which needs a tree on mahua.dtsi."
     acpi: ["lenovo-yoga-slim-7x-14Q8Y11"]
     sources:
       - https://psref.lenovo.com/Product/Yoga/Yoga_Slim_7_14Q8Y11
@@ -1720,7 +1730,7 @@ models:
     model_numbers: ["2036", "2138"]
     variants:
       - { compatible: "microsoft,surface-laptop-8-13p8" }
-    acpi: ["microsoft-surface-8-x2e-80-100"]
+    acpi: ["microsoft-surface-8-x2e-80-100", "hardware-reports/microsoft-corporation/surface-laptop-13-8in-8th-ed-snapdragon"]
     ids_collected: "https://github.com/ubuntu/stubble/pull/97"
     devicetree_posted: "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261027-mahua-surface-laptop-v2-3-7dd903a12d22@oss.qualcomm.com/"
     sources:
@@ -1862,7 +1872,7 @@ models:
     model_numbers: ["NP750XQA", "NT750XQA", "NP750XQB", "NT750XQB"]
     variants:
       - { chip: "X1P-42-100", compatible: "samsung,galaxy-book4-edge-15" }
-    acpi: ["hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7"]
+    acpi: ["hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7", "hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/bff3ebde"]
     ids_collected: "https://github.com/anatase-org/kernel-anatase/blob/anatase-7.0/x1p42100-samsung-galaxy-book4-edge-15.json"
     devicetree_out_of_tree: "https://github.com/omacom/omarchy-pkgs/pull/2303"
     devicetree_files: ["https://raw.githubusercontent.com/omacom/omarchy-pkgs/f5e47d76/pkgbuilds/linux-omarchy-aarch64/2792-arm64-dts-qcom-Add-the-Samsung-Galaxy-Book4-Edge-15.patch#x1p42100-samsung-galaxy-book4-edge-15.dts"]
@@ -1879,7 +1889,7 @@ models:
     model_numbers: ["NP960XMA", "NP960XMB", "NP964XMA", "NT960XMA", "NT960XMB"]
     variants:
       - { compatible: "samsung,galaxy-book4-edge-16" }
-    acpi: ["hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/a220b319"]
+    acpi: ["hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/a220b319", "hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/8c378436"]
     ids_collected: "https://github.com/anatase-org/kernel-anatase/blob/anatase-7.0/x1e84100-samsung-galaxy-book4-edge-16.json"
     devicetree_posted: "https://patchwork.kernel.org/project/linux-arm-msm/patch/20260930212421.4810-4-mstoretv@cern.ch/"
     sources:

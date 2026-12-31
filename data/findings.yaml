@@ -91,11 +91,11 @@ models:
       disk-unlock: { state: works, version: "7.2.8", checked: 2026-10, source: "https://github.com/omacom/omarchy/discussions/10426", note: "", basis: omarchy, where: "Omarchy on linux-omarchy 7.2.8, page updated 21 October 2026", quote: Unlocking the encrypted disk at startup | ✅ | Works. }
       display: { state: works, version: "7.3", checked: 2026-10, source: "https://github.com/omacom/omarchy/discussions/10426", note: "", basis: omarchy, where: "Omarchy's kernel 7.2.8 and Linux 7.3, page updated 21 October 2026", quote: "Desktop, graphics, keyboard and touchpad | ✅ | On Omarchy's kernel, which is on 7.2.8, and on Linux 7.3." }
       gpu: { state: works, version: "7.3", checked: 2026-10, source: "https://github.com/omacom/omarchy/discussions/10426", note: "", basis: omarchy, where: "Omarchy's kernel 7.2.8 and Linux 7.3, page updated 21 October 2026", quote: "Desktop, graphics, keyboard and touchpad | ✅ | On Omarchy's kernel, which is on 7.2.8, and on Linux 7.3." }
-      keyboard: { state: works, note: "Works on kernel 7.2.8, and on 7.3 with the fix that went into it. A change in kernel 7.2.9 stops the keyboard and touchpad, also at the disk password prompt.", version: "7.3", checked: 2026-10, source: "https://lore.kernel.org/r/179173732257.29426.7905170638383807320@pm.me", basis: other-distro, where: "A distribution build of Linux 7.2.8, and 7.3-rc7 with the fix, October 2026", quote: To narrow it down I took a 7.2.8 kernel that works on this laptop and }
+      keyboard: { state: works, note: "Confirmed on two machines on 7.3.0-59 and 7.3.6-29.", version: "7.3.6-29", checked: 2026-12 }
       touchpad: { state: works, version: "7.3", checked: 2026-10, source: "https://github.com/omacom/omarchy/discussions/10426", note: "", basis: omarchy, where: "Omarchy's kernel 7.2.8 and Linux 7.3, page updated 21 October 2026", quote: "Desktop, graphics, keyboard and touchpad | ✅ | On Omarchy's kernel, which is on 7.2.8, and on Linux 7.3." }
       wifi: { state: works, note: "Since linux-omarchy 7.2.8-23 Wi-Fi no longer stalls for minutes after the router changes its channel or channel width.", version: "7.2.8-23", checked: 2026-10, source: "https://github.com/omacom/omarchy-pkgs/pull/1388", basis: omarchy, where: "linux-omarchy 7.2.8-23, 2026-10-20", quote: The 7.2.8-23 package on the Yoga connected to Wi-Fi with no stats timeouts. }
       bluetooth: { state: works, version: "7.2.8", checked: 2026-10, source: "https://github.com/omacom/omarchy/discussions/10426", note: Works. Bluetooth audio hasn't been tested., basis: omarchy, where: "Omarchy on linux-omarchy 7.2.8, page updated 21 October 2026", quote: Wi-Fi and Bluetooth | ✅ | Some Wi-Fi warnings after waking from sleep. }
-      speakers: { state: works, note: "The internal speakers play once the kernel has the reset-gpio driver (CONFIG_RESET_GPIO). Without it the four amplifiers, which sit on two shared reset lines, stay silent.", version: "7.2.8", checked: 2026-10, source: "https://github.com/archlinuxarm/PKGBUILDs/pull/2217", basis: other-distro, where: "Arch Linux ARM, linux-aarch64 rebuilt with CONFIG_RESET_GPIO=m, 2026-08-28", quote: "after reboot, `speaker-test -D pipewire -c 2 -t sine -f 440 -l 1` produced audible output from the internal speakers" }
+      speakers: { state: works, note: "Confirmed on two machines on 7.3.0-59 and 7.3.6-29.", version: "7.3.6-29", checked: 2026-12 }
       microphones: { state: works, note: "The built-in microphones record with the fix in Omarchy's kernel. Before it every capture failed.", version: "7.2.8-20", checked: 2026-10, source: "https://github.com/omacom/omarchy-pkgs/pull/1276", basis: omarchy, where: "linux-omarchy 7.2.8 with the pull request's patch, 2026-10-18", quote: "Tested on a Yoga Slim 7x. Capture works through PipeWire and with direct captures of two, four and two channels in a row." }
       adsp: { state: works, note: "Starts from the firmware Linux ships.", version: "7.2.8", checked: 2026-10 }
       battery: { state: works, version: "7.2.8", checked: 2026-10 }
@@ -105,14 +105,7 @@ models:
       camera: { state: works, note: "Works since linux-omarchy 7.2.8-20, and Chromium shows live video with the privacy light on. About 1 in 100 camera starts still times out.", version: "7.2.8-21", checked: 2026-10, source: "https://github.com/omacom/omarchy-pkgs/pull/1277", basis: omarchy, where: "linux-omarchy 7.2.8-20, 2026-10-18", quote: "A capture after 60 s with the panel off works, and Chromium shows upright live video with the privacy LED on." }
       video-decode: { state: works, note: "H.264, HEVC, VP9 and AV1 in mpv and Chromium. 1080p takes about a fifth of the processor in mpv.", checked: 2026-10 }
       usb4: { state: partial, note: "Only with an experimental kernel, on one port.", checked: 2026-10, source: "https://github.com/birkskyum/yoga-slim7x-usb4", basis: other-distro, where: "Omarchy with a self-built experimental USB4 kernel, 2026-09 to 2026-10", quote: "the left rear port runs, and this is still not a release." }
-      touchscreen:
-        state: untested
-        note: It has a touchscreen.
-        checked: 2026-11
-        source: https://psref.lenovo.com/syspool/Sys/PDF/Yoga/Yoga_Slim_7_14Q8X9/Yoga_Slim_7_14Q8X9_Spec.pdf
-        basis: maker-spec
-        where: Lenovo PSREF specification PDF, dated 2026-03-12
-        quote: OGS (One Glass Solution) multi-touch, supports 10-point touch
+      touchscreen: { state: works, note: "Confirmed on two machines on 7.3.0-59 and 7.3.6-29.", version: "7.3.6-29", checked: 2026-12 }
       headphones:
         state: absent
         note: It has no headphone jack.
@@ -121,6 +114,11 @@ models:
         basis: maker-spec
         where: Lenovo PSREF specification PDF, dated 2026-03-12
         quote: Standard Ports 3x USB-C® (USB4® 40Gbps), with USB PD 3.1 and DisplayPort™ 1.4
+      wifi-address: { state: works, note: "Confirmed on 3 machines.", version: "7.3.6-29", checked: 2026-12 }
+      charging: { state: works, note: "Confirmed on two machines on 7.3.0-59 and 7.3.6-29.", version: "7.3.6-29", checked: 2026-12 }
+      external-display: { state: works, note: "Confirmed on two machines on 7.3.0-59 and 7.3.6-29.", version: "7.3.6-29", checked: 2026-12 }
+      lid: { state: works, note: "Confirmed on two machines on 7.3.0-59 and 7.3.6-29.", version: "7.3.6-29", checked: 2026-12 }
+      webgl: { state: works, note: "Confirmed on two machines on 7.3.0-72 and 7.3.6-29.", version: "7.3.6-29", checked: 2026-12 }
 
   microsoft-surface-laptop-7-15:
     links:
@@ -146,7 +144,7 @@ models:
 
   samsung-galaxy-book4-edge-14:
     details: |
-      Omarchy edge merged the Book4 Edge 14 EC, USB-C, keyboard, sound, Bluetooth, camera and disk unlock fixes in omarchy-pkgs#2968 (linux-omarchy 7.3-74, linux-omarchy-dtbs 7.3-53, samsung-galaxy-book4-edge-14-support) and omarchy#19219, so the laptop no longer needs an external board package. The European NP940XMA has its own hardware IDs on edge since linux-omarchy 7.3-42. On 7.3.6-6-omarchy the display wakes from s2idle cleanly, while the UFS root disk is still lost on resume.
+      Omarchy edge merged the Book4 Edge 14 EC, USB-C, keyboard, sound, Bluetooth, camera and disk unlock fixes in omarchy-pkgs#2968 (linux-omarchy 7.3-74, linux-omarchy-dtbs 7.3-53, samsung-galaxy-book4-edge-14-support) and omarchy#19219, so the laptop no longer needs an external board package. The European NP940XMA has its own hardware IDs on edge since linux-omarchy 7.3-42. Since linux-omarchy 7.3.8-39 and omarchy#25602 it sleeps in s2idle and keeps its disk, and the tweeters are on since linux-omarchy-dtbs 7.3-213. linux-omarchy-dtbs 7.3-211 turns on hardware video decoding.
     links:
       - title: Owner's discussion (NP944XMA)
         url: https://github.com/birkskyum/arewearmyet/discussions/30
@@ -168,13 +166,37 @@ models:
       touchpad: { state: works, note: "Pointer movement, clicking and two-finger scrolling work on 7.3.0-78 and 7.3.0-79.", version: "7.3.0-79", checked: 2026-11 }
       disk-unlock: { state: works, note: "Shows the unlock prompt with the built-in keyboard working since omarchy#19219.", version: "7.3.0-79", checked: 2026-11, source: "https://github.com/omacom/omarchy/pull/19219", basis: omarchy, where: "Omarchy edge with omarchy#19219, confirmed on 7.3.0-79-omarchy", quote: "Keep msm out of the initramfs, so simpledrm shows the unlock prompt." }
       usb: { state: works, note: "USB-C hotplug and 5 Gb/s SuperSpeed work since omarchy-pkgs#2968 and omarchy#19219.", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "linux-omarchy 7.3-74 with samsung-emuec and PS8830 retimers, confirmed on 7.3.0-78 and 7.3.0-79", quote: "a Type-C driver for the two Samsung S2MM006 USB-C controllers that manage the ports on this laptop" }
-      speakers: { state: partial, note: "Both woofers play via omarchy-pkgs#2968 and alsa-ucm-conf r45-7. The tweeters are left off until high-pass filtering is ready.", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "linux-omarchy 7.3-74 and alsa-ucm-conf r45-7, tested on 7.3.0-78 and 7.3.0-79", quote: "so the 14 plays its two woofers. The tweeters are address 1, TweeterLeft on swr0 and TweeterRight on swr3." }
+      speakers:
+        state: works
+        note: "The tweeters are on beside the woofers since linux-omarchy-dtbs 7.3-213, with the crossover from omarchy#25602."
+        version: "linux-omarchy-dtbs 7.3-213"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7080
+        basis: omarchy
+        where: "NP940XMA-KB1US on Omarchy, December 2026"
+        quote: "Enables the two WSA8835 tweeters on the Samsung Galaxy Book4 Edge 14"
       microphones: { state: works, note: "Built-in microphones record on 7.3.0-78 and 7.3.0-79.", version: "7.3.0-79", checked: 2026-11 }
-      battery: { state: works, note: "Battery readings work through samsung-galaxybook-ec since linux-omarchy 7.3-74, though sysfs values stay cached between EC plug and unplug interrupts until refreshed on read (#39).", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "linux-omarchy 7.3-74 with samsung-galaxybook-ec, confirmed on 7.3.0-79-omarchy", quote: "battery and AC (the ADSP firmware has no battery service), the charger input limit, the keyboard backlight and the EC's fan policies as platform profiles." }
-      charging: { state: works, note: "20 V USB-C PD charging works (20 V / 3.25 A confirmed on 7.3.6-6). samsung-galaxybook-ec only refreshes battery sysfs fields on EC plug/unplug interrupts, so current_now can look stale while charging.", version: "7.3.6-6", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/discussions/39", basis: omarchy, where: "Omarchy edge, kernel 7.3.6-6-omarchy on NP940XMA, 2026-11-27", quote: "only updates its battery fields on EC AC/battery IRQs (which fire at attach before the charger ramps up) and never refreshes on sysfs read." }
+      battery:
+        state: works
+        note: "Battery readings are refreshed when they are read since linux-omarchy 7.3.8-38. Before that they could stay at the values from start-up."
+        version: "7.3.8-38"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7064
+        basis: omarchy
+        where: "NP940XMA-KB1US on Omarchy, December 2026"
+        quote: "battery percentage and current don't stay frozen at boot values while charging/discharging"
+      charging: { state: works, note: "20 V USB-C PD charging works (20 V / 3.25 A confirmed on 7.3.6-6).", version: "7.3.6-6", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/discussions/39", basis: omarchy, where: "Omarchy edge, kernel 7.3.6-6-omarchy on NP940XMA, 2026-11-27", quote: "only updates its battery fields on EC AC/battery IRQs (which fire at attach before the charger ramps up) and never refreshes on sysfs read." }
       bluetooth: { state: works, note: "Bluetooth works with a stable address from samsung-galaxy-book4-edge-14-support since omarchy-pkgs#2968.", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "Omarchy edge with samsung-galaxy-book4-edge-14-support, confirmed on 7.3.0-79-omarchy", quote: "and a stable Bluetooth address for the WCN7850, whose NVM has none" }
       camera: { state: works, note: "Front OV02C10 camera works since omarchy-pkgs#2968, confirmed on two machines.", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "linux-omarchy-dtbs 7.3-53, confirmed on 7.3.0-78 and 7.3.0-79", quote: "the OV02C10 front camera and privacy LED" }
-      suspend: { state: broken, note: "Closing the lid ended in a restart on 7.3.0-79-omarchy. On 7.3.6-6-omarchy the display wakes cleanly from s2idle, while the UFS root disk is still lost on resume.", version: "7.3.6-6", checked: 2026-11, source: "https://github.com/birkskyum/arewearmyet/discussions/39", basis: omarchy, where: "Omarchy edge, kernel 7.3.6-6-omarchy on NP940XMA, 2026-11-27", quote: "UFS root disk was lost on resume" }
+      suspend:
+        state: works
+        note: "Sleep works in s2idle, with the disk back after waking, since linux-omarchy 7.3.8-39 and omarchy#25602. The deep mode still loses the disk, so Omarchy picks s2idle on this laptop."
+        version: "7.3.8-39"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/25602
+        basis: omarchy
+        where: "NP940XMA-KB1US on Omarchy, December 2026"
+        quote: "PSCI `deep` loses UFS on resume on this board while `s2idle` with `qcom_aoss.prevent_aoss_sleep=1` reaches CXSD/DDR collapse cleanly"
       fans: { state: partial, note: "58 temperature sensors and EC fan platform profiles work since linux-omarchy 7.3-74. Fan speed cannot be read and fan ramp was mixed across two runs.", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "linux-omarchy 7.3-74 with samsung-galaxybook-ec, tested on 7.3.0-78 and 7.3.0-79", quote: "the EC's fan policies as platform profiles." }
       touchscreen: { state: partial, note: "Goodix hid-over-i2c touchscreen (27C6:0123) works on 7.3.0-79-omarchy, while an earlier 7.3.0-78 run registered touches without desktop input.", version: "7.3.0-79", checked: 2026-11 }
       fingerprint:
@@ -259,7 +281,7 @@ models:
       - title: Owner's hardware report and test thread
         url: https://github.com/turbineBMW/omarchy-hardware-reports/issues/45
     checks:
-      gpu: { state: broken, note: "Kernel 7.3.0-72-omarchy did not support the GPU. The desktop only came up on software rendering, after adding LIBGL_ALWAYS_SOFTWARE=1 to /etc/environment.", version: "7.3-72", checked: 2026-11, source: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/45", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-72-omarchy, 2026-11-17", quote: Adding `LIBGL_ALWAYS_SOFTWARE=1` to `/etc/environment` allowed me to enter my password and now the desktop comes up! }
+      gpu: { state: works, version: "7.3.8-8", checked: 2026-12 }
       keyboard: { state: works, version: "7.3-72", checked: 2026-11, source: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/45", note: "", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-72-omarchy, 2026-11-17", quote: "* Keyboard and touchpad work", under: 'Syntax: simple "KEY=VAL" pairs on separate lines' }
       touchpad: { state: works, version: "7.3-72", checked: 2026-11, source: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/45", note: "", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-72-omarchy, 2026-11-17", quote: "* Keyboard and touchpad work", under: 'Syntax: simple "KEY=VAL" pairs on separate lines' }
       wifi: { state: partial, note: "Works, but is gone after a sleep of a few minutes in either sleep mode, and restarting Wi-Fi doesn't bring it back. A longer sleep ends in a restart, after which Wi-Fi works again.", version: "7.3-72", checked: 2026-11, source: "https://github.com/turbineBMW/omarchy-hardware-reports/issues/45", basis: omarchy, where: "Omarchy edge image 2026.11.16.492, kernel 7.3.0-72-omarchy, 2026-11-18", quote: "After authenticating, WiFi was not working as I think you mentioned. Attempting to restart by running `omarchy-restart-wifi` had no effect." }
@@ -2234,6 +2256,10 @@ models:
         basis: maker-spec
         where: ASUS's specification data for the Zenbook 14 (UX3480, Qualcomm)
         quote: 2x USB 3.2 Gen 2 Type-C with support for display / power delivery (data speed up to 10Gbps) 1x USB 3.2 Gen 1 Type-A (data speed up to 5Gbps), 1x 3.5mm Combo Audio Jack 1x HDMI 2.1 TMDS
+      wifi-address: { state: works, note: "Confirmed on two machines on 7.3.6-16 and 7.3.6-47.", version: "7.3.6-47", checked: 2026-12 }
+      cdsp: { state: works, note: "Confirmed on two machines on 7.3.6-16 and 7.3.6-47.", version: "7.3.6-47", checked: 2026-12 }
+      webgl: { state: works, note: "Confirmed on two machines on 7.3.6-16 and 7.3.6-47.", version: "7.3.6-47", checked: 2026-12 }
+      webgpu: { state: partial, note: "Chrome doesn't offer WebGPU by itself. Confirmed on two machines on 7.3.6-16 and 7.3.6-47.", version: "7.3.6-47", checked: 2026-12 }
   asus-zenbook-a14-ux3407:
     links:
       - title: Owner's report for the UX3407QA with the LCD panel on Omarchy
@@ -2304,16 +2330,7 @@ models:
         basis: omarchy
         where: linux-omarchy 7.2.8-11, self-built Omarchy image, October 2026
         quote: installed board data **and** runtime firmware from the same Windows driver package
-      bluetooth:
-        state: works
-        note: The device tree's author lists Bluetooth as working, tested on the UX3407QA.
-        version: "6.17"
-        checked: 2025-06
-        source: https://github.com/torvalds/linux/commit/6516961352a1
-        basis: tree-author
-        where: by the tree's author, May 2025, tested on UX3407QA with X1-26-100
-        quote: "* Bluetooth, WiFi (WCN6855)"
-        under: "Working:"
+      bluetooth: { state: works, note: "Confirmed on 3 machines.", version: "7.3.6-47", checked: 2026-12 }
       speakers:
         state: works
         note: Both built-in speakers play on 7.3.6-2-omarchy, with the left speaker measuring 7 dB quieter than the right.
@@ -2333,26 +2350,8 @@ models:
         basis: tree-author
         where: by the tree's author, June 2025
         quote: "Works: * Both speakers * Both MICs * Headphones jack, L/R channels * Headphones jack, MIC"
-      adsp:
-        state: works
-        note: The device tree's author lists the audio DSP's firmware loading and battery information as working on the UX3407QA.
-        version: "6.17"
-        checked: 2025-06
-        source: https://github.com/torvalds/linux/commit/6516961352a1
-        basis: tree-author
-        where: by the tree's author, May 2025, tested on UX3407QA with X1-26-100
-        quote: "* aDSP/cDPS firmware loading, battery info"
-        under: "Working:"
-      battery:
-        state: works
-        note: The device tree's author lists battery information as working.
-        version: "6.17"
-        checked: 2025-06
-        source: https://github.com/torvalds/linux/commit/6516961352a1
-        basis: tree-author
-        where: by the tree's author, May 2025, tested on UX3407QA with X1-26-100
-        quote: "* aDSP/cDPS firmware loading, battery info"
-        under: "Working:"
+      adsp: { state: works, note: "Confirmed on 3 machines.", version: "7.3.6-47", checked: 2026-12 }
+      battery: { state: works, note: "Confirmed on 3 machines.", version: "7.3.6-47", checked: 2026-12 }
       suspend:
         state: works
         note: Suspend and resume work on the installed Omarchy system on the UX3407QA with the LCD panel.
@@ -2372,16 +2371,7 @@ models:
         basis: other-distro
         where: Kubuntu 26.04 LTS, kernel 7.0.0-32-qcom-x1e, November 2026
         quote: suspend uses too much power and could not last overnight.
-      lid:
-        state: works
-        note: The device tree's author lists the lid switch as working.
-        version: "6.17"
-        checked: 2025-06
-        source: https://github.com/torvalds/linux/commit/6516961352a1
-        basis: tree-author
-        where: by the tree's author, May 2025, tested on UX3407QA with X1-26-100
-        quote: "* Lid switch"
-        under: "Working:"
+      lid: { state: works, note: "Confirmed on two machines on 7.3.6-2 and 7.3.6-47.", version: "7.3.6-47", checked: 2026-12 }
       usb:
         state: works
         note: The device tree's author lists the USB-A port and both USB-C ports as working at USB 2 and USB 3 speeds, in both plug orientations.
@@ -2410,15 +2400,13 @@ models:
         basis: omarchy
         where: linux-omarchy 7.2.8-11, self-built Omarchy image, October 2026
         quote: "- Camera / internal mic: not working yet"
-      fans:
-        state: partial
-        note: On Ubuntu 25.10 an owner of the UX3407RA found the fan speeds up under load and then never slows down again until a reboot.
-        version: Ubuntu 25.10, kernel 6.17.0-8-qcom-x1e
-        checked: 2025-11
-        source: https://bugs.launchpad.net/ubuntu-concept/+bug/2106218
-        basis: other-distro
-        where: Ubuntu Concept 25.10, kernel 6.17.0-8-qcom-x1e, November 2025
-        quote: It seems they can go up in speed, but they never go down afterwards.
+      fans: { state: works, note: "Confirmed on two machines on 7.3.6-2 and 7.3.6-47.", version: "7.3.6-47", checked: 2026-12 }
+      display: { state: works, note: "Confirmed on 3 machines.", version: "7.3.6-47", checked: 2026-12 }
+      wifi-address: { state: works, note: "Confirmed on 3 machines.", version: "7.3.6-47", checked: 2026-12 }
+      cdsp: { state: works, note: "Confirmed on 3 machines.", version: "7.3.6-47", checked: 2026-12 }
+      charging: { state: works, note: "Confirmed on two machines on 7.3.6-2 and 7.3.6-47.", version: "7.3.6-47", checked: 2026-12 }
+      webgl: { state: works, note: "Confirmed on two machines on 7.3.6-2 and 7.3.6-47.", version: "7.3.6-47", checked: 2026-12 }
+      webgpu: { state: partial, note: "Chrome doesn't offer WebGPU by itself. Confirmed on two machines on 7.3.6-2 and 7.3.6-47.", version: "7.3.6-47", checked: 2026-12 }
   asus-zenbook-a14-ux3407na:
     links:
       - title: "Glymur Iris hardware video decoding (omarchy-pkgs#4243, #4244, #4245)"
@@ -2531,15 +2519,8 @@ models:
         basis: omarchy
         where: ASUS Zenbook A14 UX3407NA on linux-omarchy 7.3.6-20 with the Glymur Iris stack (merged in 7.3.6-24 / 7.3-98 / firmware 20261102-2), November 2026
         quote: "`hw-test video` decoded 60 frames of 720p H.264 in 0.2 s, plus HEVC/VP9 decode and H.264 encode with zero kernel warnings or SMMU faults."
-      external-display:
-        state: partial
-        note: A screen on USB-C worked at its full 5120 x 2880. Plugging one into the HDMI port froze the laptop until about two minutes after the cable was pulled.
-        version: Ubuntu 26.04, kernel 7.2.0-18-qcom-x1e
-        checked: 2026-09
-        source: https://bugs.launchpad.net/ubuntu-concept/+bug/2167021
-        basis: other-distro
-        where: Ubuntu 26.04.1 LTS, kernel 7.2.0-18-qcom-x1e
-        quote: "Confirmed working: external displays via USB-C DisplayPort Alt Mode (af54000/af5c000 controllers) at full native resolution (tested 5120x2880)."
+      external-display: { state: works, note: "Confirmed on two machines on 7.3.6-38 and 7.3.8-26.", version: "7.3.8-26", checked: 2026-12 }
+      hdmi: { state: works, note: "Confirmed on two machines on 7.3.6-38 and 7.3.8-26.", version: "7.3.8-26", checked: 2026-12 }
   asus-zenbook-a16-ux3607oa:
     links:
       - title: "Omarchy pull request that sets up the Zenbook A16's firmware, disk unlock and sleep"
@@ -2748,6 +2729,8 @@ models:
         basis: tree-author
         where: Kernel list posting by the tree's author, 2026-07
         quote: ASUS doesn't currently offer a SKU with a PCIe modem, but enabling
+      webgl: { state: works, note: "Confirmed on two machines on 7.3.6-29 and 7.3.6-47.", version: "7.3.6-47", checked: 2026-12 }
+      webgpu: { state: partial, note: "Chrome doesn't offer WebGPU by itself. Confirmed on two machines on 7.3.6-29 and 7.3.6-47.", version: "7.3.6-47", checked: 2026-12 }
   dell-inspiron-14-3420-snapdragon:
     checks:
       gpu:
@@ -3220,15 +3203,7 @@ models:
       - title: Ubuntu's support thread for the XPS 13 9345
         url: https://bugs.launchpad.net/ubuntu-concept/+bug/2084540
     checks:
-      disk-unlock:
-        state: partial
-        note: After the boot menu the screen goes black with the backlight off, so the disk password prompt cannot be seen. Typing the password blind unlocks the disk and the desktop appears.
-        version: Omarchy 4.5.0, linux-omarchy 7.3-3.1
-        checked: 2026-11
-        source: https://github.com/omacom/omarchy/issues/17327
-        basis: omarchy
-        where: Omarchy 4.5.0-3, linux-omarchy 7.3-3.1
-        quote: The disk-decryption password prompt is invisible. Entering the password blind successfully unlocks the disk, after which the desktop and backlight work normally.
+      disk-unlock: { state: works, note: "The disk password prompt shows and the built-in keyboard works. On Omarchy 4.5.0 the screen stayed dark there.", version: "7.3.6-47", checked: 2026-12 }
       display:
         state: works
         note: The built-in screen shows the desktop normally once the disk is unlocked.
@@ -3354,15 +3329,7 @@ models:
         basis: omarchy
         where: Omarchy 4.5.0-3, linux-omarchy 7.3-3.1
         quote: Browser camera preview is confirmed working after fixing separate discovery/permission problems.
-      video-decode:
-        state: broken
-        note: The video engine's driver reports that its firmware file is missing.
-        version: Omarchy 4.5.0, linux-omarchy 7.3-3.1
-        checked: 2026-11
-        source: https://github.com/omacom/omarchy/issues/18078
-        basis: omarchy
-        where: Omarchy 4.5.0-3, linux-omarchy 7.3-3.1
-        quote: The Iris codec separately reports missing `qcom/x1e80100/dell/xps13-9345/qcvss8380.mbn`.
+      video-decode: { state: works, note: "Confirmed on two machines on 7.3.6-29 and 7.3.6-47.", version: "7.3.6-47", checked: 2026-12 }
       fingerprint:
         state: works
         note: On Ubuntu an owner logs in and confirms sudo with the fingerprint reader in the power button.
@@ -4443,6 +4410,8 @@ models:
         where: Omarchy 2026.11.09 live image
         quote: Rahul tested Omarchy's 2026.11.09 live image on his laptop (theflyingrahul/linux-hp-omnibook-5-glymur#30). It booted with display, NVMe, USB, keyboard and touchpad.
   hp-omnibook-ultra-14-kg0:
+    details: |
+      The units with the 12-core X2E-84-100 have a device tree of their own since linux-omarchy-dtbs 7.3-216 (omarchy-pkgs#7178), picked by the hardware IDs of the D9KL5UA. Before that they got the 18-core tree and restarted during start-up. Their video decoding works since hp-omnibook-ultra-14-firmware 20261102-4 and linux-omarchy-dtbs 7.3-218 (omarchy-pkgs#7193).
     links:
       - title: "Kernel list posting of the HP OmniBook Ultra 14-kg0xxx device tree, with the list of working hardware"
         url: https://patchwork.kernel.org/project/linux-arm-msm/cover/20261108-hp-omnibook-v2-v3-0-f489fd0bdf33@oss.qualcomm.com/
@@ -5904,6 +5873,7 @@ models:
         basis: maker-spec
         where: Lenovo PSREF specification PDF, dated 2026-11-06
         quote: 1x USB-C® (USB 5Gbps / USB 3.2 Gen 1), with USB PD 45-65W and DisplayPort™ 1.2
+      backlight: { state: works, note: "Confirmed on two machines on 7.3.6-22 and 7.3.8-23.", version: "7.3.8-23", checked: 2026-12 }
   lenovo-ideapad-slim-5x-14q8x9:
     links:
       - title: Omarchy on Snapdragon X laptops, with two owners' reports on the LCD model
@@ -5964,15 +5934,7 @@ models:
         where: Kernel list posting, 2026-09, by the tree's author
         quote: "- keyboard and HID-over-I2C touchpad (several vendor ICs)"
         under: "Working:"
-      wifi:
-        state: works
-        note: The posting of its device tree lists Wi-Fi as working.
-        checked: 2026-09
-        source: https://lore.kernel.org/all/20260906-x1-ideapad-slim5x-v1-3-7ccffbe6bc4a@oldschoolsolutions.biz/
-        basis: tree-author
-        where: Kernel list posting, 2026-09, by the tree's author
-        quote: "- WCN7850 Wi-Fi and Bluetooth"
-        under: "Working:"
+      wifi: { state: works, note: "Confirmed on two machines on 7.3.6-28 and 7.3.6-47.", version: "7.3.6-47", checked: 2026-12 }
       bluetooth:
         state: works
         note: The posting of its device tree lists Bluetooth as working.
@@ -6095,6 +6057,8 @@ models:
         basis: maker-spec
         where: Lenovo PSREF specification PDF, dated 2026-09-01
         quote: 2x USB-C® (USB 10Gbps / USB 3.2 Gen 2), with USB PD 45-65W and DisplayPort™ 1.4
+      webgl: { state: works, note: "Confirmed on two machines on 7.3.6-28 and 7.3.6-47.", version: "7.3.6-47", checked: 2026-12 }
+      video-decode: { state: works, note: "Confirmed on two machines on 7.3.6-28 and 7.3.6-47.", version: "7.3.6-47", checked: 2026-12 }
   lenovo-miix-630:
     links:
       - title: "aarch64-laptops page on device status and Secure Boot steps"
@@ -6592,7 +6556,10 @@ models:
         basis: maker-spec
         where: Lenovo PSREF specification PDF, dated 2026-07-27
         quote: Quectel RM520N-GL, 5G Sub-6 GHz, M.2 card, with embedded eSIM functionality
+      disk-unlock: { state: works, note: "Confirmed on two machines on 7.3.6-34 and 7.3.6-47.", version: "7.3.6-47", checked: 2026-12 }
   lenovo-thinkpad-t14s-gen-7-snapdragon:
+    details: |
+      Since linux-omarchy-dtbs 7.3-208 and omarchy#25219, edge has the GPU, the screen's backlight, the HDMI port with sound, the headphone jack and the disk password prompt on the 22A7 and 22A8 with the 12-core X2 Elite and the LCD. The 6-core X2 Plus and the OLED screen don't have a device tree yet.
     links:
       - title: "Kernel list posting of the Elan touchpad fix for the T14s Gen 7, tested on two units"
         url: https://lore.kernel.org/linux-arm-msm/20261014234949.1730808-1-luke@phorex.org/
@@ -6743,6 +6710,24 @@ models:
         basis: maker-spec
         where: Lenovo PSREF specification PDF, dated 2026-08-28
         quote: Snapdragon® X61 5G Modem-RF System, 5G Sub-6 GHz, M.2 card, with embedded eSIM functionality
+      video-decode:
+        state: works
+        note: "H.264, HEVC and VP9 decode on the video chip with lenovo-thinkpad-t14s-gen7-firmware 20261102-3 and linux-omarchy-dtbs 7.3-209."
+        version: "7.3.8-37"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/6922
+        basis: omarchy
+        where: "22A7000VUS on 7.3.8-37-omarchy, December 2026"
+        quote: "60 frames of 720p H.264 (V4L2 M2M in 0.07s, VA-API via `qcom-va-driver` in 0.08s), HEVC (0.06s), and VP9 (0.08s) decoded with zero kernel or SMMU errors"
+      cdsp:
+        state: works
+        note: "Programs run on the NPU with lenovo-thinkpad-t14s-gen7-firmware 20261102-3."
+        version: "7.3.8-37"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/6922
+        basis: omarchy
+        where: "22A7000VUS on 7.3.8-37-omarchy, December 2026"
+        quote: "`fastrpc_test -d 3 -U 1 -t linux` passes `libcalculator.so` (sum=499500, max=999) and `libmultithreading.so` on domain 3"
   lenovo-thinkpad-x13s-gen-1:
     links:
       - title: "Omarchy issue on ThinkPad X13s sleep, USB-C and panel problems"
@@ -7080,6 +7065,8 @@ models:
         where: Lenovo PSREF specification PDF, dated 2020-07
         quote: one USB 3.1 Type-C Gen 1 (with the function of Power Delivery and DisplayPort),
   lenovo-yoga-slim-7x-14q8y11:
+    details: |
+      The speakers and microphones need lenovo-yoga-slim-7-14q8y11-audio, which edge installs on both the X2P-42-100 and the 18-core units since omarchy#24135. Installs from before that have no sound card until they update.
     links:
       - title: "Kernel list posting of Lenovo Yoga Slim 7x Gen 11 support, with an owner's test"
         url: https://lore.kernel.org/linux-arm-msm/20260731-topic-yoga_submission-v2-0-f1887031da4f@oss.qualcomm.com/
@@ -7184,14 +7171,14 @@ models:
         where: by the tree's authors, July 2026
         quote: "Currently working: - Audio playback and capture - GPU, Display - Keyboard, touchpad, touchscreen, lid switch"
       camera:
-        state: broken
-        note: The tree's authors say webcam support is missing.
-        version: linux-next, for 7.4
-        checked: 2026-07
-        source: https://lore.kernel.org/linux-arm-msm/20260731-topic-yoga_submission-v2-0-f1887031da4f@oss.qualcomm.com/
-        basis: tree-author
-        where: by the tree's authors, July 2026
-        quote: Most notably, the camera support is missing today and there is no EC
+        state: partial
+        note: "The front camera works in 1080p on the X2P-42-100 since linux-omarchy-dtbs 7.3-192 and omarchy#24149. The 18-core units' tree doesn't have the camera yet."
+        version: "7.3.8-26"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/24149
+        basis: omarchy
+        where: "83QR with the X2P-42-100 on 7.3.8-26-omarchy, December 2026"
+        quote: "`libcamera` software ISP streams `1920x1080@30fps` upright (0° rotation) with clean white balance and skin tones"
       headphones:
         state: absent
         note: It has no headphone jack.
@@ -7200,6 +7187,15 @@ models:
         basis: maker-spec
         where: Lenovo PSREF specification PDF, dated 2026-10-28
         quote: Standard Ports 3x USB-C® (USB4® 40Gbps), with USB PD 45-65W and DisplayPort™ 1.4
+      suspend:
+        state: partial
+        note: "On the X2P-42-100 it sleeps deeply and wakes with Wi-Fi, Bluetooth and USB-C working, with omarchy#24129. On an 18-core unit closing the lid started a sleep that failed."
+        version: "7.3.8-26"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/24129
+        basis: omarchy
+        where: "83QR with the X2P-42-100 on 7.3.8-26-omarchy, December 2026"
+        quote: "woke on lid open `IRQ 53`, clean Wi-Fi/BT/3-port USB-C resume"
   medion-sprchrgd-14-s1:
     checks:
       display:
