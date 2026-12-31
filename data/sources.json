@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-31T14:22:26.690Z",
+  "collected": "2026-12-31T14:52:17.278Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -6598,6 +6598,10 @@
         "state": "open",
         "by": "github-actions[bot]"
       }
+    },
+    {
+      "folder": "hardware-reports/microsoft-corporation/microsoft-surface-pro-11th-edition",
+      "url": "https://github.com/birkskyum/arewearmyet/tree/main/reports/microsoft-corporation/microsoft-surface-pro-11th-edition/c23dc3d8"
     },
     {
       "folder": "arewearmyet/asus-vivobook-s14-s3407qa",

@@ -14,6 +14,7 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { heldReports, keptReports } from './kept-reports.ts';
 
 // The first releases read, up to the newest one tagged. v5.10 is where the Snapdragon 7c Chromebooks'
 // trees came in
@@ -502,7 +503,7 @@ async function collectOmarchy() {
 // - linux-surface's dumps of the Arm Surfaces, as linux-surface/<folder>
 // - the ARM installer's hardware reports, merged or in an open pull request, by reports/<vendor>/<model> folder as
 //   hardware-reports/<vendor>/<model>, since one model can get several reports. A report in a folder several
-//   models share (PER_REPORT) goes by its own folder
+//   models share (PER_REPORT) goes by its own folder. One whose pull request was closed comes from reports/ here
 // - this repository's acpi/<folder> as arewearmyet/<folder>, for dumps published here first
 // - this repository's acpi/firmware/<folder> as firmware/<folder>, for tables taken out of a maker's BIOS or UEFI image
 const LAPTOPS = 'aarch64-laptops/build';
@@ -569,6 +570,10 @@ async function collectAcpiDumps(): Promise<AcpiDump[]> {
     ...[...surfaceFolders].sort().map((folder) => ({ folder: `linux-surface/${folder}`, url: `https://github.com/${SURFACE}/tree/HEAD/${folder}`, repo: SURFACE, ref: surfaceRef, dir: folder })),
     ...[...reported.values()].sort((a, b) => a.folder.localeCompare(b.folder)),
     ...pending,
+    // Reports the source no longer has, from the copy scripts/archive.ts keeps
+    ...keptReports(heldReports(), [...reports.map(reportDump).filter(Boolean).map((match) => `${match![1]}/${match![2]}`), ...pending.map((dump) => dump.dir!.replace(/^reports\//, ''))])
+      .map((report) => ({ report, key: reportKey(report.split('/').slice(0, 2).join('/'), report.split('/')[2]) }))
+      .map(({ report, key }) => ({ folder: `hardware-reports/${key}`, url: `https://github.com/birkskyum/arewearmyet/tree/main/reports/${report}` })),
     ...(existsSync('acpi') ? readdirSync('acpi').filter((folder) => existsSync(join('acpi', folder, 'dsdt.dat'))).sort() : [])
       .map((folder) => ({ folder: `arewearmyet/${folder}`, url: `https://github.com/birkskyum/arewearmyet/tree/main/acpi/${folder}` })),
     ...(existsSync('acpi/firmware') ? readdirSync('acpi/firmware').filter((folder) => readdirSync(join('acpi/firmware', folder)).some((file) => /^dsdt.*\.dat$/i.test(file))).sort() : [])

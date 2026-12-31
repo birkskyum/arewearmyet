@@ -2,7 +2,7 @@
 // - hwids/<model id>/ holds every hardware ID file that systemd's list doesn't have, from Omarchy's kernel
 //   package or from Ubuntu's stubble (merged or in a pull request), in stubble's format, with a SOURCE.md.
 // - reports/<maker>/<model>/<report>/ holds each hardware report in turbineBMW/omarchy-hardware-reports, merged or in an
-//   open pull request, minus its device list, driver files and registry export, which stay there. The SoC serial
+//   open pull request, and keeps one whose pull request was closed. To take one out, delete its folder. They come minus its device list, driver files and registry export, which stay there. The SoC serial
 //   number (SOSN) is zeroed in its ACPI tables.
 // - acpi/aarch64-laptops/<folder>/ and acpi/linux-surface/<folder>/ hold the tables of every ACPI dump the board reads
 //   from aarch64-laptops, merged or proposed, and from linux-surface, with the SOSN zeroed and the tables that hold
@@ -13,6 +13,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { parse } from 'yaml';
+import { heldReports, keptReports } from './kept-reports.ts';
 
 function githubToken(): string | undefined {
   if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN;
@@ -230,11 +231,13 @@ const KEEP = /^(acpi\/[^/]+\.dat|smbios\/[^/]+|edid\/[^/]+|firmware\.json|hwids\
 const walk = (dir: string, base = ''): string[] => readdirSync(join(dir, base), { withFileTypes: true }).flatMap((entry) =>
   entry.isDirectory() ? walk(dir, join(base, entry.name)) : [join(base, entry.name)]);
 
-rmSync('reports', { recursive: true, force: true });
+const copied: string[] = [];
 
 // Writes one report's files with the SOSN zeroed in its ACPI tables, and its SOURCE.md
 function copyReport(report: string, files: { file: string; data: Buffer }[], from: string) {
   const to = join('reports', report);
+  rmSync(to, { recursive: true, force: true });
+  copied.push(report);
   let zeroed = 0;
   let blanked = false;
   for (const { file, data } of files) {
@@ -282,11 +285,25 @@ for (const dump of acpiDumps.filter((dump) => dump.repo === REPORTS && dump.pull
   const files = await inBatches(listed, 8, async (entry) => ({ file: entry.path.slice(dump.dir!.length + 1), data: await rawFile(REPORTS, dump.ref!, entry.path) }));
   copyReport(report, files.sort((a, b) => a.file.localeCompare(b.file)), `pull request #${dump.pull!.number} (${dump.url}, not merged yet) at commit ${dump.ref}`);
 }
+// What the source no longer has stays, except the old folder of a report that moved
+const held = heldReports();
+const kept = new Set(keptReports(held, copied));
+for (const report of held.filter((report) => !copied.includes(report))) {
+  const to = join('reports', report);
+  if (!kept.has(report)) {
+    rmSync(to, { recursive: true });
+    continue;
+  }
+  const source = join(to, 'SOURCE.md');
+  writeFileSync(source, readFileSync(source, 'utf8').replace(', not merged yet)', ', closed without merging)'));
+  console.log(`reports/${report}: kept, its source is gone`);
+}
 writeFileSync('reports/README.md', [
   '# Hardware reports', '',
-  `A copy of every hardware report in ${REPORTS}, merged or in an open pull request: ACPI tables with the SoC serial`,
-  'number zeroed, SMBIOS table, panel EDID, firmware list, hardware IDs and the report\'s own record. The device list,',
-  'driver files and registry export stay in that repository. scripts/archive.ts rewrites this folder every day.', '',
+  `A copy of every hardware report in ${REPORTS}, merged or in an open pull request, and of those`,
+  'whose pull request was closed later: ACPI tables with the SoC serial number zeroed, SMBIOS table, panel EDID,',
+  'firmware list, hardware IDs and the report\'s own record. The device list, driver files and registry export stay in',
+  'that repository. scripts/archive.ts updates this folder every day. A report leaves it only when its folder is deleted here.', '',
 ].join('\n'));
 
 // ACPI dumps

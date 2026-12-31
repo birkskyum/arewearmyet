@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-31T14:22:26.690Z",
+  "collected": "2026-12-31T14:52:17.278Z",
   "stale": [],
   "linuxNext": "20261229",
   "firmwareRelease": "20261224",
@@ -16199,7 +16199,8 @@
           "https://github.com/aarch64-laptops/build/tree/HEAD/misc/microsoft-surface-pro-11",
           "https://github.com/linux-surface/acpidumps/tree/HEAD/surface_pro_11_qcom",
           "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/microsoft-corporation/microsoft-surface-pro-11th-edition",
-          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/79"
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/79",
+          "https://github.com/birkskyum/arewearmyet/tree/main/reports/microsoft-corporation/microsoft-surface-pro-11th-edition/c23dc3d8"
         ]
       },
       "variants": [
