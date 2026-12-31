@@ -608,6 +608,16 @@ func TestVirtualInputDevicesDoNotOverrideTheBuiltInKeyboard(t *testing.T) {
 	expect(t, run, map[string]string{"disk-unlock": report.Works})
 }
 
+func TestTheTouchpadIptsdMakesIsBuiltIn(t *testing.T) {
+	_, facts := fixture(t, func(root string) {
+		write(t, root, "sys/class/input/event9/device/name", "IPTSD Virtual Touchpad 045E:0C8B\n")
+		write(t, root, "udev/event9", "DEVPATH=/devices/virtual/input/input9/event9\nID_INPUT=1\nID_INPUT_TOUCHPAD=1\n")
+	})
+	if facts.Touchpad != "IPTSD Virtual Touchpad 045E:0C8B" {
+		t.Fatalf("facts.Touchpad = %q, want the one iptsd makes", facts.Touchpad)
+	}
+}
+
 func TestMeasuresTPMDevicesAndDiagnostics(t *testing.T) {
 	// Default Qualcomm fixture has no /sys/class/tpm -> broken, ignoring cmdline systemd.tpm2_wait=0
 	run, facts := fixture(t, func(root string) {

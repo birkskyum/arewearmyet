@@ -288,15 +288,18 @@ func input(sys machine.System, facts *Facts, measured set) {
 		}
 		properties := sys.Run("udevadm", "info", "-q", "property", "-p", event)
 		has := func(line string) bool { return strings.Contains("\n"+properties+"\n", "\n"+line+"\n") }
-		if has("ID_BUS=usb") || has("ID_BUS=bluetooth") || strings.Contains("\n"+properties+"\n", "\nDEVPATH=/devices/virtual/") {
+		if has("ID_BUS=usb") || has("ID_BUS=bluetooth") {
 			continue
 		}
+		// A program such as logid or keyd can add a keyboard of its own. A virtual touchpad or touchscreen
+		// still counts, since iptsd makes the Surface's built-in ones
+		virtual := strings.Contains("\n"+properties+"\n", "\nDEVPATH=/devices/virtual/")
 		lower := strings.ToLower(name)
 		button := false
 		for _, word := range []string{"gpio", "power", "pmic", "video bus", "headset", "jack"} {
 			button = button || strings.Contains(lower, word)
 		}
-		if !button && has("ID_INPUT_KEYBOARD=1") {
+		if !button && !virtual && has("ID_INPUT_KEYBOARD=1") {
 			facts.Keyboard = name
 		}
 		if has("ID_INPUT_TOUCHPAD=1") {
