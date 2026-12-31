@@ -5,7 +5,7 @@
 // to this repository, or a patch URL and #path to cut one new file out.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parse } from 'yaml';
@@ -31,6 +31,9 @@ async function get(url: string) {
   return text;
 }
 
+// A file or repository that was deleted or made private
+class Gone extends Error {}
+
 // GitHub's raw file host answers 429 after a burst of requests, so files on GitHub go through its API instead,
 // with the workflow's token when there is one, and a 429 or a server error waits and tries again
 async function fetchText(url: string) {
@@ -42,6 +45,7 @@ async function fetchText(url: string) {
   for (let attempt = 1; ; attempt++) {
     const response = await fetch(request.url, { headers: { 'User-Agent': 'arewearmyet (+https://arewearmyet.com)', ...request.headers } });
     if (response.ok) return response.text();
+    if (response.status === 404 || response.status === 410) throw new Gone(`${url}: HTTP ${response.status}`);
     if ((response.status !== 429 && response.status < 500) || attempt === 4) throw new Error(`${url}: HTTP ${response.status}`);
     await new Promise((resolve) => setTimeout(resolve, attempt * 15000));
   }
@@ -117,15 +121,26 @@ async function outOfTree(model: Model, dir: string): Promise<Entry> {
   return { state: 'out-of-tree', source: model.devicetree_out_of_tree!, files: ['SOURCE.md', ...files], note };
 }
 
-// Written next to the old copy and swapped in at the end, so a failed fetch leaves the old copy in place
+// Written next to the old copy and swapped in at the end, so a failed fetch leaves the old copy in place.
+// A model whose source is gone keeps its old copy, and the others are still brought up to date.
 const OUT = 'device-trees.new';
 const index: Record<string, Entry> = {};
+const kept: Record<string, Entry> = existsSync('device-trees/index.json') ? JSON.parse(readFileSync('device-trees/index.json', 'utf8')) : {};
 rmSync(OUT, { recursive: true, force: true });
 for (const model of models) {
   if (!model.devicetree_posted && !model.devicetree_out_of_tree) continue;
   const dir = `${OUT}/${model.id}`;
   mkdirSync(dir, { recursive: true });
-  index[model.id] = model.devicetree_posted ? await posted(model, dir) : await outOfTree(model, dir);
+  try {
+    index[model.id] = model.devicetree_posted ? await posted(model, dir) : await outOfTree(model, dir);
+  } catch (error) {
+    const old = kept[model.id];
+    if (!(error instanceof Gone) || old?.source !== (model.devicetree_posted ?? model.devicetree_out_of_tree)) throw error;
+    console.log(`::warning::${model.id}: ${error.message}, keeping the copy from before`);
+    rmSync(dir, { recursive: true });
+    cpSync(`device-trees/${model.id}`, dir, { recursive: true });
+    index[model.id] = old;
+  }
   console.log(`${model.id}: ${index[model.id].state}, ${index[model.id].files.join(', ')}`);
 }
 writeFileSync(`${OUT}/index.json`, JSON.stringify(index, null, 2) + '\n');

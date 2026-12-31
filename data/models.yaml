@@ -1216,11 +1216,11 @@ models:
     released: "2026-09"
     chips: ["X2E-80-100", "X2E-88-100"]
     model_numbers: ["Horizon", "Horizon Ultra"]
-    devicetree_out_of_tree: "https://github.com/playtron-os/humain-dtb"
+    devicetree_out_of_tree: "https://github.com/birkskyum/arewearmyet/tree/main/data/device-trees/humain-horizon"
     devicetree_files:
-      - "https://raw.githubusercontent.com/playtron-os/humain-dtb/608eb397ba05ca892eec2c25ccdbae627308cbe7/glymur-crd.dts"
-      - "https://raw.githubusercontent.com/playtron-os/humain-dtb/608eb397ba05ca892eec2c25ccdbae627308cbe7/glymur-crd.dtsi"
-    notes: "HUMAIN sells it to companies and government in Saudi Arabia through AlFalak, from September 2026 and without a public price. Playtron's tree for HUMAIN OS is Qualcomm's Glymur CRD tree kept under the CRD's name and compatible, so it can't sit next to the CRD tree in Omarchy as it is. Windows names it HUMAIN Horizon on a HUMAIN Horizon board (Geekbench), but Windows Update has no bundle for it, so no hardware ID can be confirmed without an owner."
+      - "data/device-trees/humain-horizon/glymur-crd.dts"
+      - "data/device-trees/humain-horizon/glymur-crd.dtsi"
+    notes: "HUMAIN sells it to companies and government in Saudi Arabia through AlFalak, from September 2026 and without a public price. Playtron's tree for HUMAIN OS is Qualcomm's Glymur CRD tree kept under the CRD's name and compatible, so it can't sit next to the CRD tree in Omarchy as it is. Playtron has since taken its repository down, and this is the copy from before. Windows names it HUMAIN Horizon on a HUMAIN Horizon board (Geekbench), but Windows Update has no bundle for it, so no hardware ID can be confirmed without an owner."
     sources:
       - https://www.qualcomm.com/news/releases/2026/08/qualcomm-and-humain-unveil-horizon-ultra-ai-pc-at-leap-2026--bri
       - https://www.humain.com/en/horizon.html

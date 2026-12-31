@@ -316,7 +316,7 @@
   },
   "humain-horizon": {
     "state": "out-of-tree",
-    "source": "https://github.com/playtron-os/humain-dtb",
+    "source": "https://github.com/birkskyum/arewearmyet/tree/main/data/device-trees/humain-horizon",
     "files": [
       "SOURCE.md",
       "glymur-crd.dts",
