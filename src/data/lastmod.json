@@ -40,7 +40,7 @@
     "date": "2026-12-05"
   },
   "acer-swift-spin-14-ai-sfsp14-q51t": {
-    "hash": "0628a3b67e43",
+    "hash": "9f84c1f083be",
     "date": "2026-12-31"
   },
   "acer-chromebook-r13": {
@@ -168,7 +168,7 @@
     "date": "2026-12-31"
   },
   "asus-zenbook-a14-ux3407": {
-    "hash": "0866f471ea37",
+    "hash": "40f8abaaf387",
     "date": "2026-12-31"
   },
   "asus-ascent-qn10": {
@@ -184,7 +184,7 @@
     "date": "2026-12-17"
   },
   "asus-zenbook-a14-ux3407na": {
-    "hash": "695307f9fb19",
+    "hash": "7555a2ea302a",
     "date": "2026-12-31"
   },
   "asus-zenbook-a16-ux3607oa": {
@@ -272,7 +272,7 @@
     "date": "2026-12-23"
   },
   "dell-xps-13-9345": {
-    "hash": "6924e8fea2ca",
+    "hash": "bd157ae6720f",
     "date": "2026-12-31"
   },
   "dell-xps-googlebook": {
@@ -348,8 +348,8 @@
     "date": "2026-12-31"
   },
   "hp-omnibook-5-16-bf0": {
-    "hash": "573bc2483e07",
-    "date": "2026-12-23"
+    "hash": "6447fd180510",
+    "date": "2026-12-31"
   },
   "hp-omnibook-x-14-fe": {
     "hash": "d19f7af2fb77",
@@ -508,7 +508,7 @@
     "date": "2026-12-05"
   },
   "lenovo-ideapad-slim-5x-15q8y11": {
-    "hash": "8313dd8b4033",
+    "hash": "b71097af8a5e",
     "date": "2026-12-31"
   },
   "lenovo-thinkbook-14-gen-9-q8y": {
@@ -516,11 +516,11 @@
     "date": "2026-12-05"
   },
   "lenovo-thinkpad-t14s-gen-7-snapdragon": {
-    "hash": "e7abb1093a96",
+    "hash": "9f6e6b522915",
     "date": "2026-12-31"
   },
   "lenovo-yoga-slim-7x-14q8y11": {
-    "hash": "897ecb40d376",
+    "hash": "b156d53bea5d",
     "date": "2026-12-31"
   },
   "lenovo-chromebook-duet-3": {
@@ -612,8 +612,8 @@
     "date": "2026-12-31"
   },
   "microsoft-surface-laptop-7-13": {
-    "hash": "612fce182561",
-    "date": "2026-12-10"
+    "hash": "ebe034405b1f",
+    "date": "2026-12-31"
   },
   "microsoft-surface-laptop-7-15": {
     "hash": "70e9c8da4660",
@@ -680,11 +680,11 @@
     "date": "2026-12-31"
   },
   "samsung-galaxy-book4-edge-16": {
-    "hash": "da7d3f170523",
+    "hash": "785fb7e8f624",
     "date": "2026-12-31"
   },
   "samsung-galaxy-book4-edge-14": {
-    "hash": "9bb4a9474735",
+    "hash": "cc3a19b3e0a0",
     "date": "2026-12-31"
   },
   "samsung-galaxy-book5-edge-5g": {

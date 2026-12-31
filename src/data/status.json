@@ -3889,9 +3889,9 @@
     "nvidia": 22,
     "nvidiaWorks": 7,
     "nvidiaExpected": 15,
-    "works": 39,
-    "should": 32,
-    "workaround": 8,
+    "works": 42,
+    "should": 31,
+    "workaround": 6,
     "problems": 3,
     "notYet": 6,
     "deviceTree": 84,
@@ -3903,8 +3903,8 @@
     "acpiWanted": 3,
     "machine": {
       "team": 8,
-      "omarchy": 44,
-      "linux": 31,
+      "omarchy": 45,
+      "linux": 30,
       "nobody": 5
     },
     "byPiece": {
@@ -6430,7 +6430,7 @@
       ],
       "notes": null,
       "outcome": "works",
-      "bootable": "stable",
+      "bootable": "edge",
       "reports": [
         {
           "state": "works",
@@ -6481,10 +6481,11 @@
       "variants": [
         {
           "compatible": "acer,swift-sfsp14-q51t",
+          "starts_since": "7.3.8-41",
           "computed": "should",
           "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "stable",
+          "bootChannel": "edge",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -10388,12 +10389,12 @@
         "https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/tree/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a14-ux3407na.dts"
       ],
       "notes": null,
-      "outcome": "workaround",
-      "bootable": "workaround",
+      "outcome": "works",
+      "bootable": "stable",
       "reports": [
         {
-          "state": "workaround",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-41. There, the installer from a USB stick works, and the disk password prompt partly works.",
+          "state": "works",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-41. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -10486,11 +10487,11 @@
               "url": "https://github.com/ubuntu/stubble/pull/125"
             }
           ],
-          "outcome": "workaround",
+          "outcome": "works",
           "reports": [
             {
-              "state": "workaround",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-41. There, the installer from a USB stick works, and the disk password prompt partly works.",
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-41. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -19220,10 +19221,16 @@
         "https://www.pcmag.com/reviews/lenovo-ideapad-slim-5x-gen-11"
       ],
       "notes": null,
-      "outcome": "should",
-      "bootable": "stable",
-      "reports": [],
-      "machine": "linux",
+      "outcome": "works",
+      "bootable": "edge",
+      "reports": [
+        {
+          "state": "works",
+          "note": "Runs Omarchy from edge on the 83RL, with sound, video decoding, brightness and sleep since linux-omarchy-dtbs 7.3-225 (omacom/omarchy-pkgs#7325 and omacom/omarchy#26036).",
+          "checked": "2026-12"
+        }
+      ],
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "stable",
         "deviceTreePull": null,
@@ -19271,10 +19278,11 @@
       "variants": [
         {
           "compatible": "lenovo,ideapad-slim5x-15q8y11",
+          "starts_since": "7.3.8-41",
           "computed": "should",
           "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "stable",
+          "bootChannel": "edge",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -19292,8 +19300,14 @@
           ],
           "ids": [],
           "stubble": [],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "Runs Omarchy from edge on the 83RL, with sound, video decoding, brightness and sleep since linux-omarchy-dtbs 7.3-225 (omacom/omarchy-pkgs#7325 and omacom/omarchy#26036).",
+              "checked": "2026-12"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -19421,7 +19435,7 @@
       ],
       "notes": "Its tree is for the Mahua X2E-80-100. The X2P-42-100 units have the 6-core Kalambo chip and need a tree on kalambo.dtsi.",
       "outcome": "works",
-      "bootable": "stable",
+      "bootable": "edge",
       "reports": [
         {
           "state": "works",
@@ -19479,10 +19493,11 @@
         {
           "model": "LCD",
           "compatible": "lenovo,thinkpad-t14s-gen7-lcd",
+          "starts_since": "7.3.8-37",
           "computed": "should",
           "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "stable",
+          "bootChannel": "edge",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -24286,12 +24301,12 @@
         "https://patchwork.kernel.org/project/linux-arm-msm/patch/20260930212421.4810-4-mstoretv@cern.ch/"
       ],
       "notes": null,
-      "outcome": "workaround",
-      "bootable": "workaround",
+      "outcome": "works",
+      "bootable": "edge",
       "reports": [
         {
-          "state": "workaround",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.0-72. There, the installer from a USB stick works, and the disk password prompt doesn't work.",
+          "state": "works",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.0-72. There, the installer from a USB stick works.",
           "checked": "2026-11",
           "from": "hw-test"
         }
@@ -24340,10 +24355,11 @@
       "variants": [
         {
           "compatible": "samsung,galaxy-book4-edge-16",
+          "starts_since": "7.3.8-28",
           "computed": "should",
           "treeChannel": "stable",
           "idsChannel": "stable",
-          "bootChannel": "stable",
+          "bootChannel": "edge",
           "treePull": null,
           "idsPull": null,
           "deviceTree": {
@@ -24369,11 +24385,11 @@
               "url": "https://github.com/ubuntu/stubble/pull/123"
             }
           ],
-          "outcome": "workaround",
+          "outcome": "works",
           "reports": [
             {
-              "state": "workaround",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.0-72. There, the installer from a USB stick works, and the disk password prompt doesn't work.",
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.0-72. There, the installer from a USB stick works.",
               "checked": "2026-11",
               "from": "hw-test"
             }

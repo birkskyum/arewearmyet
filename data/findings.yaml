@@ -25,6 +25,9 @@
 #             quote     the passage of the source it rests on, word for word. Required with
 #                       a basis. `node scripts/quotes.ts` checks each one stands in its source.
 #             under     for a quote that is one item of a list, the line that leads the list in
+#             fixed_after  the last linux-omarchy version without the fix the finding describes. Owners' faults
+#                       seen on it or an older one stay on the page and no longer count
+#             set_aside { <run id>: why } for a run whose result isn't about the part
 
 families:
   x1:
@@ -175,6 +178,7 @@ models:
         basis: omarchy
         where: "NP940XMA-KB1US on Omarchy, December 2026"
         quote: "Enables the two WSA8835 tweeters on the Samsung Galaxy Book4 Edge 14"
+        fixed_after: "7.3.8-38"
       microphones: { state: works, note: "Built-in microphones record on 7.3.0-78 and 7.3.0-79.", version: "7.3.0-79", checked: 2026-11 }
       battery:
         state: works
@@ -197,6 +201,7 @@ models:
         basis: omarchy
         where: "NP940XMA-KB1US on Omarchy, December 2026"
         quote: "PSCI `deep` loses UFS on resume on this board while `s2idle` with `qcom_aoss.prevent_aoss_sleep=1` reaches CXSD/DDR collapse cleanly"
+        fixed_after: "7.3.8-38"
       fans: { state: partial, note: "58 temperature sensors and EC fan platform profiles work since linux-omarchy 7.3-74. Fan speed cannot be read and fan ramp was mixed across two runs.", version: "7.3-74", checked: 2026-11, source: "https://github.com/omacom/omarchy-pkgs/pull/2968", basis: omarchy, where: "linux-omarchy 7.3-74 with samsung-galaxybook-ec, tested on 7.3.0-78 and 7.3.0-79", quote: "the EC's fan policies as platform profiles." }
       touchscreen: { state: partial, note: "Goodix hid-over-i2c touchscreen (27C6:0123) works on 7.3.0-79-omarchy, while an earlier 7.3.0-78 run registered touches without desktop input.", version: "7.3.0-79", checked: 2026-11 }
       fingerprint:
@@ -207,6 +212,26 @@ models:
         basis: maker-spec
         where: Samsung UK product page for NP940XMA-KB1UK, specification table, Security group
         quote: Security TPM Yes FingerPrint Reader Yes
+      video-decode:
+        state: works
+        note: "The video decoder is on since linux-omarchy-dtbs 7.3-211."
+        version: "linux-omarchy-dtbs 7.3-211"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7064
+        basis: omarchy
+        where: "NP940XMA-KB1US on Omarchy edge, December 2026"
+        quote: "Enable `&iris` with `qcvss8380.mbn`"
+        fixed_after: "7.3.8-37"
+      lid:
+        state: works
+        note: "Closing the lid no longer ends in a restart since linux-omarchy 7.3.8-38, which keeps the audio processor from crashing on wake."
+        version: "7.3.8-38"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7064
+        basis: omarchy
+        where: "NP940XMA-KB1US on Omarchy edge, December 2026"
+        quote: "doesn't crash fatally (`EX:kernel:0x1:ipcc_irq121:0xf7`) on resume and reset the SoC"
+        fixed_after: "7.3.8-37"
 
   lenovo-ideacentre-mini-x-01q8x10:
     links:
@@ -2392,14 +2417,15 @@ models:
         quote: "* USB Type-C ports in USB2/USB3/DP (both orientations)"
         under: "Working:"
       camera:
-        state: broken
-        note: The camera does not work yet on the UX3407QA, where the compute DSP's firmware files were reported missing.
-        version: linux-omarchy 7.2.8-11
-        checked: 2026-10
-        source: https://github.com/omacom/omarchy/discussions/12761
+        state: works
+        note: "The front camera is on since linux-omarchy-dtbs 7.3-87."
+        version: "linux-omarchy-dtbs 7.3-87"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4176
         basis: omarchy
-        where: linux-omarchy 7.2.8-11, self-built Omarchy image, October 2026
-        quote: "- Camera / internal mic: not working yet"
+        where: "UX3407QA and UX3407RA device trees in linux-omarchy-dtbs 7.3-87, November 2026"
+        quote: "enable Zenbook A14 OV02C10 camera"
+        fixed_after: "7.3.6-2"
       fans: { state: works, note: "Confirmed on two machines on 7.3.6-2 and 7.3.6-47.", version: "7.3.6-47", checked: 2026-12 }
       display: { state: works, note: "Confirmed on 3 machines.", version: "7.3.6-47", checked: 2026-12 }
       wifi-address: { state: works, note: "Confirmed on 3 machines.", version: "7.3.6-47", checked: 2026-12 }
@@ -2423,6 +2449,12 @@ models:
         url: https://bugs.launchpad.net/ubuntu-concept/+bug/2167023
     checks:
       installer: { state: works, checked: 2026-12 }
+      disk-unlock:
+        state: works
+        note: "The disk password prompt shows on the built-in screen and takes the built-in keyboard."
+        version: "7.3.8-36"
+        checked: 2026-12
+        set_aside: { RUN-3YQFBGXV3R: "It went straight to the login screen, as an install without disk encryption does." }
       display: { state: works, checked: 2026-12 }
       backlight: { state: works, checked: 2026-12 }
       gpu: { state: works, checked: 2026-12 }
@@ -2431,7 +2463,16 @@ models:
       touchpad: { state: works, checked: 2026-12 }
       charging: { state: works, checked: 2026-12 }
       lid: { state: works, checked: 2026-12 }
-      usb: { state: works, checked: 2026-12 }
+      usb:
+        state: works
+        note: "USB 3 sticks are found in the USB-A port again since qualcomm-glymur-power 1-3. Before that the port slept through them."
+        version: "qualcomm-glymur-power 1-3"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7246
+        basis: omarchy
+        where: "Snapdragon X2 laptops on Omarchy edge, December 2026"
+        quote: "keep USB-A controller awake for SuperSpeed hotplug"
+        fixed_after: "7.3.8-36"
       fans: { state: works, checked: 2026-12 }
       wifi:
         state: works
@@ -2521,6 +2562,15 @@ models:
         quote: "`hw-test video` decoded 60 frames of 720p H.264 in 0.2 s, plus HEVC/VP9 decode and H.264 encode with zero kernel warnings or SMMU faults."
       external-display: { state: works, note: "Confirmed on two machines on 7.3.6-38 and 7.3.8-26.", version: "7.3.8-26", checked: 2026-12 }
       hdmi: { state: works, note: "Confirmed on two machines on 7.3.6-38 and 7.3.8-26.", version: "7.3.8-26", checked: 2026-12 }
+      suspend:
+        state: partial
+        note: "It sleeps deeply and wakes with Wi-Fi, Bluetooth and sound working since linux-omarchy 7.3.8-26. Three longer sleeps, of half an hour to six hours, ended in a restart. A fix for that is open as omarchy#24866."
+        version: "7.3.8-26"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/24866
+        basis: omarchy
+        where: "UX3407NA on Omarchy, December 2026"
+        quote: "intermittently hard-reset with an empty pstore once `qualcomm-glymur-power` unblocks full SoC sleep"
   asus-zenbook-a16-ux3607oa:
     links:
       - title: "Omarchy pull request that sets up the Zenbook A16's firmware, disk unlock and sleep"
@@ -3321,14 +3371,15 @@ models:
         where: Ubuntu 25.10, kernel 7.0.0-34-qcom-x1e, May 2026
         quote: "- can only extend display to 1 extra screen via daisy-chain (not 2+)"
       camera:
-        state: partial
-        note: The webcam is not described in the shipped device tree, so no camera shows up. An owner who added it captured frames at about 30 a second and got a preview in the browser, after fixing separate discovery and permission problems.
-        version: Omarchy 4.5.0, linux-omarchy 7.3-3.1
-        checked: 2026-11
-        source: https://github.com/omacom/omarchy-pkgs/issues/2292
+        state: works
+        note: "The front camera works in apps through Omarchy's camera relay, with a brightness and colour profile of its own, since omarchy#26015."
+        version: "omarchy#26015"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/26015
         basis: omarchy
-        where: Omarchy 4.5.0-3, linux-omarchy 7.3-3.1
-        quote: Browser camera preview is confirmed working after fixing separate discovery/permission problems.
+        where: "XPS 13 9345 on Omarchy edge, December 2026"
+        quote: "so camera pickers expose only the relayed `Front Camera`"
+        fixed_after: "7.3.8-26"
       video-decode: { state: works, note: "Confirmed on two machines on 7.3.6-29 and 7.3.6-47.", version: "7.3.6-47", checked: 2026-12 }
       fingerprint:
         state: works
@@ -4280,13 +4331,13 @@ models:
         quote: The packaged WCN6855 board data does not contain the laptop tuple
       speakers:
         state: partial
-        note: On Ubuntu 26.04.1 with a community kernel the speakers play, but stay much quieter than expected at the highest safe setting.
-        version: Ubuntu 26.04.1, community kernel 7.2.2
-        checked: 2026-10
-        source: https://bugs.launchpad.net/ubuntu-concept/+bug/2169090
-        basis: other-distro
-        where: Ubuntu 26.04.1, community kernel 7.2.2-jg-0-qcom-x1e
-        quote: Speaker playback works, but remains much quieter than expected at the
+        note: "The speakers work once hp-omnibook-5-audio is installed by hand from edge. Omarchy doesn't install it by itself until omarchy#23088 is merged."
+        version: "hp-omnibook-5-audio 1-1"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/5635
+        basis: omarchy
+        where: "HP OmniBook 5 14-he0xxx, which shares the 16's device tree, on 7.3.8-12-omarchy, December 2026"
+        quote: "where internal speakers, lid DMICs, 3.5 mm TRRS headset, and USB-C DisplayPort audio all work"
       adsp:
         state: works
         note: On Ubuntu 26.04.1 with a community kernel and HP's firmware, the audio and battery processor runs.
@@ -4321,6 +4372,15 @@ models:
         basis: maker-spec
         where: HP press datasheet, HP OmniBook 5 16 inch Laptop Next Gen AI PC (Snapdragon X Plus X1P-42-100, Snapdragon X X1-26-100), 2025, Ports row
         quote: 2 USB Type-C® 10Gbps signaling rate (USB Power Delivery, DisplayPort™ 1.4a, HP Sleep
+      microphones:
+        state: partial
+        note: "The built-in microphones work once hp-omnibook-5-audio is installed by hand from edge. Omarchy doesn't install it by itself until omarchy#23088 is merged."
+        version: "hp-omnibook-5-audio 1-1"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/5635
+        basis: omarchy
+        where: "HP OmniBook 5 14-he0xxx, which shares the 16's device tree, on 7.3.8-12-omarchy, December 2026"
+        quote: "where internal speakers, lid DMICs, 3.5 mm TRRS headset, and USB-C DisplayPort audio all work"
   hp-omnibook-5-16-bf1:
     links:
       - title: "Omarchy packages pull request that adds the HP OmniBook 5 16 (2026)"
@@ -6627,22 +6687,22 @@ models:
         under: "Currently working:"
       speakers:
         state: works
-        note: The tree's author lists playback on both speakers as working.
-        version: 7.4-rc1
-        checked: 2026-09
-        source: https://github.com/torvalds/linux/commit/300f5c59beb257550ae3863aeeed2ba63871dae8
-        basis: tree-author
-        where: kernel commit of 28 September 2026, by the tree's author
-        quote: "- Audio playback and capture (2x WSA8845 speakers on swr0, DMICs via"
+        note: "Both speakers work with lenovo-thinkpad-t14s-gen7-audio 1-1."
+        version: "linux-omarchy-dtbs 7.3-208"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/6971
+        basis: omarchy
+        where: "22A7000VUS on Omarchy edge, December 2026"
+        quote: "covering the 2x WSA8845 speakers, 2x internal VA DMICs, WCD9378 headphones/headset mic, and DP0/DP1/HDMI2 outputs"
       microphones:
         state: works
-        note: The tree's author lists recording from the built-in microphones as working.
-        version: 7.4-rc1
-        checked: 2026-09
-        source: https://github.com/torvalds/linux/commit/300f5c59beb257550ae3863aeeed2ba63871dae8
-        basis: tree-author
-        where: kernel commit of 28 September 2026, by the tree's author
-        quote: "- Audio playback and capture (2x WSA8845 speakers on swr0, DMICs via"
+        note: "The built-in microphones work with lenovo-thinkpad-t14s-gen7-audio 1-1."
+        version: "linux-omarchy-dtbs 7.3-208"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/6971
+        basis: omarchy
+        where: "22A7000VUS on Omarchy edge, December 2026"
+        quote: "covering the 2x WSA8845 speakers, 2x internal VA DMICs, WCD9378 headphones/headset mic, and DP0/DP1/HDMI2 outputs"
       charging:
         state: works
         note: The tree's author lists charging on both USB-C ports as working.
@@ -6684,14 +6744,13 @@ models:
         quote: "Tested on a ThinkPad T14s Gen 7 (LCD) with a 1920x1080 monitor: the DP"
       camera:
         state: works
-        note: The tree's author lists the built-in USB webcam as working.
-        version: 7.4-rc1
-        checked: 2026-09
-        source: https://github.com/torvalds/linux/commit/300f5c59beb257550ae3863aeeed2ba63871dae8
-        basis: tree-author
-        where: kernel commit of 28 September 2026, by the tree's author
-        quote: "- Internal USB2 camera on usb_hs (via PTN3222 redriver)"
-        under: "Currently working:"
+        note: "The webcam works and comes back after sleep since omarchy#25219."
+        version: "linux-omarchy-dtbs 7.3-208"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/25219
+        basis: omarchy
+        where: "22A7000VUS on Omarchy edge, December 2026"
+        quote: "so it recovers cleanly across `s2idle` instead of hitting a port resume PLC timeout"
       fingerprint:
         state: works
         note: The tree's author lists the Goodix fingerprint reader as working.
@@ -6728,6 +6787,60 @@ models:
         basis: omarchy
         where: "22A7000VUS on 7.3.8-37-omarchy, December 2026"
         quote: "`fastrpc_test -d 3 -U 1 -t linux` passes `libcalculator.so` (sum=499500, max=999) and `libmultithreading.so` on domain 3"
+      gpu:
+        state: works
+        note: "The GPU is on since linux-omarchy-dtbs 7.3-208, on the units with the 12-core X2 Elite and the LCD."
+        version: "linux-omarchy-dtbs 7.3-208"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/6971
+        basis: omarchy
+        where: "22A7000VUS on Omarchy edge, December 2026"
+        quote: "enables the Adreno X2-85 GPU and GMU"
+      backlight:
+        state: works
+        note: "The LCD's brightness control is there since linux-omarchy-dtbs 7.3-208."
+        version: "linux-omarchy-dtbs 7.3-208"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/6971
+        basis: omarchy
+        where: "22A7000VUS on Omarchy edge, December 2026"
+        quote: "drives the Innolux N140JCA-ELP eDP backlight with PMK8850 PWM channel 0"
+      hdmi:
+        state: works
+        note: "The HDMI port works, with sound, since linux-omarchy-dtbs 7.3-208."
+        version: "linux-omarchy-dtbs 7.3-208"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/6971
+        basis: omarchy
+        where: "22A7000VUS on Omarchy edge, December 2026"
+        quote: "adds the onboard HDMI port"
+      headphones:
+        state: works
+        note: "The headphone jack works with lenovo-thinkpad-t14s-gen7-audio 1-1."
+        version: "linux-omarchy-dtbs 7.3-208"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/6971
+        basis: omarchy
+        where: "22A7000VUS on Omarchy edge, December 2026"
+        quote: "covering the 2x WSA8845 speakers, 2x internal VA DMICs, WCD9378 headphones/headset mic, and DP0/DP1/HDMI2 outputs"
+      disk-unlock:
+        state: works
+        note: "The built-in screen and the HDMI port come up before the disk password prompt since omarchy#25219."
+        version: "linux-omarchy-dtbs 7.3-208"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/25219
+        basis: omarchy
+        where: "22A7000VUS on Omarchy edge, December 2026"
+        quote: "so the built-in PWM panel and onboard PS185HDM HDMI port come up before LUKS unlock"
+      suspend:
+        state: works
+        note: "It sleeps in s2idle, also with the lid open, since linux-omarchy-dtbs 7.3-208 and omarchy#25219."
+        version: "linux-omarchy-dtbs 7.3-208"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/6971
+        basis: omarchy
+        where: "22A7000VUS on Omarchy edge, December 2026"
+        quote: "to prevent spurious open-lid `s2idle` wakes"
   lenovo-thinkpad-x13s-gen-1:
     links:
       - title: "Omarchy issue on ThinkPad X13s sleep, USB-C and panel problems"
@@ -7136,22 +7249,24 @@ models:
         quote: "Currently working: - Audio playback and capture - GPU, Display - Keyboard, touchpad, touchscreen, lid switch - Privacy LED - Charging, Type-C - Wi-Fi, Bluetooth"
       speakers:
         state: works
-        note: The tree's authors list sound playback as working. The commit also carries a tested-by tag from another person.
-        version: linux-next, for 7.4
-        checked: 2026-09
-        source: https://github.com/torvalds/linux/commit/a741ecde89496506e0c8decca4e622b5d2ac3dc6
-        basis: tree-author
-        where: by the tree's authors, July 2026
-        quote: "Currently working: - Audio playback and capture"
+        note: "All four speakers work with lenovo-yoga-slim-7-14q8y11-audio, which Omarchy installs since omarchy#24135."
+        version: "lenovo-yoga-slim-7-14q8y11-audio 1-1"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/24135
+        basis: omarchy
+        where: "83QR with the X2P-42-100 on 7.3.8-26-omarchy, December 2026"
+        quote: "card `0 [GLYMURLENOVOYog]: glymur - GLYMUR-LENOVO-Yoga-Slim7x` registers cleanly and PipeWire exposes"
+        fixed_after: "7.3.8-26"
       microphones:
         state: works
-        note: The tree's authors list sound recording as working. The commit also carries a tested-by tag from another person.
-        version: linux-next, for 7.4
-        checked: 2026-09
-        source: https://github.com/torvalds/linux/commit/a741ecde89496506e0c8decca4e622b5d2ac3dc6
-        basis: tree-author
-        where: by the tree's authors, July 2026
-        quote: "Currently working: - Audio playback and capture"
+        note: "The built-in microphones work with lenovo-yoga-slim-7-14q8y11-audio, which Omarchy installs since omarchy#24135."
+        version: "lenovo-yoga-slim-7-14q8y11-audio 1-1"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/24135
+        basis: omarchy
+        where: "83QR with the X2P-42-100 on 7.3.8-26-omarchy, December 2026"
+        quote: "card `0 [GLYMURLENOVOYog]: glymur - GLYMUR-LENOVO-Yoga-Slim7x` registers cleanly and PipeWire exposes"
+        fixed_after: "7.3.8-26"
       charging:
         state: works
         note: The tree's authors list charging over USB-C as working. The commit also carries a tested-by tag from another person.
@@ -7179,6 +7294,7 @@ models:
         basis: omarchy
         where: "83QR with the X2P-42-100 on 7.3.8-26-omarchy, December 2026"
         quote: "`libcamera` software ISP streams `1920x1080@30fps` upright (0° rotation) with clean white balance and skin tones"
+        fixed_after: "7.3.8-26"
       headphones:
         state: absent
         note: It has no headphone jack.
@@ -7196,6 +7312,7 @@ models:
         basis: omarchy
         where: "83QR with the X2P-42-100 on 7.3.8-26-omarchy, December 2026"
         quote: "woke on lid open `IRQ 53`, clean Wi-Fi/BT/3-port USB-C resume"
+        fixed_after: "7.3.8-26"
   medion-sprchrgd-14-s1:
     checks:
       display:
@@ -7494,14 +7611,14 @@ models:
         where: ELLX community kernel (7.0.0-rc4+), 2026-08
         quote: Touchpad with gestures and physical click, touchscreen, camera, Wi-Fi, GPU, audio, battery, Bluetooth, suspend.
       suspend:
-        state: partial
-        note: On a community kernel built for this laptop, an owner of a 13.8 inch X Elite reports that sleep and wake work without a black screen. The owner wakes it with the power button and has not relied on opening the lid.
-        version: 7.0 (community kernel)
-        checked: 2026-08
-        source: https://github.com/linux-surface/linux-surface/issues/1590#issuecomment-5386848178
-        basis: other-distro
-        where: ELLX community kernel (7.0.0-rc4+), 2026-08
-        quote: I wake it with the power button. That's the trigger I use and it comes back reliably every time; I haven't relied on lid-open or a keypress.
+        state: works
+        note: "It sleeps and wakes with the lid, and stays asleep with the lid open since linux-omarchy-dtbs 7.3-223."
+        version: "linux-omarchy-dtbs 7.3-223"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7289
+        basis: omarchy
+        where: "a second 13.8 inch unit with linux-omarchy-dtbs 7.3-222 on 7.3.8-41, December 2026"
+        quote: "Stayed asleep for 14 minutes with zero spurious wakeups and resumed cleanly."
       camera:
         state: works
         note: Front OV02C10 camera streams 1080p through libcamera since omarchy-pkgs#3238, confirmed on two machines on 7.3.0-75 and 7.3.6-16. The picture is still dark without sensor tuning.
@@ -8856,12 +8973,14 @@ models:
         quote: "Supported: - Keyboard - Touchpad - USB C (as init by firmware only) - USB A (on 16 inch) - Display - HDMI - WiFi"
       bluetooth:
         state: works
-        note: The posting that adds the 14 and 16 inch device trees lists Bluetooth as supported, without saying on which size.
-        checked: 2026-09
-        source: https://lore.kernel.org/all/20260930212421.4810-1-mstoretv@cern.ch/
-        basis: tree-author
-        where: by the trees' author, v8 posting, September 2026
-        quote: "Supported: - Keyboard - Touchpad - USB C (as init by firmware only) - USB A (on 16 inch) - Display - HDMI - WiFi - Bluetooth"
+        note: "It has a fixed Bluetooth address and pairs with samsung-galaxy-book4-edge-16-support."
+        version: "7.3.8-28"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/24368
+        basis: omarchy
+        where: "NP960XMB on 7.3.8-28-omarchy, December 2026"
+        quote: "The Bluetooth address is set at boot, and an MX Master 4 mouse pairs and connects."
+        fixed_after: "7.3.8-26"
       adsp:
         state: works
         note: The posting that adds the 14 and 16 inch device trees lists the audio DSP as supported, without saying on which size.
@@ -8872,20 +8991,23 @@ models:
         quote: "Supported: - Keyboard - Touchpad - USB C (as init by firmware only) - USB A (on 16 inch) - Display - HDMI - WiFi - Bluetooth - ADSP / CDSP"
       suspend:
         state: works
-        note: The posting that adds the 14 and 16 inch device trees lists suspend as supported, without saying on which size.
-        checked: 2026-09
-        source: https://lore.kernel.org/all/20260930212421.4810-1-mstoretv@cern.ch/
-        basis: tree-author
-        where: by the trees' author, v8 posting, September 2026
-        quote: "Supported: - Keyboard - Touchpad - USB C (as init by firmware only) - USB A (on 16 inch) - Display - HDMI - WiFi - Bluetooth - ADSP / CDSP - GPU - UFS - Suspend"
+        note: "Three deep sleeps, the longest 48 minutes, came back with the disk, Wi-Fi and Bluetooth working."
+        version: "a 7.3.8 test kernel"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/6489
+        basis: omarchy
+        where: "NP960XMB-KB1DE on a 7.3.8 test kernel, December 2026"
+        quote: "Three deep sleeps, the longest 48 minutes, all came back with disk, Wi-Fi and Bluetooth working."
       usb:
-        state: partial
-        note: The USB-A port works on the 16 inch. The USB-C ports only run the way the firmware set them up at start.
-        checked: 2026-09
-        source: https://lore.kernel.org/all/20260930212421.4810-1-mstoretv@cern.ch/
-        basis: tree-author
-        where: by the trees' author, v8 posting, September 2026
-        quote: "Supported: - Keyboard - Touchpad - USB C (as init by firmware only) - USB A (on 16 inch)"
+        state: works
+        note: "Both USB-C ports detect a USB 3 stick at 5 Gb/s, both ways up, since linux-omarchy 7.3.8-28."
+        version: "7.3.8-28"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/6489
+        basis: omarchy
+        where: "NP960XMB on 7.3.8-28-omarchy, December 2026"
+        quote: "A USB 3 stick links at 5 Gbps in both USB-C ports, both ways up, and reads at 218 to 228 MB/s."
+        fixed_after: "7.3.8-26"
       external-display:
         state: works
         note: The posting that adds the 14 and 16 inch device trees lists HDMI as supported, without saying on which size.
@@ -8895,13 +9017,15 @@ models:
         where: by the trees' author, v8 posting, September 2026
         quote: "Supported: - Keyboard - Touchpad - USB C (as init by firmware only) - USB A (on 16 inch) - Display - HDMI"
       camera:
-        state: partial
-        note: The posting says the camera is confirmed working, but only with changes that are not part of the posted device tree.
-        checked: 2026-09
-        source: https://lore.kernel.org/all/20260930212421.4810-1-mstoretv@cern.ch/
-        basis: tree-author
-        where: by the trees' author, v8 posting, September 2026
-        quote: Other features (such as camera) are also confirmed working, but for now need patches/changes out of scope for this submission.
+        state: works
+        note: "The front camera shows live video in apps since linux-omarchy-dtbs 7.3-195 and omarchy#24382."
+        version: "7.3.8-28"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/24382
+        basis: omarchy
+        where: "NP960XMB on 7.3.8-28-omarchy, December 2026"
+        quote: "Monologue shows live video from \"Front Camera\"."
+        fixed_after: "7.3.8-26"
       cdsp:
         state: works
         note: The posting that adds the 14 and 16 inch device trees lists the compute DSP as supported, without saying on which size.
@@ -8911,13 +9035,63 @@ models:
         where: by the trees' author, v8 posting, September 2026
         quote: "Supported: - Keyboard - Touchpad - USB C (as init by firmware only) - USB A (on 16 inch) - Display - HDMI - WiFi - Bluetooth - ADSP / CDSP"
       fingerprint:
-        state: untested
-        note: It has a fingerprint reader.
-        checked: 2026-11
-        source: https://www.samsung.com/uk/computers/galaxy-book/galaxy-book4-edge-snapdragon-16gb-1tb-np960xmb-kb1uk/
-        basis: maker-spec
-        where: Samsung UK product page for NP960XMB-KB1UK, specification table, Security group
-        quote: Security TPM Yes FingerPrint Reader Yes
+        state: partial
+        note: "The reader is found since linux-omarchy-dtbs 7.3-195, and saving a finger still needs a fix in libfprint."
+        version: "7.3.8-28"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/6489
+        basis: omarchy
+        where: "NP960XMB on 7.3.8-28-omarchy, December 2026"
+        quote: "With libfprint !547 built separately, enrolling and matching a finger works."
+      speakers:
+        state: works
+        note: "Both speakers play with samsung-galaxy-book4-edge-16-support."
+        version: "7.3.8-28"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/24368
+        basis: omarchy
+        where: "NP960XMB on 7.3.8-28-omarchy, December 2026"
+        quote: "Both speakers play and the microphones record."
+        fixed_after: "7.3.8-26"
+      microphones:
+        state: works
+        note: "The built-in microphones record with samsung-galaxy-book4-edge-16-support."
+        version: "7.3.8-28"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/24368
+        basis: omarchy
+        where: "NP960XMB on 7.3.8-28-omarchy, December 2026"
+        quote: "Both speakers play and the microphones record."
+        fixed_after: "7.3.8-26"
+      video-decode:
+        state: works
+        note: "H.264 decodes on the video chip since linux-omarchy-dtbs 7.3-195."
+        version: "7.3.8-28"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/6489
+        basis: omarchy
+        where: "NP960XMB on 7.3.8-28-omarchy, December 2026"
+        quote: "| Hardware video decoding | None | Iris decodes 720p H.264 |"
+        fixed_after: "7.3.8-26"
+      disk-unlock:
+        state: works
+        note: "The disk password prompt shows and takes the built-in keyboard since omarchy#22912."
+        version: "omarchy#22912"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/22912
+        basis: omarchy
+        where: "NP960XMB on 7.3.8-28-omarchy, December 2026"
+        quote: "Restore disk unlock on the Samsung Galaxy Book4 Edge 16"
+        fixed_after: "7.3.8-26"
+      hdmi:
+        state: works
+        note: "A monitor on the HDMI port shows a picture and plays sound."
+        version: "linux-omarchy-dtbs 7.3-207"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/6531
+        basis: omarchy
+        where: "NP960XMB on 7.3.8-28-omarchy, December 2026"
+        quote: "left and right play on the right sides on a BenQ PD2730S over HDMI"
   tcl-book-14-go:
     links:
       - title: "velvet-os issue on the status of Snapdragon 7c Windows laptops"
@@ -9101,6 +9275,132 @@ models:
         basis: maker-spec
         where: Lenovo PSREF specification PDF, dated 2026-07-07
         quote: 2x USB-C® (USB 10Gbps), with USB PD 45-65W and DisplayPort™ 1.4
+      display:
+        state: works
+        note: "The built-in screen comes up."
+        version: "linux-omarchy-dtbs 7.3-225"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7325
+        basis: omarchy
+        where: "83RL with linux-omarchy-dtbs 7.3-225 on 7.3.8-41-omarchy, 31 December 2026"
+        quote: "(Adreno X2-45, eDP panel, PMK8850 PWM `backlight` `2048/4095`, PipeWire audio output/input, Wi-Fi, Bluetooth, touchpad, battery, services)"
+      gpu:
+        state: works
+        note: "The desktop runs on the GPU, which reaches its full 915 MHz since linux-omarchy-dtbs 7.3-225."
+        version: "linux-omarchy-dtbs 7.3-225"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7325
+        basis: omarchy
+        where: "83RL with linux-omarchy-dtbs 7.3-225 on 7.3.8-41-omarchy, 31 December 2026"
+        quote: "(Adreno X2-45, eDP panel, PMK8850 PWM `backlight` `2048/4095`, PipeWire audio output/input, Wi-Fi, Bluetooth, touchpad, battery, services)"
+      backlight:
+        state: works
+        note: "The brightness control is there since linux-omarchy-dtbs 7.3-225. Before that it had no range."
+        version: "linux-omarchy-dtbs 7.3-225"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7325
+        basis: omarchy
+        where: "83RL with linux-omarchy-dtbs 7.3-225 on 7.3.8-41-omarchy, 31 December 2026"
+        quote: "(Adreno X2-45, eDP panel, PMK8850 PWM `backlight` `2048/4095`, PipeWire audio output/input, Wi-Fi, Bluetooth, touchpad, battery, services)"
+      wifi:
+        state: works
+        note: "Wi-Fi comes up."
+        version: "linux-omarchy-dtbs 7.3-225"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7325
+        basis: omarchy
+        where: "83RL with linux-omarchy-dtbs 7.3-225 on 7.3.8-41-omarchy, 31 December 2026"
+        quote: "(Adreno X2-45, eDP panel, PMK8850 PWM `backlight` `2048/4095`, PipeWire audio output/input, Wi-Fi, Bluetooth, touchpad, battery, services)"
+      bluetooth:
+        state: works
+        note: "Bluetooth comes up."
+        version: "linux-omarchy-dtbs 7.3-225"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7325
+        basis: omarchy
+        where: "83RL with linux-omarchy-dtbs 7.3-225 on 7.3.8-41-omarchy, 31 December 2026"
+        quote: "(Adreno X2-45, eDP panel, PMK8850 PWM `backlight` `2048/4095`, PipeWire audio output/input, Wi-Fi, Bluetooth, touchpad, battery, services)"
+      touchpad:
+        state: works
+        note: "The touchpad comes up."
+        version: "linux-omarchy-dtbs 7.3-225"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7325
+        basis: omarchy
+        where: "83RL with linux-omarchy-dtbs 7.3-225 on 7.3.8-41-omarchy, 31 December 2026"
+        quote: "(Adreno X2-45, eDP panel, PMK8850 PWM `backlight` `2048/4095`, PipeWire audio output/input, Wi-Fi, Bluetooth, touchpad, battery, services)"
+      battery:
+        state: works
+        note: "The battery reports its charge."
+        version: "linux-omarchy-dtbs 7.3-225"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7325
+        basis: omarchy
+        where: "83RL with linux-omarchy-dtbs 7.3-225 on 7.3.8-41-omarchy, 31 December 2026"
+        quote: "(Adreno X2-45, eDP panel, PMK8850 PWM `backlight` `2048/4095`, PipeWire audio output/input, Wi-Fi, Bluetooth, touchpad, battery, services)"
+      speakers:
+        state: works
+        note: "The sound card comes up with both speakers, with lenovo-ideapad-slim-5-15q8y11-audio."
+        version: "linux-omarchy-dtbs 7.3-225"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7325
+        basis: omarchy
+        where: "83RL with linux-omarchy-dtbs 7.3-225 on 7.3.8-41-omarchy, 31 December 2026"
+        quote: "with UCM devices `Speaker`, `Mic`, `Headphones`, `HDMI0`, `HDMI1`, and `Headset`"
+      microphones:
+        state: works
+        note: "The sound card comes up with the built-in microphones, with lenovo-ideapad-slim-5-15q8y11-audio."
+        version: "linux-omarchy-dtbs 7.3-225"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7325
+        basis: omarchy
+        where: "83RL with linux-omarchy-dtbs 7.3-225 on 7.3.8-41-omarchy, 31 December 2026"
+        quote: "with UCM devices `Speaker`, `Mic`, `Headphones`, `HDMI0`, `HDMI1`, and `Headset`"
+      headphones:
+        state: works
+        note: "The headphone jack is part of the sound card, with lenovo-ideapad-slim-5-15q8y11-audio."
+        version: "linux-omarchy-dtbs 7.3-225"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7325
+        basis: omarchy
+        where: "83RL with linux-omarchy-dtbs 7.3-225 on 7.3.8-41-omarchy, 31 December 2026"
+        quote: "with UCM devices `Speaker`, `Mic`, `Headphones`, `HDMI0`, `HDMI1`, and `Headset`"
+      video-decode:
+        state: works
+        note: "The video decoder comes up with lenovo-ideapad-slim-5-15q8y11-firmware."
+        version: "linux-omarchy-dtbs 7.3-225"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7325
+        basis: omarchy
+        where: "83RL with linux-omarchy-dtbs 7.3-225 on 7.3.8-41-omarchy, 31 December 2026"
+        quote: "Iris decoder/encoder (`/dev/video2`, `/dev/video3`) and USB webcam (`/dev/video0`) are up"
+      camera:
+        state: works
+        note: "The webcam comes up, and Omarchy keeps it from dropping off the USB bus."
+        version: "linux-omarchy-dtbs 7.3-225"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7325
+        basis: omarchy
+        where: "83RL with linux-omarchy-dtbs 7.3-225 on 7.3.8-41-omarchy, 31 December 2026"
+        quote: "Iris decoder/encoder (`/dev/video2`, `/dev/video3`) and USB webcam (`/dev/video0`) are up"
+      disk-unlock:
+        state: works
+        note: "The screen is lit before the disk password prompt since omarchy#26036."
+        version: "linux-omarchy-dtbs 7.3-225"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/26036
+        basis: omarchy
+        where: "83RL with linux-omarchy-dtbs 7.3-225 on 7.3.8-41-omarchy, 31 December 2026"
+        quote: "PMK8850 PWM backlight is up before disk unlock"
+      suspend:
+        state: works
+        note: "It stays asleep with the lid open since linux-omarchy-dtbs 7.3-225."
+        version: "linux-omarchy-dtbs 7.3-225"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7325
+        basis: omarchy
+        where: "83RL with linux-omarchy-dtbs 7.3-225 on 7.3.8-41-omarchy, 31 December 2026"
+        quote: "so open-lid `s2idle` stays asleep"
   lenovo-thinkbook-14-gen-9-q8y:
     checks:
       touchscreen:
@@ -9597,6 +9897,96 @@ models:
         basis: maker-spec
         where: Acer press release of 2026, specification table for Swift Spin 14 AI SFSP14-Q51T, Display row
         quote: 14”16:10 WUXGA 1920 x 1200 IPS; multi-touch 120 Hz sRGB 100% 300 nits display; Wacom AES 2.0 Stylus support, integrated stylus garage, 1200:1 contrast ratio
+      gpu:
+        state: works
+        note: "The GPU is on since linux-omarchy-dtbs 7.3-222."
+        version: "linux-omarchy-dtbs 7.3-222"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7274
+        basis: omarchy
+        where: "SFSP14-Q51T on Omarchy edge, December 2026"
+        quote: "Enable Adreno X2-85 GPU (`&gpu`) and GMU (`&gmu`)."
+      backlight:
+        state: works
+        note: "The screen's brightness control is there since linux-omarchy-dtbs 7.3-222."
+        version: "linux-omarchy-dtbs 7.3-222"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7274
+        basis: omarchy
+        where: "SFSP14-Q51T on Omarchy edge, December 2026"
+        quote: "for the PWM-only BOE `NE140WUM-N6S` panel"
+      disk-unlock:
+        state: works
+        note: "The screen is lit at the disk password prompt since omarchy#25966."
+        version: "linux-omarchy-dtbs 7.3-222"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/25966
+        basis: omarchy
+        where: "SFSP14-Q51T on Omarchy edge, December 2026"
+        quote: "PMK8850 PWM backlight works at LUKS disk unlock"
+      usb:
+        state: works
+        note: "The USB-C port on the right works since linux-omarchy-dtbs 7.3-222."
+        version: "linux-omarchy-dtbs 7.3-222"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7274
+        basis: omarchy
+        where: "SFSP14-Q51T on Omarchy edge, December 2026"
+        quote: "Fix right-side USB-C (`usb_2` / `a000000.usb`)"
+      speakers:
+        state: works
+        note: "The speakers work with acer-swift-spin-14-ai-audio 1-1."
+        version: "linux-omarchy-dtbs 7.3-222"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7274
+        basis: omarchy
+        where: "SFSP14-Q51T on Omarchy edge, December 2026"
+        quote: "for speakers, DMICs, WCD9378 combo jack, and DP0/DP2 audio"
+      microphones:
+        state: works
+        note: "The built-in microphones work with acer-swift-spin-14-ai-audio 1-1."
+        version: "linux-omarchy-dtbs 7.3-222"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7274
+        basis: omarchy
+        where: "SFSP14-Q51T on Omarchy edge, December 2026"
+        quote: "for speakers, DMICs, WCD9378 combo jack, and DP0/DP2 audio"
+      headphones:
+        state: works
+        note: "The headphone jack works with acer-swift-spin-14-ai-audio 1-1."
+        version: "linux-omarchy-dtbs 7.3-222"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7274
+        basis: omarchy
+        where: "SFSP14-Q51T on Omarchy edge, December 2026"
+        quote: "for speakers, DMICs, WCD9378 combo jack, and DP0/DP2 audio"
+      video-decode:
+        state: works
+        note: "The video decoder is on since linux-omarchy-dtbs 7.3-222, with acer-swift-spin-14-ai-firmware 20261115-2."
+        version: "linux-omarchy-dtbs 7.3-222"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7274
+        basis: omarchy
+        where: "SFSP14-Q51T on Omarchy edge, December 2026"
+        quote: "Enable `&iris` using Qualcomm's production-signed `vfw-3.6:rel0048` firmware"
+      camera:
+        state: works
+        note: "The webcam works and comes back after sleep since omarchy#25966."
+        version: "linux-omarchy-dtbs 7.3-222"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/25966
+        basis: omarchy
+        where: "SFSP14-Q51T on Omarchy edge, December 2026"
+        quote: "so it recovers cleanly across `s2idle` instead of hitting a port resume timeout"
+      suspend:
+        state: works
+        note: "It sleeps in s2idle, also with the lid open, since linux-omarchy-dtbs 7.3-222 and omarchy#25966."
+        version: "linux-omarchy-dtbs 7.3-222"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/7274
+        basis: omarchy
+        where: "SFSP14-Q51T on Omarchy edge, December 2026"
+        quote: "from `switch-lid` for open-lid `s2idle`"
   acer-spin-7-sp714-61na:
     checks:
       modem:

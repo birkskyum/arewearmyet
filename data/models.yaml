@@ -9,7 +9,8 @@
 #                  out of tree. ids are systemd hardware ID files to check even
 #                  when they name a different compatible. borrowed is true when the
 #                  tree is another model's on the same mainboard, whose hardware
-#                  IDs don't pick it here, so only its own ids count
+#                  IDs don't pick it here, so only its own ids count. starts_since is the first
+#                  linux-omarchy version it reaches the desktop with, where an older one already had its tree
 #   firmware       linux-firmware folders with this model's files
 #   acpi           aarch64-laptops/build misc/ folders with its ACPI dump, merged or in a
 #                  pull request, linux-surface/<folder> for linux-surface's acpidumps,
@@ -254,7 +255,7 @@ models:
     chips: ["X2E-78-100"]
     model_numbers: ["SFSP14-Q51T"]
     variants:
-      - { compatible: "acer,swift-sfsp14-q51t" }
+      - { compatible: "acer,swift-sfsp14-q51t", starts_since: "7.3.8-41" }
     acpi: ["firmware/acer-swift-spin-14-ai-sfsp14-q51t"]
     devicetree_out_of_tree: "https://github.com/omacom/omarchy-pkgs/pull/2786"
     devicetree_files:
@@ -2266,7 +2267,7 @@ models:
     released: "2026-03"
     chips: ["X2P-42-100"]
     variants:
-      - { compatible: "lenovo,ideapad-slim5x-15q8y11" }
+      - { compatible: "lenovo,ideapad-slim5x-15q8y11", starts_since: "7.3.8-41" }
     devicetree_out_of_tree: "https://github.com/omacom/omarchy-pkgs/pull/2770"
     devicetree_files:
       - "https://raw.githubusercontent.com/omacom/omarchy-pkgs/8bfbfd75/pkgbuilds/linux-omarchy-dtbs/0019-arm64-dts-qcom-Add-the-Lenovo-Kalambo-laptops.patch#kalambo-lenovo-ideapad-slim5x-15q8y11.dts"
@@ -2274,6 +2275,8 @@ models:
       - "https://raw.githubusercontent.com/omacom/omarchy-pkgs/8bfbfd75/pkgbuilds/linux-omarchy-dtbs/0012-arm64-dts-qcom-Add-Kalambo-SoC.patch#kalambo.dtsi"
     model_numbers: ["15Q8Y11", "83RL"]
     acpi: ["firmware/lenovo-ideapad-slim-5x-15q8y11"]
+    reports:
+      - { state: works, note: "Runs Omarchy from edge on the 83RL, with sound, video decoding, brightness and sleep since linux-omarchy-dtbs 7.3-225 (omacom/omarchy-pkgs#7325 and omacom/omarchy#26036).", checked: "2026-12" }
     sources:
       - https://psref.lenovo.com/Product/IdeaPad/IdeaPad_Slim_5_15Q8Y11
       - https://www.pcmag.com/reviews/lenovo-ideapad-slim-5x-gen-11
@@ -2303,7 +2306,7 @@ models:
     chips: ["X2E-80-100", "X2P-42-100"]
     model_numbers: ["22A7", "22A8"]
     variants:
-      - { model: "LCD", compatible: "lenovo,thinkpad-t14s-gen7-lcd" }
+      - { model: "LCD", compatible: "lenovo,thinkpad-t14s-gen7-lcd", starts_since: "7.3.8-37" }
     notes: "Its tree is for the Mahua X2E-80-100. The X2P-42-100 units have the 6-core Kalambo chip and need a tree on kalambo.dtsi."
     firmware: ["qcom/glymur/LENOVO/22A8"]
     devicetree_posted: "https://patchwork.kernel.org/project/linux-arm-msm/patch/20260929221821.505551-3-srinivas.kandagatla@oss.qualcomm.com/"
@@ -3044,7 +3047,7 @@ models:
     chips: ["X1E-80-100", "X1E-84-100"]
     model_numbers: ["NP960XMA", "NP960XMB", "NP964XMA", "NT960XMA", "NT960XMB"]
     variants:
-      - { compatible: "samsung,galaxy-book4-edge-16" }
+      - { compatible: "samsung,galaxy-book4-edge-16", starts_since: "7.3.8-28" }
     acpi: ["hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/a220b319", "hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/8c378436"]
     ids_collected: "https://github.com/anatase-org/kernel-anatase/blob/anatase-7.0/x1e84100-samsung-galaxy-book4-edge-16.json"
     devicetree_posted: "https://patchwork.kernel.org/project/linux-arm-msm/patch/20260930212421.4810-4-mstoretv@cern.ch/"
