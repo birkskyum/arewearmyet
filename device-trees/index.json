@@ -429,6 +429,16 @@
       "mahua-lenovo-thinkpad-t14s-gen7-lcd.dts"
     ]
   },
+  "medion-sprchrgd-14-s1": {
+    "state": "out-of-tree",
+    "source": "https://github.com/jglathe/linux_ms_dev_kit/blob/b3475fe5c11354680874211e8a07c742362ce1e1/arch/arm64/boot/dts/qcom/x1p42100-medion-sprchrgd-14-s1.dts",
+    "files": [
+      "SOURCE.md",
+      "x1p42100-medion-sprchrgd-14-s1.dts",
+      "x1-medion-sprchrgd-14-s1.dtsi",
+      "purwa.dtsi"
+    ]
+  },
   "microsoft-surface-laptop-13in-1st-edition": {
     "state": "out-of-tree",
     "source": "https://github.com/omacom/omarchy-pkgs/pull/2289",
