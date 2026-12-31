@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-24T05:27:42.763Z",
+  "collected": "2026-12-31T14:22:26.690Z",
   "kernelReleases": [
     "v5.10",
     "v5.11",
@@ -34,7 +34,8 @@
     "v7.0",
     "v7.1",
     "v7.2",
-    "v7.3"
+    "v7.3",
+    "v7.4"
   ],
   "systemdReleases": [
     "v257",
@@ -42,9 +43,10 @@
     "v259",
     "v260",
     "v261",
-    "v262"
+    "v262",
+    "v263"
   ],
-  "linuxNext": "20261221",
+  "linuxNext": "20261229",
   "deviceTrees": [
     {
       "file": "glymur-asus-ascent-qn10.dts",
@@ -64,7 +66,7 @@
     },
     {
       "file": "glymur-asus-zenbook-a14-ux3407na.dts",
-      "firstRelease": null,
+      "firstRelease": "v7.4",
       "inNext": true,
       "model": "ASUS Zenbook A14 (UX3407NA)",
       "compatible": [
@@ -109,7 +111,7 @@
     },
     {
       "file": "glymur-hp-elitebook-x-g2q.dts",
-      "firstRelease": null,
+      "firstRelease": "v7.4",
       "inNext": true,
       "model": "HP EliteBook X G2q 14 AI",
       "compatible": [
@@ -143,7 +145,7 @@
     },
     {
       "file": "glymur-lenovo-yoga-slim7x.dts",
-      "firstRelease": null,
+      "firstRelease": "v7.4",
       "inNext": true,
       "model": "Lenovo Yoga Slim 7x Gen 11",
       "compatible": [
@@ -159,7 +161,7 @@
     },
     {
       "file": "glymur-qcb.dts",
-      "firstRelease": null,
+      "firstRelease": "v7.4",
       "inNext": true,
       "model": "Qualcomm Technologies, Inc. Glymur QCB",
       "compatible": [
@@ -181,7 +183,7 @@
     },
     {
       "file": "hamoa-advantech-som-db5830.dts",
-      "firstRelease": null,
+      "firstRelease": "v7.4",
       "inNext": true,
       "model": "Advantech SOM-6820 on SOM-DB5830",
       "compatible": [
@@ -259,7 +261,7 @@
     },
     {
       "file": "mahua-lenovo-thinkpad-t14s-gen7-lcd.dts",
-      "firstRelease": null,
+      "firstRelease": "v7.4",
       "inNext": true,
       "model": "Lenovo ThinkPad T14s Gen 7 (LCD)",
       "compatible": [
@@ -1890,7 +1892,7 @@
   "systemd": [
     {
       "file": "glymur-asus-ascent-qn10.json",
-      "firstRelease": null,
+      "firstRelease": "v263",
       "inMain": true,
       "name": "ASUS Ascent QN10",
       "compatible": "asus,ascent-qn10",
@@ -2014,7 +2016,7 @@
     },
     {
       "file": "kalambo-hp-elitebook-x-g2q-lcd.json",
-      "firstRelease": null,
+      "firstRelease": "v263",
       "inMain": true,
       "name": "HP 103C_5336AN HP EliteBook",
       "compatible": "hp,kalambo-elitebook-x-g2q-lcd",
@@ -2038,7 +2040,7 @@
     },
     {
       "file": "mahua-lenovo-thinkpad-t14s-gen7-lcd.json",
-      "firstRelease": null,
+      "firstRelease": "v263",
       "inMain": true,
       "name": "LENOVO ThinkPad T14s Gen 7",
       "compatible": "lenovo,thinkpad-t14s-gen7-lcd",
@@ -2060,7 +2062,7 @@
     },
     {
       "file": "msm8998-asus-novago-tp370ql.json",
-      "firstRelease": null,
+      "firstRelease": "v263",
       "inMain": true,
       "name": "ASUS NovaGo TP370QL",
       "compatible": "asus,novago-tp370ql",
@@ -2071,7 +2073,7 @@
     },
     {
       "file": "msm8998-hp-envy-x2.json",
-      "firstRelease": null,
+      "firstRelease": "v263",
       "inMain": true,
       "name": "HP ENVY x2 Detachable 12-e0xx (board 84E1)",
       "compatible": "hp,envy-x2",
@@ -2346,7 +2348,7 @@
     },
     {
       "file": "sdm850-huawei-matebook-e-2019.json",
-      "firstRelease": null,
+      "firstRelease": "v263",
       "inMain": true,
       "name": "HUAWEI MateBook E (2019), PAK-AL09",
       "compatible": "huawei,planck",
@@ -2752,7 +2754,7 @@
     },
     {
       "file": "x1e80100-microsoft-denali-5g.json",
-      "firstRelease": null,
+      "firstRelease": "v263",
       "inMain": true,
       "name": "Microsoft Surface Pro with 5G, 11th Edition",
       "compatible": "microsoft,denali-oled",
@@ -2867,7 +2869,7 @@
     },
     {
       "file": "x1p42100-asus-vivobook-16.json",
-      "firstRelease": null,
+      "firstRelease": "v263",
       "inMain": true,
       "name": "ASUSTeK COMPUTER INC. ASUS Vivobook 16",
       "compatible": "asus,vivobook-s15-x1p4",
@@ -3109,7 +3111,7 @@
     },
     {
       "file": "x1p64100-microsoft-denali.json",
-      "firstRelease": null,
+      "firstRelease": "v263",
       "inMain": true,
       "name": "Microsoft Surface Pro 11th Edition (LCD)",
       "compatible": "microsoft,denali-lcd",
@@ -5304,7 +5306,7 @@
       ]
     }
   ],
-  "firmwareRelease": "20261124",
+  "firmwareRelease": "20261224",
   "firmware": [
     {
       "path": "qcom/glymur/ASUSTeK/UX3407NA",
@@ -5536,27 +5538,22 @@
     "qcom/glymur/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
     "qcom/glymur/adsp.mbn",
     "qcom/glymur/adsp_dtb.mbn",
-    "qcom/glymur/adspr.jsn",
-    "qcom/glymur/adsps.jsn",
-    "qcom/glymur/adspua.jsn",
     "qcom/glymur/cdsp.mbn",
     "qcom/glymur/cdsp_dtb.mbn",
-    "qcom/glymur/cdspr.jsn",
     "qcom/glymur/gen80100_zap.mbn",
     "qcom/glymur/soccp.mbn",
     "qcom/glymur/soccp_dtb.mbn",
-    "qcom/glymur/soccpr.jsn",
-    "qcom/sc8280xp/LENOVO/21BX/adspr.jsn",
-    "qcom/sc8280xp/LENOVO/21BX/adspua.jsn",
+    "qcom/glymur/usb4.bin",
+    "qcom/glymur/usb4_v2.bin",
     "qcom/sc8280xp/LENOVO/21BX/audioreach-tplg.bin",
-    "qcom/sc8280xp/LENOVO/21BX/battmgr.jsn",
-    "qcom/sc8280xp/LENOVO/21BX/cdspr.jsn",
     "qcom/sc8280xp/LENOVO/21BX/qcadsp8280.mbn",
     "qcom/sc8280xp/LENOVO/21BX/qccdsp8280.mbn",
     "qcom/sc8280xp/LENOVO/21BX/qcdxkmsuc8280.mbn",
     "qcom/sc8280xp/LENOVO/21BX/qcslpi8280.mbn",
     "qcom/sc8280xp/LENOVO/21BX/qcvss8280.mbn",
     "qcom/sc8280xp/SC8280XP-LENOVO-X13S-tplg.bin",
+    "qcom/sc8280xp/SC8280XP-MICROSOFT-BLACKROCK-tplg.bin",
+    "qcom/sc8280xp/microsoft/blackrock/SC8280XP-MICROSOFT-BLACKROCK-tplg.bin",
     "qcom/sc8280xp/radxa/dragon-q8b/SC8280XP-Radxa-Dragon-Q8B-tplg.bin",
     "qcom/sc8280xp/radxa/dragon-q8b/qcadsp8280.mbn",
     "qcom/x1e80100/ASUSTeK/vivobook-16/X1E80100-ASUS-Vivobook-16-tplg.bin",
@@ -5564,30 +5561,25 @@
     "qcom/x1e80100/ASUSTeK/zenbook-a14/X1E80100-ASUS-Zenbook-A14-tplg.bin",
     "qcom/x1e80100/LENOVO/21N1/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
     "qcom/x1e80100/LENOVO/21N1/adsp_dtbs.elf",
-    "qcom/x1e80100/LENOVO/21N1/adspr.jsn",
-    "qcom/x1e80100/LENOVO/21N1/adsps.jsn",
-    "qcom/x1e80100/LENOVO/21N1/adspua.jsn",
-    "qcom/x1e80100/LENOVO/21N1/battmgr.jsn",
     "qcom/x1e80100/LENOVO/21N1/cdsp_dtbs.elf",
-    "qcom/x1e80100/LENOVO/21N1/cdspr.jsn",
     "qcom/x1e80100/LENOVO/21N1/qcadsp8380.mbn",
     "qcom/x1e80100/LENOVO/21N1/qccdsp8380.mbn",
     "qcom/x1e80100/LENOVO/21N1/qcdxkmsuc8380.mbn",
     "qcom/x1e80100/LENOVO/21N1/qcvss8380.mbn",
     "qcom/x1e80100/LENOVO/83ED/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
     "qcom/x1e80100/LENOVO/83ED/adsp_dtbs.elf",
-    "qcom/x1e80100/LENOVO/83ED/adspr.jsn",
-    "qcom/x1e80100/LENOVO/83ED/adsps.jsn",
-    "qcom/x1e80100/LENOVO/83ED/adspua.jsn",
-    "qcom/x1e80100/LENOVO/83ED/battmgr.jsn",
     "qcom/x1e80100/LENOVO/83ED/cdsp_dtbs.elf",
-    "qcom/x1e80100/LENOVO/83ED/cdspr.jsn",
     "qcom/x1e80100/LENOVO/83ED/qcadsp8380.mbn",
     "qcom/x1e80100/LENOVO/83ED/qcav1e8380.mbn",
     "qcom/x1e80100/LENOVO/83ED/qccdsp8380.mbn",
     "qcom/x1e80100/LENOVO/83ED/qcdxkmsuc8380.mbn",
     "qcom/x1e80100/LENOVO/83ED/qcvss8380.mbn",
     "qcom/x1e80100/LENOVO/91B6/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
+    "qcom/x1e80100/Thundercomm/DEVKIT/adsp_dtbs.elf",
+    "qcom/x1e80100/Thundercomm/DEVKIT/cdsp_dtbs.elf",
+    "qcom/x1e80100/Thundercomm/DEVKIT/qcadsp8380.mbn",
+    "qcom/x1e80100/Thundercomm/DEVKIT/qccdsp8380.mbn",
+    "qcom/x1e80100/Thundercomm/DEVKIT/qcdxkmsuc8380.mbn",
     "qcom/x1e80100/X1E001DE-DEVKIT-tplg.bin",
     "qcom/x1e80100/X1E80100-ACER-SWIFT-14-tplg.bin",
     "qcom/x1e80100/X1E80100-ASUS-Vivobook-16-tplg.bin",
@@ -5609,29 +5601,20 @@
     "qcom/x1e80100/X1P42100-Microsoft-Surface-Pro-12in-tplg.bin",
     "qcom/x1e80100/adsp.mbn",
     "qcom/x1e80100/adsp_dtb.mbn",
-    "qcom/x1e80100/adspr.jsn",
-    "qcom/x1e80100/adsps.jsn",
-    "qcom/x1e80100/adspua.jsn",
-    "qcom/x1e80100/battmgr.jsn",
     "qcom/x1e80100/cdsp.mbn",
     "qcom/x1e80100/cdsp_dtb.mbn",
-    "qcom/x1e80100/cdspr.jsn",
     "qcom/x1e80100/dell/inspiron-14-plus-7441/X1E80100-Dell-Inspiron-14p-7441-tplg.bin",
     "qcom/x1e80100/dell/latitude-7455/X1E80100-Dell-Latitude-7455-tplg.bin",
     "qcom/x1e80100/dell/xps13-9345/X1E80100-Dell-XPS-13-9345-tplg.bin",
     "qcom/x1e80100/dell/xps13-9345/adsp_dtbs.elf",
-    "qcom/x1e80100/dell/xps13-9345/adspr.jsn",
-    "qcom/x1e80100/dell/xps13-9345/adsps.jsn",
-    "qcom/x1e80100/dell/xps13-9345/adspua.jsn",
-    "qcom/x1e80100/dell/xps13-9345/battmgr.jsn",
     "qcom/x1e80100/dell/xps13-9345/cdsp_dtbs.elf",
-    "qcom/x1e80100/dell/xps13-9345/cdspr.jsn",
     "qcom/x1e80100/dell/xps13-9345/qcadsp8380.mbn",
     "qcom/x1e80100/dell/xps13-9345/qccdsp8380.mbn",
     "qcom/x1e80100/dell/xps13-9345/qcdxkmsuc8380.mbn",
     "qcom/x1e80100/gen70500_zap.mbn",
     "qcom/x1e80100/hp/omnibook-x14/X1E80100-HP-OMNIBOOK-X14-tplg.bin",
     "qcom/x1e80100/qupv3fw.elf",
+    "qcom/x1e80100/usb4.bin",
     "qcom/x1p42100/gen71500_zap.mbn"
   ],
   "acpiDumps": [
@@ -6363,6 +6346,54 @@
     {
       "folder": "hardware-reports/unknown/unknown/94bdf4be",
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/unknown/unknown/94bdf4be"
+    },
+    {
+      "folder": "hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/bff3ebde",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/105",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "94c6f3d78d443addbbdca650d802c9ea68b0c035",
+      "dir": "reports/samsung-electronics-co-ltd/galaxy-book4-edge/bff3ebde",
+      "pull": {
+        "number": 105,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
+      "folder": "hardware-reports/acer/aspire-ag15-q31p",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/103",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "aea371064d740405f1ce405a5e04d55697a81046",
+      "dir": "reports/acer/aspire-ag15-q31p/fd7815d1",
+      "pull": {
+        "number": 103,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
+      "folder": "hardware-reports/microsoft-corporation/surface-laptop-13-8in-8th-ed-snapdragon",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/101",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "7783a625e551ff46f42e95266845406553a6b671",
+      "dir": "reports/microsoft-corporation/surface-laptop-13-8in-8th-ed-snapdragon/a3d99eba",
+      "pull": {
+        "number": 101,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
+      "folder": "hardware-reports/hp/hp-omnibook-x-laptop-16-cp1xxx",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/99",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "b308f5c0186fd3358b8f4a4f95c2142fdac483e4",
+      "dir": "reports/hp/hp-omnibook-x-laptop-16-cp1xxx/1d9f8f3f",
+      "pull": {
+        "number": 99,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
     },
     {
       "folder": "hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/8c378436",
@@ -8908,111 +8939,6 @@
             "qcom/sdm850/LENOVO/81JL/qcslpi850.mbn",
             "qcom/sdm850/LENOVO/81JL/qcvss850.mbn"
           ],
-          "linux-firmware-qcom": [
-            "qcom/glymur/ASUSTeK/UX3407NA/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
-            "qcom/glymur/ASUSTeK/UX3607OA/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin",
-            "qcom/glymur/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
-            "qcom/glymur/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin",
-            "qcom/glymur/GLYMUR-CRD-tplg.bin",
-            "qcom/glymur/LENOVO/22A8/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
-            "qcom/glymur/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
-            "qcom/glymur/adsp.mbn",
-            "qcom/glymur/adsp_dtb.mbn",
-            "qcom/glymur/adspr.jsn",
-            "qcom/glymur/adsps.jsn",
-            "qcom/glymur/adspua.jsn",
-            "qcom/glymur/cdsp.mbn",
-            "qcom/glymur/cdsp_dtb.mbn",
-            "qcom/glymur/cdspr.jsn",
-            "qcom/glymur/gen80100_zap.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/adspr.jsn",
-            "qcom/sc8280xp/LENOVO/21BX/adspua.jsn",
-            "qcom/sc8280xp/LENOVO/21BX/audioreach-tplg.bin",
-            "qcom/sc8280xp/LENOVO/21BX/battmgr.jsn",
-            "qcom/sc8280xp/LENOVO/21BX/cdspr.jsn",
-            "qcom/sc8280xp/LENOVO/21BX/qcadsp8280.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/qccdsp8280.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/qcdxkmsuc8280.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/qcslpi8280.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/qcvss8280.mbn",
-            "qcom/sc8280xp/SC8280XP-LENOVO-X13S-tplg.bin",
-            "qcom/sc8280xp/radxa/dragon-q8b/SC8280XP-Radxa-Dragon-Q8B-tplg.bin",
-            "qcom/sc8280xp/radxa/dragon-q8b/qcadsp8280.mbn",
-            "qcom/x1e80100/ASUSTeK/vivobook-16/X1E80100-ASUS-Vivobook-16-tplg.bin",
-            "qcom/x1e80100/ASUSTeK/vivobook-s15/X1E80100-ASUS-Vivobook-S15-tplg.bin",
-            "qcom/x1e80100/ASUSTeK/zenbook-a14/X1E80100-ASUS-Zenbook-A14-tplg.bin",
-            "qcom/x1e80100/LENOVO/21N1/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
-            "qcom/x1e80100/LENOVO/21N1/adsp_dtbs.elf",
-            "qcom/x1e80100/LENOVO/21N1/adspr.jsn",
-            "qcom/x1e80100/LENOVO/21N1/adsps.jsn",
-            "qcom/x1e80100/LENOVO/21N1/adspua.jsn",
-            "qcom/x1e80100/LENOVO/21N1/battmgr.jsn",
-            "qcom/x1e80100/LENOVO/21N1/cdsp_dtbs.elf",
-            "qcom/x1e80100/LENOVO/21N1/cdspr.jsn",
-            "qcom/x1e80100/LENOVO/21N1/qcadsp8380.mbn",
-            "qcom/x1e80100/LENOVO/21N1/qccdsp8380.mbn",
-            "qcom/x1e80100/LENOVO/21N1/qcdxkmsuc8380.mbn",
-            "qcom/x1e80100/LENOVO/21N1/qcvss8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
-            "qcom/x1e80100/LENOVO/83ED/adsp_dtbs.elf",
-            "qcom/x1e80100/LENOVO/83ED/adspr.jsn",
-            "qcom/x1e80100/LENOVO/83ED/adsps.jsn",
-            "qcom/x1e80100/LENOVO/83ED/adspua.jsn",
-            "qcom/x1e80100/LENOVO/83ED/battmgr.jsn",
-            "qcom/x1e80100/LENOVO/83ED/cdsp_dtbs.elf",
-            "qcom/x1e80100/LENOVO/83ED/cdspr.jsn",
-            "qcom/x1e80100/LENOVO/83ED/qcadsp8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/qcav1e8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/qccdsp8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/qcdxkmsuc8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/qcvss8380.mbn",
-            "qcom/x1e80100/LENOVO/91B6/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
-            "qcom/x1e80100/X1E001DE-DEVKIT-tplg.bin",
-            "qcom/x1e80100/X1E80100-ACER-SWIFT-14-tplg.bin",
-            "qcom/x1e80100/X1E80100-ASUS-Vivobook-16-tplg.bin",
-            "qcom/x1e80100/X1E80100-ASUS-Vivobook-S15-tplg.bin",
-            "qcom/x1e80100/X1E80100-ASUS-Zenbook-A14-tplg.bin",
-            "qcom/x1e80100/X1E80100-CRD-tplg.bin",
-            "qcom/x1e80100/X1E80100-Dell-Inspiron-14p-7441-tplg.bin",
-            "qcom/x1e80100/X1E80100-Dell-Latitude-7455-tplg.bin",
-            "qcom/x1e80100/X1E80100-Dell-XPS-13-9345-tplg.bin",
-            "qcom/x1e80100/X1E80100-EVK-tplg.bin",
-            "qcom/x1e80100/X1E80100-HP-OMNIBOOK-X14-tplg.bin",
-            "qcom/x1e80100/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
-            "qcom/x1e80100/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
-            "qcom/x1e80100/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
-            "qcom/x1e80100/X1E80100-MEDION-SPRCHRGD-14-S1-tplg.bin",
-            "qcom/x1e80100/X1E80100-Microsoft-Surface-Pro-11-tplg.bin",
-            "qcom/x1e80100/X1E80100-Romulus-tplg.bin",
-            "qcom/x1e80100/X1E80100-TUXEDO-Elite-14-tplg.bin",
-            "qcom/x1e80100/X1P42100-Microsoft-Surface-Pro-12in-tplg.bin",
-            "qcom/x1e80100/adsp.mbn",
-            "qcom/x1e80100/adsp_dtb.mbn",
-            "qcom/x1e80100/adspr.jsn",
-            "qcom/x1e80100/adsps.jsn",
-            "qcom/x1e80100/adspua.jsn",
-            "qcom/x1e80100/battmgr.jsn",
-            "qcom/x1e80100/cdsp.mbn",
-            "qcom/x1e80100/cdsp_dtb.mbn",
-            "qcom/x1e80100/cdspr.jsn",
-            "qcom/x1e80100/dell/inspiron-14-plus-7441/X1E80100-Dell-Inspiron-14p-7441-tplg.bin",
-            "qcom/x1e80100/dell/latitude-7455/X1E80100-Dell-Latitude-7455-tplg.bin",
-            "qcom/x1e80100/dell/xps13-9345/X1E80100-Dell-XPS-13-9345-tplg.bin",
-            "qcom/x1e80100/dell/xps13-9345/adsp_dtbs.elf",
-            "qcom/x1e80100/dell/xps13-9345/adspr.jsn",
-            "qcom/x1e80100/dell/xps13-9345/adsps.jsn",
-            "qcom/x1e80100/dell/xps13-9345/adspua.jsn",
-            "qcom/x1e80100/dell/xps13-9345/battmgr.jsn",
-            "qcom/x1e80100/dell/xps13-9345/cdsp_dtbs.elf",
-            "qcom/x1e80100/dell/xps13-9345/cdspr.jsn",
-            "qcom/x1e80100/dell/xps13-9345/qcadsp8380.mbn",
-            "qcom/x1e80100/dell/xps13-9345/qccdsp8380.mbn",
-            "qcom/x1e80100/dell/xps13-9345/qcdxkmsuc8380.mbn",
-            "qcom/x1e80100/gen70500_zap.mbn",
-            "qcom/x1e80100/hp/omnibook-x14/X1E80100-HP-OMNIBOOK-X14-tplg.bin",
-            "qcom/x1e80100/qupv3fw.elf",
-            "qcom/x1p42100/gen71500_zap.mbn"
-          ],
           "medion-sprchrgd-14-s1-firmware": [
             "qcom/x1e80100/Medion/sprchrgd-14-s1/adsp_dtbs.elf",
             "qcom/x1e80100/Medion/sprchrgd-14-s1/cdsp_dtbs.elf",
@@ -9221,13 +9147,121 @@
             "qcom/sc8180xp/Xiaomi/book-s/qcdxkmsuc8180.mbn",
             "qcom/sc8180xp/Xiaomi/book-s/qcmpss8180_nm.mbn",
             "qcom/sc8180xp/Xiaomi/book-s/wlanmdsp.mbn"
+          ],
+          "linux-firmware-qcom": [
+            "qcom/glymur/ASUSTeK/UX3407NA/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
+            "qcom/glymur/ASUSTeK/UX3607OA/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin",
+            "qcom/glymur/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
+            "qcom/glymur/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin",
+            "qcom/glymur/GLYMUR-CRD-tplg.bin",
+            "qcom/glymur/LENOVO/22A8/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
+            "qcom/glymur/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
+            "qcom/glymur/adsp.mbn",
+            "qcom/glymur/adsp_dtb.mbn",
+            "qcom/glymur/adspr.jsn",
+            "qcom/glymur/adsps.jsn",
+            "qcom/glymur/adspua.jsn",
+            "qcom/glymur/cdsp.mbn",
+            "qcom/glymur/cdsp_dtb.mbn",
+            "qcom/glymur/cdspr.jsn",
+            "qcom/glymur/gen80100_zap.mbn",
+            "qcom/glymur/soccp.mbn",
+            "qcom/glymur/soccp_dtb.mbn",
+            "qcom/glymur/soccpr.jsn",
+            "qcom/sc8280xp/LENOVO/21BX/adspr.jsn",
+            "qcom/sc8280xp/LENOVO/21BX/adspua.jsn",
+            "qcom/sc8280xp/LENOVO/21BX/audioreach-tplg.bin",
+            "qcom/sc8280xp/LENOVO/21BX/battmgr.jsn",
+            "qcom/sc8280xp/LENOVO/21BX/cdspr.jsn",
+            "qcom/sc8280xp/LENOVO/21BX/qcadsp8280.mbn",
+            "qcom/sc8280xp/LENOVO/21BX/qccdsp8280.mbn",
+            "qcom/sc8280xp/LENOVO/21BX/qcdxkmsuc8280.mbn",
+            "qcom/sc8280xp/LENOVO/21BX/qcslpi8280.mbn",
+            "qcom/sc8280xp/LENOVO/21BX/qcvss8280.mbn",
+            "qcom/sc8280xp/SC8280XP-LENOVO-X13S-tplg.bin",
+            "qcom/sc8280xp/radxa/dragon-q8b/SC8280XP-Radxa-Dragon-Q8B-tplg.bin",
+            "qcom/sc8280xp/radxa/dragon-q8b/qcadsp8280.mbn",
+            "qcom/x1e80100/ASUSTeK/vivobook-16/X1E80100-ASUS-Vivobook-16-tplg.bin",
+            "qcom/x1e80100/ASUSTeK/vivobook-s15/X1E80100-ASUS-Vivobook-S15-tplg.bin",
+            "qcom/x1e80100/ASUSTeK/zenbook-a14/X1E80100-ASUS-Zenbook-A14-tplg.bin",
+            "qcom/x1e80100/LENOVO/21N1/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
+            "qcom/x1e80100/LENOVO/21N1/adsp_dtbs.elf",
+            "qcom/x1e80100/LENOVO/21N1/adspr.jsn",
+            "qcom/x1e80100/LENOVO/21N1/adsps.jsn",
+            "qcom/x1e80100/LENOVO/21N1/adspua.jsn",
+            "qcom/x1e80100/LENOVO/21N1/battmgr.jsn",
+            "qcom/x1e80100/LENOVO/21N1/cdsp_dtbs.elf",
+            "qcom/x1e80100/LENOVO/21N1/cdspr.jsn",
+            "qcom/x1e80100/LENOVO/21N1/qcadsp8380.mbn",
+            "qcom/x1e80100/LENOVO/21N1/qccdsp8380.mbn",
+            "qcom/x1e80100/LENOVO/21N1/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/LENOVO/21N1/qcvss8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
+            "qcom/x1e80100/LENOVO/83ED/adsp_dtbs.elf",
+            "qcom/x1e80100/LENOVO/83ED/adspr.jsn",
+            "qcom/x1e80100/LENOVO/83ED/adsps.jsn",
+            "qcom/x1e80100/LENOVO/83ED/adspua.jsn",
+            "qcom/x1e80100/LENOVO/83ED/battmgr.jsn",
+            "qcom/x1e80100/LENOVO/83ED/cdsp_dtbs.elf",
+            "qcom/x1e80100/LENOVO/83ED/cdspr.jsn",
+            "qcom/x1e80100/LENOVO/83ED/qcadsp8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/qcav1e8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/qccdsp8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/qcvss8380.mbn",
+            "qcom/x1e80100/LENOVO/91B6/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
+            "qcom/x1e80100/X1E001DE-DEVKIT-tplg.bin",
+            "qcom/x1e80100/X1E80100-ACER-SWIFT-14-tplg.bin",
+            "qcom/x1e80100/X1E80100-ASUS-Vivobook-16-tplg.bin",
+            "qcom/x1e80100/X1E80100-ASUS-Vivobook-S15-tplg.bin",
+            "qcom/x1e80100/X1E80100-ASUS-Zenbook-A14-tplg.bin",
+            "qcom/x1e80100/X1E80100-CRD-tplg.bin",
+            "qcom/x1e80100/X1E80100-Dell-Inspiron-14p-7441-tplg.bin",
+            "qcom/x1e80100/X1E80100-Dell-Latitude-7455-tplg.bin",
+            "qcom/x1e80100/X1E80100-Dell-XPS-13-9345-tplg.bin",
+            "qcom/x1e80100/X1E80100-EVK-tplg.bin",
+            "qcom/x1e80100/X1E80100-HP-OMNIBOOK-X14-tplg.bin",
+            "qcom/x1e80100/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
+            "qcom/x1e80100/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
+            "qcom/x1e80100/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
+            "qcom/x1e80100/X1E80100-MEDION-SPRCHRGD-14-S1-tplg.bin",
+            "qcom/x1e80100/X1E80100-Microsoft-Surface-Pro-11-tplg.bin",
+            "qcom/x1e80100/X1E80100-Romulus-tplg.bin",
+            "qcom/x1e80100/X1E80100-TUXEDO-Elite-14-tplg.bin",
+            "qcom/x1e80100/X1P42100-Microsoft-Surface-Pro-12in-tplg.bin",
+            "qcom/x1e80100/adsp.mbn",
+            "qcom/x1e80100/adsp_dtb.mbn",
+            "qcom/x1e80100/adspr.jsn",
+            "qcom/x1e80100/adsps.jsn",
+            "qcom/x1e80100/adspua.jsn",
+            "qcom/x1e80100/battmgr.jsn",
+            "qcom/x1e80100/cdsp.mbn",
+            "qcom/x1e80100/cdsp_dtb.mbn",
+            "qcom/x1e80100/cdspr.jsn",
+            "qcom/x1e80100/dell/inspiron-14-plus-7441/X1E80100-Dell-Inspiron-14p-7441-tplg.bin",
+            "qcom/x1e80100/dell/latitude-7455/X1E80100-Dell-Latitude-7455-tplg.bin",
+            "qcom/x1e80100/dell/xps13-9345/X1E80100-Dell-XPS-13-9345-tplg.bin",
+            "qcom/x1e80100/dell/xps13-9345/adsp_dtbs.elf",
+            "qcom/x1e80100/dell/xps13-9345/adspr.jsn",
+            "qcom/x1e80100/dell/xps13-9345/adsps.jsn",
+            "qcom/x1e80100/dell/xps13-9345/adspua.jsn",
+            "qcom/x1e80100/dell/xps13-9345/battmgr.jsn",
+            "qcom/x1e80100/dell/xps13-9345/cdsp_dtbs.elf",
+            "qcom/x1e80100/dell/xps13-9345/cdspr.jsn",
+            "qcom/x1e80100/dell/xps13-9345/qcadsp8380.mbn",
+            "qcom/x1e80100/dell/xps13-9345/qccdsp8380.mbn",
+            "qcom/x1e80100/dell/xps13-9345/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/gen70500_zap.mbn",
+            "qcom/x1e80100/hp/omnibook-x14/X1E80100-HP-OMNIBOOK-X14-tplg.bin",
+            "qcom/x1e80100/qupv3fw.elf",
+            "qcom/x1p42100/gen71500_zap.mbn"
           ]
         }
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-29",
-        "systemd": "262.3-1",
+        "kernel": "7.3.8-41",
+        "systemd": "263-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
           "glymur-asus-ascent-qn10.dts",
@@ -9257,6 +9291,7 @@
           "mahua-crd.dts",
           "mahua-hp-elitebook-6-g2q.dts",
           "mahua-hp-omnibook-5-bf1xxx.dts",
+          "mahua-hp-omnibook-ultra-kg0xxx.dts",
           "mahua-hp-omnibook-x16.dts",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.dts",
           "mahua-microsoft-surface-pro-12th-edition.dts",
@@ -9444,6 +9479,7 @@
           "mahua-acer-swift-sfsp14-q51t.json",
           "mahua-hp-elitebook-6-g2q.json",
           "mahua-hp-omnibook-5-bf1xxx.json",
+          "mahua-hp-omnibook-ultra-kg0xxx.json",
           "mahua-hp-omnibook-x16.json",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.json",
           "mahua-microsoft-surface-pro-12th-edition-lcd.json",
@@ -9584,7 +9620,8 @@
             "qcom/glymur/ACER/SFSP14-Q51T/adspua.jsn",
             "qcom/glymur/ACER/SFSP14-Q51T/cdsp_dtbs.elf",
             "qcom/glymur/ACER/SFSP14-Q51T/qcadsp8480.mbn",
-            "qcom/glymur/ACER/SFSP14-Q51T/qccdsp8480.mbn"
+            "qcom/glymur/ACER/SFSP14-Q51T/qccdsp8480.mbn",
+            "qcom/glymur/ACER/SFSP14-Q51T/qcvss8480-rel0048.mbn"
           ],
           "asus-proart-pz13-audio": [
             "qcom/x1e80100/X1P42100-ASUS-ProArt-PZ13-tplg.bin"
@@ -10000,6 +10037,7 @@
             "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/cdsp_dtbs.elf",
             "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcadsp8480.mbn",
             "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qccdsp8480.mbn",
+            "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcvss8480-rel0048.mbn",
             "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcvss8480.mbn"
           ],
           "hp-omnibook-x14-firmware": [
@@ -10189,7 +10227,8 @@
             "qcom/glymur/LENOVO/22A8/adspua.jsn",
             "qcom/glymur/LENOVO/22A8/cdsp_dtbs.elf",
             "qcom/glymur/LENOVO/22A8/qcadsp8480.mbn",
-            "qcom/glymur/LENOVO/22A8/qccdsp8480.mbn"
+            "qcom/glymur/LENOVO/22A8/qccdsp8480.mbn",
+            "qcom/glymur/LENOVO/22A8/qcvss8480-rel0048.mbn"
           ],
           "lenovo-yoga-c630-firmware": [
             "qcom/sdm850/LENOVO/81JL/ipa_fws.elf",
@@ -10213,111 +10252,6 @@
             "qcom/glymur/LENOVO/83QR/qcadsp8480.mbn",
             "qcom/glymur/LENOVO/83QR/qccdsp8480.mbn",
             "qcom/glymur/LENOVO/83QR/qcvss8480.mbn"
-          ],
-          "linux-firmware-qcom": [
-            "qcom/glymur/ASUSTeK/UX3407NA/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
-            "qcom/glymur/ASUSTeK/UX3607OA/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin",
-            "qcom/glymur/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
-            "qcom/glymur/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin",
-            "qcom/glymur/GLYMUR-CRD-tplg.bin",
-            "qcom/glymur/LENOVO/22A8/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
-            "qcom/glymur/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
-            "qcom/glymur/adsp.mbn",
-            "qcom/glymur/adsp_dtb.mbn",
-            "qcom/glymur/adspr.jsn",
-            "qcom/glymur/adsps.jsn",
-            "qcom/glymur/adspua.jsn",
-            "qcom/glymur/cdsp.mbn",
-            "qcom/glymur/cdsp_dtb.mbn",
-            "qcom/glymur/cdspr.jsn",
-            "qcom/glymur/gen80100_zap.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/adspr.jsn",
-            "qcom/sc8280xp/LENOVO/21BX/adspua.jsn",
-            "qcom/sc8280xp/LENOVO/21BX/audioreach-tplg.bin",
-            "qcom/sc8280xp/LENOVO/21BX/battmgr.jsn",
-            "qcom/sc8280xp/LENOVO/21BX/cdspr.jsn",
-            "qcom/sc8280xp/LENOVO/21BX/qcadsp8280.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/qccdsp8280.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/qcdxkmsuc8280.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/qcslpi8280.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/qcvss8280.mbn",
-            "qcom/sc8280xp/SC8280XP-LENOVO-X13S-tplg.bin",
-            "qcom/sc8280xp/radxa/dragon-q8b/SC8280XP-Radxa-Dragon-Q8B-tplg.bin",
-            "qcom/sc8280xp/radxa/dragon-q8b/qcadsp8280.mbn",
-            "qcom/x1e80100/ASUSTeK/vivobook-16/X1E80100-ASUS-Vivobook-16-tplg.bin",
-            "qcom/x1e80100/ASUSTeK/vivobook-s15/X1E80100-ASUS-Vivobook-S15-tplg.bin",
-            "qcom/x1e80100/ASUSTeK/zenbook-a14/X1E80100-ASUS-Zenbook-A14-tplg.bin",
-            "qcom/x1e80100/LENOVO/21N1/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
-            "qcom/x1e80100/LENOVO/21N1/adsp_dtbs.elf",
-            "qcom/x1e80100/LENOVO/21N1/adspr.jsn",
-            "qcom/x1e80100/LENOVO/21N1/adsps.jsn",
-            "qcom/x1e80100/LENOVO/21N1/adspua.jsn",
-            "qcom/x1e80100/LENOVO/21N1/battmgr.jsn",
-            "qcom/x1e80100/LENOVO/21N1/cdsp_dtbs.elf",
-            "qcom/x1e80100/LENOVO/21N1/cdspr.jsn",
-            "qcom/x1e80100/LENOVO/21N1/qcadsp8380.mbn",
-            "qcom/x1e80100/LENOVO/21N1/qccdsp8380.mbn",
-            "qcom/x1e80100/LENOVO/21N1/qcdxkmsuc8380.mbn",
-            "qcom/x1e80100/LENOVO/21N1/qcvss8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
-            "qcom/x1e80100/LENOVO/83ED/adsp_dtbs.elf",
-            "qcom/x1e80100/LENOVO/83ED/adspr.jsn",
-            "qcom/x1e80100/LENOVO/83ED/adsps.jsn",
-            "qcom/x1e80100/LENOVO/83ED/adspua.jsn",
-            "qcom/x1e80100/LENOVO/83ED/battmgr.jsn",
-            "qcom/x1e80100/LENOVO/83ED/cdsp_dtbs.elf",
-            "qcom/x1e80100/LENOVO/83ED/cdspr.jsn",
-            "qcom/x1e80100/LENOVO/83ED/qcadsp8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/qcav1e8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/qccdsp8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/qcdxkmsuc8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/qcvss8380.mbn",
-            "qcom/x1e80100/LENOVO/91B6/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
-            "qcom/x1e80100/X1E001DE-DEVKIT-tplg.bin",
-            "qcom/x1e80100/X1E80100-ACER-SWIFT-14-tplg.bin",
-            "qcom/x1e80100/X1E80100-ASUS-Vivobook-16-tplg.bin",
-            "qcom/x1e80100/X1E80100-ASUS-Vivobook-S15-tplg.bin",
-            "qcom/x1e80100/X1E80100-ASUS-Zenbook-A14-tplg.bin",
-            "qcom/x1e80100/X1E80100-CRD-tplg.bin",
-            "qcom/x1e80100/X1E80100-Dell-Inspiron-14p-7441-tplg.bin",
-            "qcom/x1e80100/X1E80100-Dell-Latitude-7455-tplg.bin",
-            "qcom/x1e80100/X1E80100-Dell-XPS-13-9345-tplg.bin",
-            "qcom/x1e80100/X1E80100-EVK-tplg.bin",
-            "qcom/x1e80100/X1E80100-HP-OMNIBOOK-X14-tplg.bin",
-            "qcom/x1e80100/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
-            "qcom/x1e80100/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
-            "qcom/x1e80100/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
-            "qcom/x1e80100/X1E80100-MEDION-SPRCHRGD-14-S1-tplg.bin",
-            "qcom/x1e80100/X1E80100-Microsoft-Surface-Pro-11-tplg.bin",
-            "qcom/x1e80100/X1E80100-Romulus-tplg.bin",
-            "qcom/x1e80100/X1E80100-TUXEDO-Elite-14-tplg.bin",
-            "qcom/x1e80100/X1P42100-Microsoft-Surface-Pro-12in-tplg.bin",
-            "qcom/x1e80100/adsp.mbn",
-            "qcom/x1e80100/adsp_dtb.mbn",
-            "qcom/x1e80100/adspr.jsn",
-            "qcom/x1e80100/adsps.jsn",
-            "qcom/x1e80100/adspua.jsn",
-            "qcom/x1e80100/battmgr.jsn",
-            "qcom/x1e80100/cdsp.mbn",
-            "qcom/x1e80100/cdsp_dtb.mbn",
-            "qcom/x1e80100/cdspr.jsn",
-            "qcom/x1e80100/dell/inspiron-14-plus-7441/X1E80100-Dell-Inspiron-14p-7441-tplg.bin",
-            "qcom/x1e80100/dell/latitude-7455/X1E80100-Dell-Latitude-7455-tplg.bin",
-            "qcom/x1e80100/dell/xps13-9345/X1E80100-Dell-XPS-13-9345-tplg.bin",
-            "qcom/x1e80100/dell/xps13-9345/adsp_dtbs.elf",
-            "qcom/x1e80100/dell/xps13-9345/adspr.jsn",
-            "qcom/x1e80100/dell/xps13-9345/adsps.jsn",
-            "qcom/x1e80100/dell/xps13-9345/adspua.jsn",
-            "qcom/x1e80100/dell/xps13-9345/battmgr.jsn",
-            "qcom/x1e80100/dell/xps13-9345/cdsp_dtbs.elf",
-            "qcom/x1e80100/dell/xps13-9345/cdspr.jsn",
-            "qcom/x1e80100/dell/xps13-9345/qcadsp8380.mbn",
-            "qcom/x1e80100/dell/xps13-9345/qccdsp8380.mbn",
-            "qcom/x1e80100/dell/xps13-9345/qcdxkmsuc8380.mbn",
-            "qcom/x1e80100/gen70500_zap.mbn",
-            "qcom/x1e80100/hp/omnibook-x14/X1E80100-HP-OMNIBOOK-X14-tplg.bin",
-            "qcom/x1e80100/qupv3fw.elf",
-            "qcom/x1p42100/gen71500_zap.mbn"
           ],
           "medion-sprchrgd-14-s1-firmware": [
             "qcom/x1e80100/Medion/sprchrgd-14-s1/adsp_dtbs.elf",
@@ -10515,6 +10449,9 @@
             "qcom/x1p42100/SAMSUNG/galaxy-book4-edge/qcdxkmsucpurwa.mbn",
             "qcom/x1p42100/SAMSUNG/galaxy-book4-edge/qcvss8380_pa.mbn"
           ],
+          "samsung-galaxy-book4-edge-16-support": [
+            "qcom/x1e80100/usb4.bin"
+          ],
           "samsung-galaxy-book4-edge-firmware": [
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/adsp_dtbs.elf",
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/cdsp_dtbs.elf",
@@ -10529,6 +10466,95 @@
             "qcom/sc8180xp/Xiaomi/book-s/qcdxkmsuc8180.mbn",
             "qcom/sc8180xp/Xiaomi/book-s/qcmpss8180_nm.mbn",
             "qcom/sc8180xp/Xiaomi/book-s/wlanmdsp.mbn"
+          ],
+          "linux-firmware-qcom": [
+            "qcom/glymur/ASUSTeK/UX3407NA/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
+            "qcom/glymur/ASUSTeK/UX3607OA/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin",
+            "qcom/glymur/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
+            "qcom/glymur/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin",
+            "qcom/glymur/GLYMUR-CRD-tplg.bin",
+            "qcom/glymur/LENOVO/22A8/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
+            "qcom/glymur/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
+            "qcom/glymur/adsp.mbn",
+            "qcom/glymur/adsp_dtb.mbn",
+            "qcom/glymur/cdsp.mbn",
+            "qcom/glymur/cdsp_dtb.mbn",
+            "qcom/glymur/gen80100_zap.mbn",
+            "qcom/glymur/soccp.mbn",
+            "qcom/glymur/soccp_dtb.mbn",
+            "qcom/glymur/usb4.bin",
+            "qcom/glymur/usb4_v2.bin",
+            "qcom/sc8280xp/LENOVO/21BX/audioreach-tplg.bin",
+            "qcom/sc8280xp/LENOVO/21BX/qcadsp8280.mbn",
+            "qcom/sc8280xp/LENOVO/21BX/qccdsp8280.mbn",
+            "qcom/sc8280xp/LENOVO/21BX/qcdxkmsuc8280.mbn",
+            "qcom/sc8280xp/LENOVO/21BX/qcslpi8280.mbn",
+            "qcom/sc8280xp/LENOVO/21BX/qcvss8280.mbn",
+            "qcom/sc8280xp/SC8280XP-LENOVO-X13S-tplg.bin",
+            "qcom/sc8280xp/SC8280XP-MICROSOFT-BLACKROCK-tplg.bin",
+            "qcom/sc8280xp/microsoft/blackrock/SC8280XP-MICROSOFT-BLACKROCK-tplg.bin",
+            "qcom/sc8280xp/radxa/dragon-q8b/SC8280XP-Radxa-Dragon-Q8B-tplg.bin",
+            "qcom/sc8280xp/radxa/dragon-q8b/qcadsp8280.mbn",
+            "qcom/x1e80100/ASUSTeK/vivobook-16/X1E80100-ASUS-Vivobook-16-tplg.bin",
+            "qcom/x1e80100/ASUSTeK/vivobook-s15/X1E80100-ASUS-Vivobook-S15-tplg.bin",
+            "qcom/x1e80100/ASUSTeK/zenbook-a14/X1E80100-ASUS-Zenbook-A14-tplg.bin",
+            "qcom/x1e80100/LENOVO/21N1/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
+            "qcom/x1e80100/LENOVO/21N1/adsp_dtbs.elf",
+            "qcom/x1e80100/LENOVO/21N1/cdsp_dtbs.elf",
+            "qcom/x1e80100/LENOVO/21N1/qcadsp8380.mbn",
+            "qcom/x1e80100/LENOVO/21N1/qccdsp8380.mbn",
+            "qcom/x1e80100/LENOVO/21N1/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/LENOVO/21N1/qcvss8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
+            "qcom/x1e80100/LENOVO/83ED/adsp_dtbs.elf",
+            "qcom/x1e80100/LENOVO/83ED/cdsp_dtbs.elf",
+            "qcom/x1e80100/LENOVO/83ED/qcadsp8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/qcav1e8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/qccdsp8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/qcvss8380.mbn",
+            "qcom/x1e80100/LENOVO/91B6/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
+            "qcom/x1e80100/Thundercomm/DEVKIT/adsp_dtbs.elf",
+            "qcom/x1e80100/Thundercomm/DEVKIT/cdsp_dtbs.elf",
+            "qcom/x1e80100/Thundercomm/DEVKIT/qcadsp8380.mbn",
+            "qcom/x1e80100/Thundercomm/DEVKIT/qccdsp8380.mbn",
+            "qcom/x1e80100/Thundercomm/DEVKIT/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/X1E001DE-DEVKIT-tplg.bin",
+            "qcom/x1e80100/X1E80100-ACER-SWIFT-14-tplg.bin",
+            "qcom/x1e80100/X1E80100-ASUS-Vivobook-16-tplg.bin",
+            "qcom/x1e80100/X1E80100-ASUS-Vivobook-S15-tplg.bin",
+            "qcom/x1e80100/X1E80100-ASUS-Zenbook-A14-tplg.bin",
+            "qcom/x1e80100/X1E80100-CRD-tplg.bin",
+            "qcom/x1e80100/X1E80100-Dell-Inspiron-14p-7441-tplg.bin",
+            "qcom/x1e80100/X1E80100-Dell-Latitude-7455-tplg.bin",
+            "qcom/x1e80100/X1E80100-Dell-XPS-13-9345-tplg.bin",
+            "qcom/x1e80100/X1E80100-EVK-tplg.bin",
+            "qcom/x1e80100/X1E80100-HP-OMNIBOOK-X14-tplg.bin",
+            "qcom/x1e80100/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
+            "qcom/x1e80100/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
+            "qcom/x1e80100/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
+            "qcom/x1e80100/X1E80100-MEDION-SPRCHRGD-14-S1-tplg.bin",
+            "qcom/x1e80100/X1E80100-Microsoft-Surface-Pro-11-tplg.bin",
+            "qcom/x1e80100/X1E80100-Romulus-tplg.bin",
+            "qcom/x1e80100/X1E80100-TUXEDO-Elite-14-tplg.bin",
+            "qcom/x1e80100/X1P42100-Microsoft-Surface-Pro-12in-tplg.bin",
+            "qcom/x1e80100/adsp.mbn",
+            "qcom/x1e80100/adsp_dtb.mbn",
+            "qcom/x1e80100/cdsp.mbn",
+            "qcom/x1e80100/cdsp_dtb.mbn",
+            "qcom/x1e80100/dell/inspiron-14-plus-7441/X1E80100-Dell-Inspiron-14p-7441-tplg.bin",
+            "qcom/x1e80100/dell/latitude-7455/X1E80100-Dell-Latitude-7455-tplg.bin",
+            "qcom/x1e80100/dell/xps13-9345/X1E80100-Dell-XPS-13-9345-tplg.bin",
+            "qcom/x1e80100/dell/xps13-9345/adsp_dtbs.elf",
+            "qcom/x1e80100/dell/xps13-9345/cdsp_dtbs.elf",
+            "qcom/x1e80100/dell/xps13-9345/qcadsp8380.mbn",
+            "qcom/x1e80100/dell/xps13-9345/qccdsp8380.mbn",
+            "qcom/x1e80100/dell/xps13-9345/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/gen70500_zap.mbn",
+            "qcom/x1e80100/hp/omnibook-x14/X1E80100-HP-OMNIBOOK-X14-tplg.bin",
+            "qcom/x1e80100/qupv3fw.elf",
+            "qcom/x1e80100/usb4.bin",
+            "qcom/x1p42100/gen71500_zap.mbn"
           ]
         }
       }
@@ -10697,6 +10723,7 @@
         ],
         "patch": "linux-omarchy-aarch64/2561-arm64-dts-qcom-Add-Lenovo-ThinkPad-T14s-Gen-7.patch",
         "firmware": [
+          "qcom/glymur/LENOVO/22A8/qcvss8480-rel0048.mbn",
           "qcom/glymur/LENOVO/22A8/qcadsp8480.mbn",
           "qcom/glymur/LENOVO/22A8/adsp_dtbs.elf",
           "qcom/glymur/LENOVO/22A8/qccdsp8480.mbn",
@@ -10746,6 +10773,7 @@
         ],
         "patch": "linux-omarchy-aarch64/2592-arm64-dts-qcom-Add-hamoa-Samsung-Galaxy-Book4-Edge-d.patch",
         "firmware": [
+          "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcvss8380.mbn",
           "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcdxkmsuc8380.mbn",
           "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcadsp8380.mbn",
           "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/adsp_dtbs.elf",
@@ -12007,6 +12035,23 @@
           "qcom/glymur/LENOVO/83QR/qccdsp8480.mbn",
           "qcom/glymur/LENOVO/83QR/cdsp_dtbs.elf"
         ]
+      },
+      {
+        "file": "mahua-hp-omnibook-ultra-kg0xxx.dts",
+        "compatible": [
+          "hp,omnibook-ultra-kg0xxx-mahua",
+          "hp,omnibook-ultra-kg0xxx",
+          "qcom,mahua"
+        ],
+        "patch": "linux-omarchy-dtbs/0176-arm64-dts-qcom-Add-the-HP-OmniBook-Ultra-14-kg0xxx-Mahua-variant.patch",
+        "firmware": [
+          "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcvss8480-rel0048.mbn",
+          "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcvss8480.mbn",
+          "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcadsp8480.mbn",
+          "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/adsp_dtbs.elf",
+          "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qccdsp8480.mbn",
+          "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/cdsp_dtbs.elf"
+        ]
       }
     ],
     "kernelChangedFirmware": {
@@ -12023,6 +12068,13 @@
         "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/adsp_dtbs.elf",
         "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qccdsp8480.mbn",
         "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/cdsp_dtbs.elf"
+      ],
+      "mahua-lenovo-thinkpad-t14s-gen7-lcd.dts": [
+        "qcom/glymur/LENOVO/22A8/qcvss8480-rel0048.mbn",
+        "qcom/glymur/LENOVO/22A8/qcadsp8480.mbn",
+        "qcom/glymur/LENOVO/22A8/adsp_dtbs.elf",
+        "qcom/glymur/LENOVO/22A8/qccdsp8480.mbn",
+        "qcom/glymur/LENOVO/22A8/cdsp_dtbs.elf"
       ],
       "msm8998-hp-envy-x2.dts": [
         "qcom/msm8998/hp/envy-x2/qcadsp8998.mbn",
@@ -12116,8 +12168,6 @@
           "fa0d3d50-7864-5cf1-a59b-4a45669589eb",
           "6b74fd8c-72a1-540d-9b66-eda57558ce01",
           "40c8966a-ec70-5366-99a3-d3a37e7c0a82",
-          "eb12a79c-569b-5b7c-9abe-61990b0bacea",
-          "78e58aa3-9f2d-575e-b6b6-fdf4ab7a30f0",
           "3c83b4be-1505-57b0-9486-690c1473aa4e"
         ]
       },
@@ -12275,6 +12325,12 @@
         "name": "Acer Swift Spin 14 AI (SFSP14-Q51T)",
         "compatible": "acer,swift-sfsp14-q51t",
         "hwids": [
+          "ed9eb39e-c3fd-5efe-8c53-e4bbd9403955",
+          "4c27d2ea-0f7f-5bb5-9494-9752ad2f71d9",
+          "8bd73613-bb99-59a2-a639-a3855e9caa24",
+          "d813fae4-cd41-5b3a-8092-382d22a82bda",
+          "f61eaeaa-5025-5352-9915-5e059c30b5e3",
+          "c88f0294-a118-5b6b-9fbb-101810a77c0e",
           "d38888e8-f50d-5faf-99d1-399deb518919"
         ]
       },
@@ -12301,6 +12357,19 @@
           "1807ef5a-8baf-50ca-b998-c3d7457b83db",
           "4ddf1f98-9166-536f-853d-452ee94ac07a",
           "aa26cf43-45d4-5a10-901b-0358db424bf1"
+        ]
+      },
+      {
+        "file": "mahua-hp-omnibook-ultra-kg0xxx.json",
+        "recipe": "pkgbuilds/linux-omarchy-dtbs",
+        "name": "HP OmniBook Ultra 14-kg0xxx (X2E84100, Mahua)",
+        "compatible": "hp,omnibook-ultra-kg0xxx-mahua",
+        "hwids": [
+          "15cc457c-7336-502a-b465-19e82fca848d",
+          "ee770884-aeb8-5364-a3de-6e903bb77eae",
+          "6231196b-0160-59e2-a57b-c10a747ee46d",
+          "c8866566-0639-52dc-babd-6f915d9b09d0",
+          "b6b4e707-07fc-5292-992a-6d48ca4ae54a"
         ]
       },
       {
@@ -12343,7 +12412,15 @@
           "5cfe7f3b-8c25-581b-a46e-8320e794fd5c",
           "9891628b-598a-5ea6-bb16-1a260a065bc6",
           "05971a07-7799-5be2-b976-7904e308fdd2",
-          "c59ec72f-56bb-514e-9854-3e7ace90c684"
+          "c59ec72f-56bb-514e-9854-3e7ace90c684",
+          "bed04445-5134-5307-9a6b-1ed3c15d555e",
+          "c0228725-0ad5-5624-898d-e04eb5a4badb",
+          "9ddc1976-2b23-5494-9ae0-3bd1feb64d61",
+          "c560c520-e61c-5ebf-bbee-3826070c6176",
+          "85a1ea59-6a5a-5787-bcdc-96c6d955fe33",
+          "e94afb1d-c26d-5cdd-b008-6e9ab2d3cc0e",
+          "64a203f5-2176-5fce-8f0b-a89d6a120fb5",
+          "60f75a83-d528-52e3-bced-1cd7df9bdb95"
         ]
       },
       {
@@ -12816,7 +12893,10 @@
           "83aa43c5-87f7-54af-81a8-b6a8fcfeec2d",
           "8fc369d5-d5a6-54b7-84a2-2c26ca106430",
           "0569ad99-d9c0-586c-bd74-3871407fe316",
-          "8f53b329-2c93-50a5-9fef-2602b9f58565"
+          "8f53b329-2c93-50a5-9fef-2602b9f58565",
+          "c794b071-97bd-5d9a-9f4a-b6d5b6cfc4b0",
+          "3605fa40-ee55-5a9f-b745-ede2c6175b04",
+          "07c1a3c2-3e0c-5ca9-ae8d-0504652f000e"
         ]
       },
       {
@@ -13181,16 +13261,107 @@
       }
     ],
     "image": {
-      "version": "2026.12.23.552",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.23.552/omarchy-edge-2026.12.23.552-snapdragon.iso",
-      "kernel": "7.3.8-26-omarchy"
+      "version": "2026.12.31.564",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.31.564/omarchy-edge-2026.12.31.564-snapdragon.iso",
+      "kernel": "7.3.8-41-omarchy"
     },
     "armImage": {
-      "version": "2026.12.23.552",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.23.552/omarchy-edge-2026.12.23.552-aarch64.iso",
-      "kernel": "7.3.8-26-omarchy"
+      "version": "2026.12.31.564",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.31.564/omarchy-edge-2026.12.31.564-aarch64.iso",
+      "kernel": "7.3.8-41-omarchy"
     },
     "pulls": [
+      {
+        "number": 6923,
+        "title": "linux-omarchy-aarch64, linux-omarchy-dtbs, linux-omarchy-efi-signed, linux-omarchy-aarch64-modules (7.4-1): move ARM to Linux 7.4",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/6923",
+        "draft": true,
+        "deviceTrees": [
+          {
+            "file": "glymur-microsoft-surface-laptop8.dts",
+            "model": "Microsoft Surface Laptop 8 (13.8in, Snapdragon X2 Elite)",
+            "compatible": [
+              "microsoft,surface-laptop-8-13p8",
+              "qcom,mahua"
+            ]
+          },
+          {
+            "file": "x1e78100-acer-sfa14-11.dts",
+            "model": "Acer Swift Go Pro AI (SFA14-11)",
+            "compatible": [
+              "acer,swift-go-sfa14-11",
+              "qcom,x1e78100",
+              "qcom,x1e80100"
+            ]
+          },
+          {
+            "file": "glymur-hp-omnibook-ultra-kg0xxx.dts",
+            "model": "HP OmniBook Ultra Laptop 14-kg0xxx",
+            "compatible": [
+              "hp,omnibook-ultra-kg0xxx",
+              "qcom,glymur"
+            ]
+          },
+          {
+            "file": "x126100-lenovo-ideapad-slim3.dts",
+            "model": "Lenovo IdeaPad Slim 3 15Q8X10",
+            "compatible": [
+              "lenovo,ideapad-slim3",
+              "lenovo,thinkpad-t14s",
+              "qcom,x126100",
+              "qcom,x1p42100"
+            ]
+          },
+          {
+            "file": "x126100-asus-vivobook-16.dts",
+            "model": "ASUS Vivobook 16 (F1607QA)",
+            "compatible": [
+              "asus,vivobook-x16",
+              "qcom,x126100"
+            ]
+          },
+          {
+            "file": "glymur-microsoft-surface-laptop8-15.dts",
+            "model": "Microsoft Surface Laptop 8 (15in, Snapdragon X2 Elite)",
+            "compatible": [
+              "microsoft,surface-laptop-8-15",
+              "qcom,mahua"
+            ]
+          },
+          {
+            "file": "x126100-asus-vivobook-14.dts",
+            "model": "ASUS Vivobook 14 (X1407QA)",
+            "compatible": [
+              "asus,vivobook-14-x1407qa",
+              "qcom,x126100",
+              "qcom,x1p42100"
+            ]
+          }
+        ],
+        "ids": [],
+        "firmware": []
+      },
+      {
+        "number": 6859,
+        "title": "hp-omnibook-5-firmware (20261102-4): install the NPU's DSP files and queue monitor",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/6859",
+        "draft": false,
+        "deviceTrees": [],
+        "ids": [],
+        "firmware": [
+          "qcom/x1p42100/hp/omnibook-5/adsp_dtbs.elf",
+          "qcom/x1p42100/hp/omnibook-5/adspr.jsn",
+          "qcom/x1p42100/hp/omnibook-5/adsps.jsn",
+          "qcom/x1p42100/hp/omnibook-5/adspua.jsn",
+          "qcom/x1p42100/hp/omnibook-5/battmgr.jsn",
+          "qcom/x1p42100/hp/omnibook-5/cdsp_dtbs.elf",
+          "qcom/x1p42100/hp/omnibook-5/cdspr.jsn",
+          "qcom/x1p42100/hp/omnibook-5/qcadsp8380.mbn",
+          "qcom/x1p42100/hp/omnibook-5/qccdsp8380.mbn",
+          "qcom/x1p42100/hp/omnibook-5/qcdxkmsucpurwa.mbn",
+          "qcom/x1p42100/hp/omnibook-5/qcvss8380_pa.mbn"
+        ]
+      },
       {
         "number": 6314,
         "title": "linux-omarchy-dtbs: enable Qualcomm Iris video decoding on ASUS Vivobook 14 X1407QA",
@@ -13209,7 +13380,7 @@
       },
       {
         "number": 6310,
-        "title": "linux-omarchy-dtbs (7.3-197): support ASUS Vivobook 14 X1407QAB, internal microphones, front camera and panel power-off in sleep",
+        "title": "linux-omarchy-dtbs (7.3-199): support ASUS Vivobook 14 X1407QAB, internal microphones, front camera and panel power-off in sleep",
         "url": "https://github.com/omacom/omarchy-pkgs/pull/6310",
         "draft": false,
         "deviceTrees": [],
@@ -13275,7 +13446,7 @@
       },
       {
         "number": 5591,
-        "title": "hp-omnibook-x16-firmware (20261102-3), linux-omarchy-dtbs (7.3-190), linux-omarchy-efi-signed (7.3-31): HP OmniBook X 14-kr1xxx Iris video codec",
+        "title": "hp-omnibook-x16-firmware (20261102-3), linux-omarchy-dtbs (7.3-225), linux-omarchy-efi-signed (7.3-67): HP OmniBook X 14-kr1xxx Iris video codec",
         "url": "https://github.com/omacom/omarchy-pkgs/pull/5591",
         "draft": false,
         "deviceTrees": [],

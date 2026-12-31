@@ -1,0 +1,21 @@
+{
+  "type": "devicetree",
+  "name": "Microsoft Corporation Surface Laptop 13.8in 8th Ed Snapdragon",
+  "compatible": "",
+  "hwids": [
+    "c40c181f-3e10-51ac-8830-360a686a04ac",
+    "2a3a43f8-4dd8-5d30-920c-1988ef1a601b",
+    "8ef547de-2ff7-5b76-ad31-5827842204aa",
+    "a06ef7f4-e73c-56f3-9afa-7da28627c11a",
+    "a88446d7-76a4-5008-97d2-a2038678b102",
+    "2c4dd6c1-c732-5b43-b974-e82ffc511c58",
+    "f243d477-5d63-5ca5-b0d5-f67b7c7652a6",
+    "4bc647da-0871-56d4-8da8-53f61b7a3767",
+    "41931424-2cbe-50cc-a426-7ba09e0c6e4e",
+    "e5479a7c-5982-58e2-8953-036b5bddb159",
+    "88d99974-e7a0-5b48-bb8d-b0805679fa33",
+    "63358adc-5a3c-5fac-aad8-01f6a188be03",
+    "8e474443-cd10-5105-a1ea-59f46e8c0c69",
+    "c640ce1b-d1fb-5dc5-9dbc-9ab810ce8629"
+  ]
+}

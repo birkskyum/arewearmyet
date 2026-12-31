@@ -9,12 +9,13 @@ values and can differ from a running machine where the firmware fills fields in 
 dumps published here first. Each folder's SOURCE.md says where its tables came from. The SoC serial number (SOSN)
 is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. Disassemble a table with `iasl -d`.
 
-100 of 118 models have at least one dump.
+101 of 118 models have at least one dump.
 
 | Model | Dumps |
 | --- | --- |
 | Acer Aspire 14 AI | [hardware-reports/acer/aspire-a14-11m](../reports/acer/aspire-a14-11m) |
 | Acer Aspire 16 AI | [hardware-reports/acer/aspire-a16-11m](../reports/acer/aspire-a16-11m) |
+| Acer Aspire Go 15 | [hardware-reports/acer/aspire-ag15-q31p](../reports/acer/aspire-ag15-q31p) |
 | Acer Swift 14 AI | [hardware-reports/acer/swift-sf14-11t](../reports/acer/swift-sf14-11t) |
 | Acer Swift 14 Go Pro AI | [acer-sfa14-11](aarch64-laptops/acer-sfa14-11), [acer-swift-sfa14-11](aarch64-laptops/acer-swift-sfa14-11) |
 | Acer Swift Spin 14 AI | [firmware/acer-swift-spin-14-ai-sfsp14-q51t](firmware/acer-swift-spin-14-ai-sfsp14-q51t) |
@@ -78,13 +79,13 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 | Microsoft Surface Pro 11th Edition | [microsoft-surface-pro-11](aarch64-laptops/microsoft-surface-pro-11), [linux-surface/surface_pro_11_qcom](linux-surface/surface_pro_11_qcom), [hardware-reports/microsoft-corporation/microsoft-surface-pro-11th-edition](../reports/microsoft-corporation/microsoft-surface-pro-11th-edition) |
 | Microsoft Surface Pro 12-inch | [microsoft-surface-pro-12-in](aarch64-laptops/microsoft-surface-pro-12-in) |
 | Microsoft Surface Laptop 13-inch (2nd Edition) | [firmware/microsoft-surface-laptop-13in-2nd-edition](firmware/microsoft-surface-laptop-13in-2nd-edition) |
-| Microsoft Surface Laptop 8 (13.8") | [microsoft-surface-8-x2e-80-100](aarch64-laptops/microsoft-surface-8-x2e-80-100) |
+| Microsoft Surface Laptop 8 (13.8") | [microsoft-surface-8-x2e-80-100](aarch64-laptops/microsoft-surface-8-x2e-80-100), [hardware-reports/microsoft-corporation/surface-laptop-13-8in-8th-ed-snapdragon](../reports/microsoft-corporation/surface-laptop-13-8in-8th-ed-snapdragon) |
 | Microsoft Surface Laptop 8 (15") | [hardware-reports/unknown/unknown/94bdf4be](../reports/unknown/unknown/94bdf4be) |
 | Microsoft Surface Pro 12-inch (2nd Edition) | [firmware/microsoft-surface-pro-12in-2nd-edition](firmware/microsoft-surface-pro-12in-2nd-edition) |
 | Microsoft Surface Pro 12th Edition | [hardware-reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon](../reports/microsoft-corporation/surface-pro-13in-12th-ed-snapdragon), [hardware-reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon](../reports/microsoft-corporation/surface-pro-for-business-13in-12th-ed-snapdragon), [firmware/microsoft-surface-pro-12th-edition](firmware/microsoft-surface-pro-12th-edition) |
 | Qualcomm Snapdragon Dev Kit for Windows | [qualcomm-snapdragon-dev-kit](aarch64-laptops/qualcomm-snapdragon-dev-kit) |
-| Samsung Galaxy Book4 Edge 15 | [hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7](../reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7) |
-| Samsung Galaxy Book4 Edge 16 | [hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/a220b319](../reports/samsung-electronics-co-ltd/galaxy-book4-edge/a220b319) |
+| Samsung Galaxy Book4 Edge 15 | [hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7](../reports/samsung-electronics-co-ltd/galaxy-book4-edge/b2c419e7), [hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/bff3ebde](../reports/samsung-electronics-co-ltd/galaxy-book4-edge/bff3ebde) |
+| Samsung Galaxy Book4 Edge 16 | [hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/a220b319](../reports/samsung-electronics-co-ltd/galaxy-book4-edge/a220b319), [hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/8c378436](../reports/samsung-electronics-co-ltd/galaxy-book4-edge/8c378436) |
 | Samsung Galaxy Book4 Edge 14 | [samsung-galaxybook4-edge](aarch64-laptops/samsung-galaxybook4-edge) |
 | Samsung Galaxy Book6 Edge 16 | [hardware-reports/samsung/galaxy-book6-edge-palf](../reports/samsung/galaxy-book6-edge-palf) |
 | Huawei MateBook E Go | [huawei-matebooke-go](aarch64-laptops/huawei-matebooke-go) |
@@ -116,7 +117,6 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 
 ## No dump yet
 
-- Acer Aspire Go 15
 - Acer Aspire Lite 14 AI
 - Acer Swift Go 14 AI
 - ASUS ProArt PZ13
@@ -153,4 +153,4 @@ is zeroed, and MSDM and SLIC, which hold the Windows product key, are left out. 
 - [lenovo-thinkcentre-neo-50q-qc](aarch64-laptops/lenovo-thinkcentre-neo-50q-qc)
 - [samsung-galaxy-book4-edge-16-np960xmb](aarch64-laptops/samsung-galaxy-book4-edge-16-np960xmb)
 - [samsung-galaxy-book6-edge-16](aarch64-laptops/samsung-galaxy-book6-edge-16)
-- [hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/8c378436](../reports/samsung-electronics-co-ltd/galaxy-book4-edge/8c378436)
+- [hardware-reports/hp/hp-omnibook-x-laptop-16-cp1xxx](../reports/hp/hp-omnibook-x-laptop-16-cp1xxx)

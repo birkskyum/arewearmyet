@@ -1,0 +1,308 @@
+{
+  "format": 2,
+  "tool": "1.4.0",
+  "id": "fd7815d1",
+  "created": "2026-12-26",
+  "os": "Windows 11 Core 26H2 (build 26300.10253, Arm64)",
+  "identity": {
+    "manufacturer": "Acer",
+    "family": "Acer Aspire Go 15",
+    "productName": "Aspire AG15-Q31P",
+    "sku": "0000000000000001",
+    "version": "V1.06",
+    "baseboardManufacturer": "Kenai",
+    "baseboardProduct": "Dango_SC1",
+    "biosVendor": "Insyde",
+    "biosVersion": "V1.06",
+    "biosDate": "09/10/2026",
+    "biosMajor": 1,
+    "biosMinor": 6,
+    "enclosureType": 10
+  },
+  "processor": "Snapdragon(R) C - C110100 - Qualcomm(R) Kryo(TM) CPU",
+  "panel": "AUOcfbf",
+  "chids": [
+    {
+      "type": "0",
+      "fields": "MFPS--BvRr--",
+      "value": "d2d24a57-8b20-5ec4-93f5-3e69ada31f1a"
+    },
+    {
+      "type": "1",
+      "fields": "MFP---BvRr--",
+      "value": "56b2f39a-b2b3-5651-a77e-e06a569322a4"
+    },
+    {
+      "type": "2",
+      "fields": "M-P---BvRr--",
+      "value": "51378f54-b659-51e2-b9da-e1be1ac9c873"
+    },
+    {
+      "type": "3",
+      "fields": "MFPSmp------",
+      "value": "b4822d68-5368-5f20-9222-68c598944272"
+    },
+    {
+      "type": "4",
+      "fields": "MFPS--------",
+      "value": "81bba744-eccf-53c3-8abb-0635fb80b65d"
+    },
+    {
+      "type": "5",
+      "fields": "MFP---------",
+      "value": "f2896c8b-a505-52e1-bf0e-746444dca0d5"
+    },
+    {
+      "type": "6",
+      "fields": "M--Smp------",
+      "value": "5b98529d-ab6d-58b0-b05a-148d66053ebe"
+    },
+    {
+      "type": "7",
+      "fields": "M--S--------",
+      "value": "f19dc290-9eb3-516a-915d-ce23f566c55b"
+    },
+    {
+      "type": "8",
+      "fields": "M-P-mp------",
+      "value": "f5e1fb2c-4ce2-5bf6-9783-197c63de34ca"
+    },
+    {
+      "type": "9",
+      "fields": "M-P---------",
+      "value": "883ce8bd-facc-5e78-bec8-6101e05e2e65"
+    },
+    {
+      "type": "10",
+      "fields": "MF--mp------",
+      "value": "5f43cf2b-6b38-5870-956d-2ae8e7c78831"
+    },
+    {
+      "type": "11",
+      "fields": "MF----------",
+      "value": "ce508d5e-f286-5de1-8afc-2914328eede3"
+    },
+    {
+      "type": "12",
+      "fields": "M---------e-",
+      "value": "92dcc94d-48f7-5ee8-b9ec-a6393fb7a484"
+    },
+    {
+      "type": "13",
+      "fields": "M---mp------",
+      "value": "badf628e-8040-59a5-93f0-7af2dd5b95f1"
+    },
+    {
+      "type": "14",
+      "fields": "M-----------",
+      "value": "1e301734-5d49-5df4-9ed2-aa1c0a9dddda"
+    },
+    {
+      "type": "ext0",
+      "fields": "MFP--------E",
+      "value": "ce9e7d8d-4715-58b5-bd1c-ae358a43dd40"
+    },
+    {
+      "type": "ext1",
+      "fields": "MF---------E",
+      "value": "dd403f84-c3b1-5438-ac64-45b7b9a0cf55"
+    },
+    {
+      "type": "ext2",
+      "fields": "M--S-------E",
+      "value": "1a7dcdb3-7023-585f-b8ea-4cf29a73957d"
+    }
+  ],
+  "windowsChids": [
+    "d2d24a57-8b20-5ec4-93f5-3e69ada31f1a",
+    "56b2f39a-b2b3-5651-a77e-e06a569322a4",
+    "51378f54-b659-51e2-b9da-e1be1ac9c873",
+    "81bba744-eccf-53c3-8abb-0635fb80b65d",
+    "f2896c8b-a505-52e1-bf0e-746444dca0d5",
+    "f19dc290-9eb3-516a-915d-ce23f566c55b",
+    "883ce8bd-facc-5e78-bec8-6101e05e2e65",
+    "ce508d5e-f286-5de1-8afc-2914328eede3",
+    "92dcc94d-48f7-5ee8-b9ec-a6393fb7a484",
+    "1e301734-5d49-5df4-9ed2-aa1c0a9dddda"
+  ],
+  "smbiosVersion": "3.6",
+  "acpi": [
+    {
+      "signature": "FACP",
+      "file": "acpi/facp.dat",
+      "size": 276,
+      "revision": 5,
+      "oemId": "ACRSYS",
+      "oemTableId": "ACRPRDCT",
+      "oemRevision": 29312
+    },
+    {
+      "signature": "DSDT",
+      "file": "acpi/dsdt.dat",
+      "size": 125571,
+      "revision": 2,
+      "oemId": "ACRSYS",
+      "oemTableId": "ACRPRDCT",
+      "oemRevision": 3
+    },
+    {
+      "signature": "SSDT",
+      "file": "acpi/ssdt.dat",
+      "size": 110,
+      "revision": 1,
+      "oemId": "ACRSYS",
+      "oemTableId": "ACRPRDCT",
+      "oemRevision": 4096
+    },
+    {
+      "signature": "APIC",
+      "file": "acpi/apic.dat",
+      "size": 749,
+      "revision": 5,
+      "oemId": "ACRSYS",
+      "oemTableId": "ACRPRDCT",
+      "oemRevision": 29312
+    },
+    {
+      "signature": "BGRT",
+      "file": "acpi/bgrt.dat",
+      "size": 56,
+      "revision": 1,
+      "oemId": "ACRSYS",
+      "oemTableId": "ACRPRDCT",
+      "oemRevision": 1
+    },
+    {
+      "signature": "CSRT",
+      "file": "acpi/csrt.dat",
+      "size": 69258,
+      "revision": 0,
+      "oemId": "ACRSYS",
+      "oemTableId": "ACRPRDCT",
+      "oemRevision": 29312
+    },
+    {
+      "signature": "DBG2",
+      "file": "acpi/dbg2.dat",
+      "size": 816,
+      "revision": 1,
+      "oemId": "ACRSYS",
+      "oemTableId": "ACRPRDCT",
+      "oemRevision": 29312
+    },
+    {
+      "signature": "FACS",
+      "file": "acpi/facs.dat",
+      "size": 64,
+      "revision": 0,
+      "oemId": "",
+      "oemTableId": "",
+      "oemRevision": 0
+    },
+    {
+      "signature": "FPDT",
+      "file": "acpi/fpdt.dat",
+      "size": 52,
+      "revision": 1,
+      "oemId": "ACRSYS",
+      "oemTableId": "ACRPRDCT",
+      "oemRevision": 1
+    },
+    {
+      "signature": "GTDT",
+      "file": "acpi/gtdt.dat",
+      "size": 156,
+      "revision": 2,
+      "oemId": "ACRSYS",
+      "oemTableId": "ACRPRDCT",
+      "oemRevision": 29312
+    },
+    {
+      "signature": "IORT",
+      "file": "acpi/iort.dat",
+      "size": 4893,
+      "revision": 0,
+      "oemId": "ACRSYS",
+      "oemTableId": "ACRPRDCT",
+      "oemRevision": 29312
+    },
+    {
+      "signature": "MCFG",
+      "file": "acpi/mcfg.dat",
+      "size": 76,
+      "revision": 1,
+      "oemId": "ACRSYS",
+      "oemTableId": "ACRPRDCT",
+      "oemRevision": 29312
+    },
+    {
+      "signature": "PPTT",
+      "file": "acpi/pptt.dat",
+      "size": 414,
+      "revision": 1,
+      "oemId": "ACRSYS",
+      "oemTableId": "ACRPRDCT",
+      "oemRevision": 29312
+    },
+    {
+      "signature": "SPCR",
+      "file": "acpi/spcr.dat",
+      "size": 80,
+      "revision": 2,
+      "oemId": "ACRSYS",
+      "oemTableId": "ACRPRDCT",
+      "oemRevision": 29312
+    },
+    {
+      "signature": "TPM2",
+      "file": "acpi/tpm2.dat",
+      "size": 84,
+      "revision": 3,
+      "oemId": "ACRSYS",
+      "oemTableId": "ACRPRDCT",
+      "oemRevision": 29312
+    },
+    {
+      "signature": "UEFI",
+      "file": "acpi/uefi.dat",
+      "size": 438,
+      "revision": 1,
+      "oemId": "ACRSYS",
+      "oemTableId": "ACRPRDCT",
+      "oemRevision": 1
+    },
+    {
+      "signature": "XSDT",
+      "file": "acpi/xsdt.dat",
+      "size": 156,
+      "revision": 1,
+      "oemId": "ACRSYS",
+      "oemTableId": "ACRPRDCT",
+      "oemRevision": 29312
+    }
+  ],
+  "displays": [
+    {
+      "file": "edid/0-AUOcfbf-internal.bin",
+      "panel": "AUOcfbf",
+      "internal": true
+    }
+  ],
+  "redactions": [
+    "System serial number",
+    "System UUID",
+    "Baseboard serial number",
+    "Baseboard asset tag",
+    "Chassis serial number",
+    "Chassis asset tag",
+    "Processor serial number",
+    "SoC serial number in the ACPI tables (SOSN)",
+    "Display serial numbers in EDID",
+    "MSDM ACPI table (holds the Windows product key)",
+    "69 Bluetooth, printer, drive, network and audio-endpoint devices",
+    "USB serial numbers and MAC addresses in device IDs",
+    "Serial numbers and the system UUID, wherever else they appear",
+    "17 registry values and properties named as serial numbers, addresses or identifiers"
+  ],
+  "problems": []
+}

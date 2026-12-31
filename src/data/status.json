@@ -1,23 +1,23 @@
 {
-  "collected": "2026-12-24T05:27:42.763Z",
+  "collected": "2026-12-31T14:22:26.690Z",
   "stale": [],
-  "linuxNext": "20261221",
-  "firmwareRelease": "20261124",
+  "linuxNext": "20261229",
+  "firmwareRelease": "20261224",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.8-29",
-    "systemd": "262.3-1",
+    "kernel": "7.3.8-41",
+    "systemd": "263-1",
     "kernelBase": "v7.3",
-    "systemdRelease": "v262",
+    "systemdRelease": "v263",
     "image": {
-      "version": "2026.12.23.552",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.23.552/omarchy-edge-2026.12.23.552-snapdragon.iso",
-      "kernel": "7.3.8-26-omarchy"
+      "version": "2026.12.31.564",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.31.564/omarchy-edge-2026.12.31.564-snapdragon.iso",
+      "kernel": "7.3.8-41-omarchy"
     },
     "armImage": {
-      "version": "2026.12.23.552",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.23.552/omarchy-edge-2026.12.23.552-aarch64.iso",
-      "kernel": "7.3.8-26-omarchy"
+      "version": "2026.12.31.564",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.31.564/omarchy-edge-2026.12.31.564-aarch64.iso",
+      "kernel": "7.3.8-41-omarchy"
     },
     "channels": [
       {
@@ -2253,111 +2253,6 @@
             "qcom/sdm850/LENOVO/81JL/qcslpi850.mbn",
             "qcom/sdm850/LENOVO/81JL/qcvss850.mbn"
           ],
-          "linux-firmware-qcom": [
-            "qcom/glymur/ASUSTeK/UX3407NA/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
-            "qcom/glymur/ASUSTeK/UX3607OA/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin",
-            "qcom/glymur/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
-            "qcom/glymur/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin",
-            "qcom/glymur/GLYMUR-CRD-tplg.bin",
-            "qcom/glymur/LENOVO/22A8/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
-            "qcom/glymur/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
-            "qcom/glymur/adsp.mbn",
-            "qcom/glymur/adsp_dtb.mbn",
-            "qcom/glymur/adspr.jsn",
-            "qcom/glymur/adsps.jsn",
-            "qcom/glymur/adspua.jsn",
-            "qcom/glymur/cdsp.mbn",
-            "qcom/glymur/cdsp_dtb.mbn",
-            "qcom/glymur/cdspr.jsn",
-            "qcom/glymur/gen80100_zap.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/adspr.jsn",
-            "qcom/sc8280xp/LENOVO/21BX/adspua.jsn",
-            "qcom/sc8280xp/LENOVO/21BX/audioreach-tplg.bin",
-            "qcom/sc8280xp/LENOVO/21BX/battmgr.jsn",
-            "qcom/sc8280xp/LENOVO/21BX/cdspr.jsn",
-            "qcom/sc8280xp/LENOVO/21BX/qcadsp8280.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/qccdsp8280.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/qcdxkmsuc8280.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/qcslpi8280.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/qcvss8280.mbn",
-            "qcom/sc8280xp/SC8280XP-LENOVO-X13S-tplg.bin",
-            "qcom/sc8280xp/radxa/dragon-q8b/SC8280XP-Radxa-Dragon-Q8B-tplg.bin",
-            "qcom/sc8280xp/radxa/dragon-q8b/qcadsp8280.mbn",
-            "qcom/x1e80100/ASUSTeK/vivobook-16/X1E80100-ASUS-Vivobook-16-tplg.bin",
-            "qcom/x1e80100/ASUSTeK/vivobook-s15/X1E80100-ASUS-Vivobook-S15-tplg.bin",
-            "qcom/x1e80100/ASUSTeK/zenbook-a14/X1E80100-ASUS-Zenbook-A14-tplg.bin",
-            "qcom/x1e80100/LENOVO/21N1/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
-            "qcom/x1e80100/LENOVO/21N1/adsp_dtbs.elf",
-            "qcom/x1e80100/LENOVO/21N1/adspr.jsn",
-            "qcom/x1e80100/LENOVO/21N1/adsps.jsn",
-            "qcom/x1e80100/LENOVO/21N1/adspua.jsn",
-            "qcom/x1e80100/LENOVO/21N1/battmgr.jsn",
-            "qcom/x1e80100/LENOVO/21N1/cdsp_dtbs.elf",
-            "qcom/x1e80100/LENOVO/21N1/cdspr.jsn",
-            "qcom/x1e80100/LENOVO/21N1/qcadsp8380.mbn",
-            "qcom/x1e80100/LENOVO/21N1/qccdsp8380.mbn",
-            "qcom/x1e80100/LENOVO/21N1/qcdxkmsuc8380.mbn",
-            "qcom/x1e80100/LENOVO/21N1/qcvss8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
-            "qcom/x1e80100/LENOVO/83ED/adsp_dtbs.elf",
-            "qcom/x1e80100/LENOVO/83ED/adspr.jsn",
-            "qcom/x1e80100/LENOVO/83ED/adsps.jsn",
-            "qcom/x1e80100/LENOVO/83ED/adspua.jsn",
-            "qcom/x1e80100/LENOVO/83ED/battmgr.jsn",
-            "qcom/x1e80100/LENOVO/83ED/cdsp_dtbs.elf",
-            "qcom/x1e80100/LENOVO/83ED/cdspr.jsn",
-            "qcom/x1e80100/LENOVO/83ED/qcadsp8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/qcav1e8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/qccdsp8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/qcdxkmsuc8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/qcvss8380.mbn",
-            "qcom/x1e80100/LENOVO/91B6/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
-            "qcom/x1e80100/X1E001DE-DEVKIT-tplg.bin",
-            "qcom/x1e80100/X1E80100-ACER-SWIFT-14-tplg.bin",
-            "qcom/x1e80100/X1E80100-ASUS-Vivobook-16-tplg.bin",
-            "qcom/x1e80100/X1E80100-ASUS-Vivobook-S15-tplg.bin",
-            "qcom/x1e80100/X1E80100-ASUS-Zenbook-A14-tplg.bin",
-            "qcom/x1e80100/X1E80100-CRD-tplg.bin",
-            "qcom/x1e80100/X1E80100-Dell-Inspiron-14p-7441-tplg.bin",
-            "qcom/x1e80100/X1E80100-Dell-Latitude-7455-tplg.bin",
-            "qcom/x1e80100/X1E80100-Dell-XPS-13-9345-tplg.bin",
-            "qcom/x1e80100/X1E80100-EVK-tplg.bin",
-            "qcom/x1e80100/X1E80100-HP-OMNIBOOK-X14-tplg.bin",
-            "qcom/x1e80100/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
-            "qcom/x1e80100/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
-            "qcom/x1e80100/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
-            "qcom/x1e80100/X1E80100-MEDION-SPRCHRGD-14-S1-tplg.bin",
-            "qcom/x1e80100/X1E80100-Microsoft-Surface-Pro-11-tplg.bin",
-            "qcom/x1e80100/X1E80100-Romulus-tplg.bin",
-            "qcom/x1e80100/X1E80100-TUXEDO-Elite-14-tplg.bin",
-            "qcom/x1e80100/X1P42100-Microsoft-Surface-Pro-12in-tplg.bin",
-            "qcom/x1e80100/adsp.mbn",
-            "qcom/x1e80100/adsp_dtb.mbn",
-            "qcom/x1e80100/adspr.jsn",
-            "qcom/x1e80100/adsps.jsn",
-            "qcom/x1e80100/adspua.jsn",
-            "qcom/x1e80100/battmgr.jsn",
-            "qcom/x1e80100/cdsp.mbn",
-            "qcom/x1e80100/cdsp_dtb.mbn",
-            "qcom/x1e80100/cdspr.jsn",
-            "qcom/x1e80100/dell/inspiron-14-plus-7441/X1E80100-Dell-Inspiron-14p-7441-tplg.bin",
-            "qcom/x1e80100/dell/latitude-7455/X1E80100-Dell-Latitude-7455-tplg.bin",
-            "qcom/x1e80100/dell/xps13-9345/X1E80100-Dell-XPS-13-9345-tplg.bin",
-            "qcom/x1e80100/dell/xps13-9345/adsp_dtbs.elf",
-            "qcom/x1e80100/dell/xps13-9345/adspr.jsn",
-            "qcom/x1e80100/dell/xps13-9345/adsps.jsn",
-            "qcom/x1e80100/dell/xps13-9345/adspua.jsn",
-            "qcom/x1e80100/dell/xps13-9345/battmgr.jsn",
-            "qcom/x1e80100/dell/xps13-9345/cdsp_dtbs.elf",
-            "qcom/x1e80100/dell/xps13-9345/cdspr.jsn",
-            "qcom/x1e80100/dell/xps13-9345/qcadsp8380.mbn",
-            "qcom/x1e80100/dell/xps13-9345/qccdsp8380.mbn",
-            "qcom/x1e80100/dell/xps13-9345/qcdxkmsuc8380.mbn",
-            "qcom/x1e80100/gen70500_zap.mbn",
-            "qcom/x1e80100/hp/omnibook-x14/X1E80100-HP-OMNIBOOK-X14-tplg.bin",
-            "qcom/x1e80100/qupv3fw.elf",
-            "qcom/x1p42100/gen71500_zap.mbn"
-          ],
           "medion-sprchrgd-14-s1-firmware": [
             "qcom/x1e80100/Medion/sprchrgd-14-s1/adsp_dtbs.elf",
             "qcom/x1e80100/Medion/sprchrgd-14-s1/cdsp_dtbs.elf",
@@ -2566,13 +2461,121 @@
             "qcom/sc8180xp/Xiaomi/book-s/qcdxkmsuc8180.mbn",
             "qcom/sc8180xp/Xiaomi/book-s/qcmpss8180_nm.mbn",
             "qcom/sc8180xp/Xiaomi/book-s/wlanmdsp.mbn"
+          ],
+          "linux-firmware-qcom": [
+            "qcom/glymur/ASUSTeK/UX3407NA/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
+            "qcom/glymur/ASUSTeK/UX3607OA/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin",
+            "qcom/glymur/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
+            "qcom/glymur/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin",
+            "qcom/glymur/GLYMUR-CRD-tplg.bin",
+            "qcom/glymur/LENOVO/22A8/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
+            "qcom/glymur/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
+            "qcom/glymur/adsp.mbn",
+            "qcom/glymur/adsp_dtb.mbn",
+            "qcom/glymur/adspr.jsn",
+            "qcom/glymur/adsps.jsn",
+            "qcom/glymur/adspua.jsn",
+            "qcom/glymur/cdsp.mbn",
+            "qcom/glymur/cdsp_dtb.mbn",
+            "qcom/glymur/cdspr.jsn",
+            "qcom/glymur/gen80100_zap.mbn",
+            "qcom/glymur/soccp.mbn",
+            "qcom/glymur/soccp_dtb.mbn",
+            "qcom/glymur/soccpr.jsn",
+            "qcom/sc8280xp/LENOVO/21BX/adspr.jsn",
+            "qcom/sc8280xp/LENOVO/21BX/adspua.jsn",
+            "qcom/sc8280xp/LENOVO/21BX/audioreach-tplg.bin",
+            "qcom/sc8280xp/LENOVO/21BX/battmgr.jsn",
+            "qcom/sc8280xp/LENOVO/21BX/cdspr.jsn",
+            "qcom/sc8280xp/LENOVO/21BX/qcadsp8280.mbn",
+            "qcom/sc8280xp/LENOVO/21BX/qccdsp8280.mbn",
+            "qcom/sc8280xp/LENOVO/21BX/qcdxkmsuc8280.mbn",
+            "qcom/sc8280xp/LENOVO/21BX/qcslpi8280.mbn",
+            "qcom/sc8280xp/LENOVO/21BX/qcvss8280.mbn",
+            "qcom/sc8280xp/SC8280XP-LENOVO-X13S-tplg.bin",
+            "qcom/sc8280xp/radxa/dragon-q8b/SC8280XP-Radxa-Dragon-Q8B-tplg.bin",
+            "qcom/sc8280xp/radxa/dragon-q8b/qcadsp8280.mbn",
+            "qcom/x1e80100/ASUSTeK/vivobook-16/X1E80100-ASUS-Vivobook-16-tplg.bin",
+            "qcom/x1e80100/ASUSTeK/vivobook-s15/X1E80100-ASUS-Vivobook-S15-tplg.bin",
+            "qcom/x1e80100/ASUSTeK/zenbook-a14/X1E80100-ASUS-Zenbook-A14-tplg.bin",
+            "qcom/x1e80100/LENOVO/21N1/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
+            "qcom/x1e80100/LENOVO/21N1/adsp_dtbs.elf",
+            "qcom/x1e80100/LENOVO/21N1/adspr.jsn",
+            "qcom/x1e80100/LENOVO/21N1/adsps.jsn",
+            "qcom/x1e80100/LENOVO/21N1/adspua.jsn",
+            "qcom/x1e80100/LENOVO/21N1/battmgr.jsn",
+            "qcom/x1e80100/LENOVO/21N1/cdsp_dtbs.elf",
+            "qcom/x1e80100/LENOVO/21N1/cdspr.jsn",
+            "qcom/x1e80100/LENOVO/21N1/qcadsp8380.mbn",
+            "qcom/x1e80100/LENOVO/21N1/qccdsp8380.mbn",
+            "qcom/x1e80100/LENOVO/21N1/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/LENOVO/21N1/qcvss8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
+            "qcom/x1e80100/LENOVO/83ED/adsp_dtbs.elf",
+            "qcom/x1e80100/LENOVO/83ED/adspr.jsn",
+            "qcom/x1e80100/LENOVO/83ED/adsps.jsn",
+            "qcom/x1e80100/LENOVO/83ED/adspua.jsn",
+            "qcom/x1e80100/LENOVO/83ED/battmgr.jsn",
+            "qcom/x1e80100/LENOVO/83ED/cdsp_dtbs.elf",
+            "qcom/x1e80100/LENOVO/83ED/cdspr.jsn",
+            "qcom/x1e80100/LENOVO/83ED/qcadsp8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/qcav1e8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/qccdsp8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/qcvss8380.mbn",
+            "qcom/x1e80100/LENOVO/91B6/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
+            "qcom/x1e80100/X1E001DE-DEVKIT-tplg.bin",
+            "qcom/x1e80100/X1E80100-ACER-SWIFT-14-tplg.bin",
+            "qcom/x1e80100/X1E80100-ASUS-Vivobook-16-tplg.bin",
+            "qcom/x1e80100/X1E80100-ASUS-Vivobook-S15-tplg.bin",
+            "qcom/x1e80100/X1E80100-ASUS-Zenbook-A14-tplg.bin",
+            "qcom/x1e80100/X1E80100-CRD-tplg.bin",
+            "qcom/x1e80100/X1E80100-Dell-Inspiron-14p-7441-tplg.bin",
+            "qcom/x1e80100/X1E80100-Dell-Latitude-7455-tplg.bin",
+            "qcom/x1e80100/X1E80100-Dell-XPS-13-9345-tplg.bin",
+            "qcom/x1e80100/X1E80100-EVK-tplg.bin",
+            "qcom/x1e80100/X1E80100-HP-OMNIBOOK-X14-tplg.bin",
+            "qcom/x1e80100/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
+            "qcom/x1e80100/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
+            "qcom/x1e80100/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
+            "qcom/x1e80100/X1E80100-MEDION-SPRCHRGD-14-S1-tplg.bin",
+            "qcom/x1e80100/X1E80100-Microsoft-Surface-Pro-11-tplg.bin",
+            "qcom/x1e80100/X1E80100-Romulus-tplg.bin",
+            "qcom/x1e80100/X1E80100-TUXEDO-Elite-14-tplg.bin",
+            "qcom/x1e80100/X1P42100-Microsoft-Surface-Pro-12in-tplg.bin",
+            "qcom/x1e80100/adsp.mbn",
+            "qcom/x1e80100/adsp_dtb.mbn",
+            "qcom/x1e80100/adspr.jsn",
+            "qcom/x1e80100/adsps.jsn",
+            "qcom/x1e80100/adspua.jsn",
+            "qcom/x1e80100/battmgr.jsn",
+            "qcom/x1e80100/cdsp.mbn",
+            "qcom/x1e80100/cdsp_dtb.mbn",
+            "qcom/x1e80100/cdspr.jsn",
+            "qcom/x1e80100/dell/inspiron-14-plus-7441/X1E80100-Dell-Inspiron-14p-7441-tplg.bin",
+            "qcom/x1e80100/dell/latitude-7455/X1E80100-Dell-Latitude-7455-tplg.bin",
+            "qcom/x1e80100/dell/xps13-9345/X1E80100-Dell-XPS-13-9345-tplg.bin",
+            "qcom/x1e80100/dell/xps13-9345/adsp_dtbs.elf",
+            "qcom/x1e80100/dell/xps13-9345/adspr.jsn",
+            "qcom/x1e80100/dell/xps13-9345/adsps.jsn",
+            "qcom/x1e80100/dell/xps13-9345/adspua.jsn",
+            "qcom/x1e80100/dell/xps13-9345/battmgr.jsn",
+            "qcom/x1e80100/dell/xps13-9345/cdsp_dtbs.elf",
+            "qcom/x1e80100/dell/xps13-9345/cdspr.jsn",
+            "qcom/x1e80100/dell/xps13-9345/qcadsp8380.mbn",
+            "qcom/x1e80100/dell/xps13-9345/qccdsp8380.mbn",
+            "qcom/x1e80100/dell/xps13-9345/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/gen70500_zap.mbn",
+            "qcom/x1e80100/hp/omnibook-x14/X1E80100-HP-OMNIBOOK-X14-tplg.bin",
+            "qcom/x1e80100/qupv3fw.elf",
+            "qcom/x1p42100/gen71500_zap.mbn"
           ]
         }
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-29",
-        "systemd": "262.3-1",
+        "kernel": "7.3.8-41",
+        "systemd": "263-1",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
           "glymur-asus-ascent-qn10.dts",
@@ -2602,6 +2605,7 @@
           "mahua-crd.dts",
           "mahua-hp-elitebook-6-g2q.dts",
           "mahua-hp-omnibook-5-bf1xxx.dts",
+          "mahua-hp-omnibook-ultra-kg0xxx.dts",
           "mahua-hp-omnibook-x16.dts",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.dts",
           "mahua-microsoft-surface-pro-12th-edition.dts",
@@ -2789,6 +2793,7 @@
           "mahua-acer-swift-sfsp14-q51t.json",
           "mahua-hp-elitebook-6-g2q.json",
           "mahua-hp-omnibook-5-bf1xxx.json",
+          "mahua-hp-omnibook-ultra-kg0xxx.json",
           "mahua-hp-omnibook-x16.json",
           "mahua-lenovo-thinkpad-t14s-gen7-lcd.json",
           "mahua-microsoft-surface-pro-12th-edition-lcd.json",
@@ -2929,7 +2934,8 @@
             "qcom/glymur/ACER/SFSP14-Q51T/adspua.jsn",
             "qcom/glymur/ACER/SFSP14-Q51T/cdsp_dtbs.elf",
             "qcom/glymur/ACER/SFSP14-Q51T/qcadsp8480.mbn",
-            "qcom/glymur/ACER/SFSP14-Q51T/qccdsp8480.mbn"
+            "qcom/glymur/ACER/SFSP14-Q51T/qccdsp8480.mbn",
+            "qcom/glymur/ACER/SFSP14-Q51T/qcvss8480-rel0048.mbn"
           ],
           "asus-proart-pz13-audio": [
             "qcom/x1e80100/X1P42100-ASUS-ProArt-PZ13-tplg.bin"
@@ -3345,6 +3351,7 @@
             "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/cdsp_dtbs.elf",
             "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcadsp8480.mbn",
             "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qccdsp8480.mbn",
+            "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcvss8480-rel0048.mbn",
             "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcvss8480.mbn"
           ],
           "hp-omnibook-x14-firmware": [
@@ -3534,7 +3541,8 @@
             "qcom/glymur/LENOVO/22A8/adspua.jsn",
             "qcom/glymur/LENOVO/22A8/cdsp_dtbs.elf",
             "qcom/glymur/LENOVO/22A8/qcadsp8480.mbn",
-            "qcom/glymur/LENOVO/22A8/qccdsp8480.mbn"
+            "qcom/glymur/LENOVO/22A8/qccdsp8480.mbn",
+            "qcom/glymur/LENOVO/22A8/qcvss8480-rel0048.mbn"
           ],
           "lenovo-yoga-c630-firmware": [
             "qcom/sdm850/LENOVO/81JL/ipa_fws.elf",
@@ -3558,111 +3566,6 @@
             "qcom/glymur/LENOVO/83QR/qcadsp8480.mbn",
             "qcom/glymur/LENOVO/83QR/qccdsp8480.mbn",
             "qcom/glymur/LENOVO/83QR/qcvss8480.mbn"
-          ],
-          "linux-firmware-qcom": [
-            "qcom/glymur/ASUSTeK/UX3407NA/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
-            "qcom/glymur/ASUSTeK/UX3607OA/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin",
-            "qcom/glymur/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
-            "qcom/glymur/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin",
-            "qcom/glymur/GLYMUR-CRD-tplg.bin",
-            "qcom/glymur/LENOVO/22A8/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
-            "qcom/glymur/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
-            "qcom/glymur/adsp.mbn",
-            "qcom/glymur/adsp_dtb.mbn",
-            "qcom/glymur/adspr.jsn",
-            "qcom/glymur/adsps.jsn",
-            "qcom/glymur/adspua.jsn",
-            "qcom/glymur/cdsp.mbn",
-            "qcom/glymur/cdsp_dtb.mbn",
-            "qcom/glymur/cdspr.jsn",
-            "qcom/glymur/gen80100_zap.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/adspr.jsn",
-            "qcom/sc8280xp/LENOVO/21BX/adspua.jsn",
-            "qcom/sc8280xp/LENOVO/21BX/audioreach-tplg.bin",
-            "qcom/sc8280xp/LENOVO/21BX/battmgr.jsn",
-            "qcom/sc8280xp/LENOVO/21BX/cdspr.jsn",
-            "qcom/sc8280xp/LENOVO/21BX/qcadsp8280.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/qccdsp8280.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/qcdxkmsuc8280.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/qcslpi8280.mbn",
-            "qcom/sc8280xp/LENOVO/21BX/qcvss8280.mbn",
-            "qcom/sc8280xp/SC8280XP-LENOVO-X13S-tplg.bin",
-            "qcom/sc8280xp/radxa/dragon-q8b/SC8280XP-Radxa-Dragon-Q8B-tplg.bin",
-            "qcom/sc8280xp/radxa/dragon-q8b/qcadsp8280.mbn",
-            "qcom/x1e80100/ASUSTeK/vivobook-16/X1E80100-ASUS-Vivobook-16-tplg.bin",
-            "qcom/x1e80100/ASUSTeK/vivobook-s15/X1E80100-ASUS-Vivobook-S15-tplg.bin",
-            "qcom/x1e80100/ASUSTeK/zenbook-a14/X1E80100-ASUS-Zenbook-A14-tplg.bin",
-            "qcom/x1e80100/LENOVO/21N1/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
-            "qcom/x1e80100/LENOVO/21N1/adsp_dtbs.elf",
-            "qcom/x1e80100/LENOVO/21N1/adspr.jsn",
-            "qcom/x1e80100/LENOVO/21N1/adsps.jsn",
-            "qcom/x1e80100/LENOVO/21N1/adspua.jsn",
-            "qcom/x1e80100/LENOVO/21N1/battmgr.jsn",
-            "qcom/x1e80100/LENOVO/21N1/cdsp_dtbs.elf",
-            "qcom/x1e80100/LENOVO/21N1/cdspr.jsn",
-            "qcom/x1e80100/LENOVO/21N1/qcadsp8380.mbn",
-            "qcom/x1e80100/LENOVO/21N1/qccdsp8380.mbn",
-            "qcom/x1e80100/LENOVO/21N1/qcdxkmsuc8380.mbn",
-            "qcom/x1e80100/LENOVO/21N1/qcvss8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
-            "qcom/x1e80100/LENOVO/83ED/adsp_dtbs.elf",
-            "qcom/x1e80100/LENOVO/83ED/adspr.jsn",
-            "qcom/x1e80100/LENOVO/83ED/adsps.jsn",
-            "qcom/x1e80100/LENOVO/83ED/adspua.jsn",
-            "qcom/x1e80100/LENOVO/83ED/battmgr.jsn",
-            "qcom/x1e80100/LENOVO/83ED/cdsp_dtbs.elf",
-            "qcom/x1e80100/LENOVO/83ED/cdspr.jsn",
-            "qcom/x1e80100/LENOVO/83ED/qcadsp8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/qcav1e8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/qccdsp8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/qcdxkmsuc8380.mbn",
-            "qcom/x1e80100/LENOVO/83ED/qcvss8380.mbn",
-            "qcom/x1e80100/LENOVO/91B6/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
-            "qcom/x1e80100/X1E001DE-DEVKIT-tplg.bin",
-            "qcom/x1e80100/X1E80100-ACER-SWIFT-14-tplg.bin",
-            "qcom/x1e80100/X1E80100-ASUS-Vivobook-16-tplg.bin",
-            "qcom/x1e80100/X1E80100-ASUS-Vivobook-S15-tplg.bin",
-            "qcom/x1e80100/X1E80100-ASUS-Zenbook-A14-tplg.bin",
-            "qcom/x1e80100/X1E80100-CRD-tplg.bin",
-            "qcom/x1e80100/X1E80100-Dell-Inspiron-14p-7441-tplg.bin",
-            "qcom/x1e80100/X1E80100-Dell-Latitude-7455-tplg.bin",
-            "qcom/x1e80100/X1E80100-Dell-XPS-13-9345-tplg.bin",
-            "qcom/x1e80100/X1E80100-EVK-tplg.bin",
-            "qcom/x1e80100/X1E80100-HP-OMNIBOOK-X14-tplg.bin",
-            "qcom/x1e80100/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
-            "qcom/x1e80100/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
-            "qcom/x1e80100/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
-            "qcom/x1e80100/X1E80100-MEDION-SPRCHRGD-14-S1-tplg.bin",
-            "qcom/x1e80100/X1E80100-Microsoft-Surface-Pro-11-tplg.bin",
-            "qcom/x1e80100/X1E80100-Romulus-tplg.bin",
-            "qcom/x1e80100/X1E80100-TUXEDO-Elite-14-tplg.bin",
-            "qcom/x1e80100/X1P42100-Microsoft-Surface-Pro-12in-tplg.bin",
-            "qcom/x1e80100/adsp.mbn",
-            "qcom/x1e80100/adsp_dtb.mbn",
-            "qcom/x1e80100/adspr.jsn",
-            "qcom/x1e80100/adsps.jsn",
-            "qcom/x1e80100/adspua.jsn",
-            "qcom/x1e80100/battmgr.jsn",
-            "qcom/x1e80100/cdsp.mbn",
-            "qcom/x1e80100/cdsp_dtb.mbn",
-            "qcom/x1e80100/cdspr.jsn",
-            "qcom/x1e80100/dell/inspiron-14-plus-7441/X1E80100-Dell-Inspiron-14p-7441-tplg.bin",
-            "qcom/x1e80100/dell/latitude-7455/X1E80100-Dell-Latitude-7455-tplg.bin",
-            "qcom/x1e80100/dell/xps13-9345/X1E80100-Dell-XPS-13-9345-tplg.bin",
-            "qcom/x1e80100/dell/xps13-9345/adsp_dtbs.elf",
-            "qcom/x1e80100/dell/xps13-9345/adspr.jsn",
-            "qcom/x1e80100/dell/xps13-9345/adsps.jsn",
-            "qcom/x1e80100/dell/xps13-9345/adspua.jsn",
-            "qcom/x1e80100/dell/xps13-9345/battmgr.jsn",
-            "qcom/x1e80100/dell/xps13-9345/cdsp_dtbs.elf",
-            "qcom/x1e80100/dell/xps13-9345/cdspr.jsn",
-            "qcom/x1e80100/dell/xps13-9345/qcadsp8380.mbn",
-            "qcom/x1e80100/dell/xps13-9345/qccdsp8380.mbn",
-            "qcom/x1e80100/dell/xps13-9345/qcdxkmsuc8380.mbn",
-            "qcom/x1e80100/gen70500_zap.mbn",
-            "qcom/x1e80100/hp/omnibook-x14/X1E80100-HP-OMNIBOOK-X14-tplg.bin",
-            "qcom/x1e80100/qupv3fw.elf",
-            "qcom/x1p42100/gen71500_zap.mbn"
           ],
           "medion-sprchrgd-14-s1-firmware": [
             "qcom/x1e80100/Medion/sprchrgd-14-s1/adsp_dtbs.elf",
@@ -3860,6 +3763,9 @@
             "qcom/x1p42100/SAMSUNG/galaxy-book4-edge/qcdxkmsucpurwa.mbn",
             "qcom/x1p42100/SAMSUNG/galaxy-book4-edge/qcvss8380_pa.mbn"
           ],
+          "samsung-galaxy-book4-edge-16-support": [
+            "qcom/x1e80100/usb4.bin"
+          ],
           "samsung-galaxy-book4-edge-firmware": [
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/adsp_dtbs.elf",
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/cdsp_dtbs.elf",
@@ -3874,6 +3780,95 @@
             "qcom/sc8180xp/Xiaomi/book-s/qcdxkmsuc8180.mbn",
             "qcom/sc8180xp/Xiaomi/book-s/qcmpss8180_nm.mbn",
             "qcom/sc8180xp/Xiaomi/book-s/wlanmdsp.mbn"
+          ],
+          "linux-firmware-qcom": [
+            "qcom/glymur/ASUSTeK/UX3407NA/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
+            "qcom/glymur/ASUSTeK/UX3607OA/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin",
+            "qcom/glymur/GLYMUR-ASUS-Zenbook-A14-UX3407NA-tplg.bin",
+            "qcom/glymur/GLYMUR-ASUS-Zenbook-A16-UX3607OA-tplg.bin",
+            "qcom/glymur/GLYMUR-CRD-tplg.bin",
+            "qcom/glymur/LENOVO/22A8/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
+            "qcom/glymur/Lenovo-ThinkPad-T14s-Gen-7-tplg.bin",
+            "qcom/glymur/adsp.mbn",
+            "qcom/glymur/adsp_dtb.mbn",
+            "qcom/glymur/cdsp.mbn",
+            "qcom/glymur/cdsp_dtb.mbn",
+            "qcom/glymur/gen80100_zap.mbn",
+            "qcom/glymur/soccp.mbn",
+            "qcom/glymur/soccp_dtb.mbn",
+            "qcom/glymur/usb4.bin",
+            "qcom/glymur/usb4_v2.bin",
+            "qcom/sc8280xp/LENOVO/21BX/audioreach-tplg.bin",
+            "qcom/sc8280xp/LENOVO/21BX/qcadsp8280.mbn",
+            "qcom/sc8280xp/LENOVO/21BX/qccdsp8280.mbn",
+            "qcom/sc8280xp/LENOVO/21BX/qcdxkmsuc8280.mbn",
+            "qcom/sc8280xp/LENOVO/21BX/qcslpi8280.mbn",
+            "qcom/sc8280xp/LENOVO/21BX/qcvss8280.mbn",
+            "qcom/sc8280xp/SC8280XP-LENOVO-X13S-tplg.bin",
+            "qcom/sc8280xp/SC8280XP-MICROSOFT-BLACKROCK-tplg.bin",
+            "qcom/sc8280xp/microsoft/blackrock/SC8280XP-MICROSOFT-BLACKROCK-tplg.bin",
+            "qcom/sc8280xp/radxa/dragon-q8b/SC8280XP-Radxa-Dragon-Q8B-tplg.bin",
+            "qcom/sc8280xp/radxa/dragon-q8b/qcadsp8280.mbn",
+            "qcom/x1e80100/ASUSTeK/vivobook-16/X1E80100-ASUS-Vivobook-16-tplg.bin",
+            "qcom/x1e80100/ASUSTeK/vivobook-s15/X1E80100-ASUS-Vivobook-S15-tplg.bin",
+            "qcom/x1e80100/ASUSTeK/zenbook-a14/X1E80100-ASUS-Zenbook-A14-tplg.bin",
+            "qcom/x1e80100/LENOVO/21N1/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
+            "qcom/x1e80100/LENOVO/21N1/adsp_dtbs.elf",
+            "qcom/x1e80100/LENOVO/21N1/cdsp_dtbs.elf",
+            "qcom/x1e80100/LENOVO/21N1/qcadsp8380.mbn",
+            "qcom/x1e80100/LENOVO/21N1/qccdsp8380.mbn",
+            "qcom/x1e80100/LENOVO/21N1/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/LENOVO/21N1/qcvss8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
+            "qcom/x1e80100/LENOVO/83ED/adsp_dtbs.elf",
+            "qcom/x1e80100/LENOVO/83ED/cdsp_dtbs.elf",
+            "qcom/x1e80100/LENOVO/83ED/qcadsp8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/qcav1e8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/qccdsp8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/LENOVO/83ED/qcvss8380.mbn",
+            "qcom/x1e80100/LENOVO/91B6/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
+            "qcom/x1e80100/Thundercomm/DEVKIT/adsp_dtbs.elf",
+            "qcom/x1e80100/Thundercomm/DEVKIT/cdsp_dtbs.elf",
+            "qcom/x1e80100/Thundercomm/DEVKIT/qcadsp8380.mbn",
+            "qcom/x1e80100/Thundercomm/DEVKIT/qccdsp8380.mbn",
+            "qcom/x1e80100/Thundercomm/DEVKIT/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/X1E001DE-DEVKIT-tplg.bin",
+            "qcom/x1e80100/X1E80100-ACER-SWIFT-14-tplg.bin",
+            "qcom/x1e80100/X1E80100-ASUS-Vivobook-16-tplg.bin",
+            "qcom/x1e80100/X1E80100-ASUS-Vivobook-S15-tplg.bin",
+            "qcom/x1e80100/X1E80100-ASUS-Zenbook-A14-tplg.bin",
+            "qcom/x1e80100/X1E80100-CRD-tplg.bin",
+            "qcom/x1e80100/X1E80100-Dell-Inspiron-14p-7441-tplg.bin",
+            "qcom/x1e80100/X1E80100-Dell-Latitude-7455-tplg.bin",
+            "qcom/x1e80100/X1E80100-Dell-XPS-13-9345-tplg.bin",
+            "qcom/x1e80100/X1E80100-EVK-tplg.bin",
+            "qcom/x1e80100/X1E80100-HP-OMNIBOOK-X14-tplg.bin",
+            "qcom/x1e80100/X1E80100-LENOVO-IdeaCentre-Mini-tplg.bin",
+            "qcom/x1e80100/X1E80100-LENOVO-Thinkpad-T14s-tplg.bin",
+            "qcom/x1e80100/X1E80100-LENOVO-Yoga-Slim7x-tplg.bin",
+            "qcom/x1e80100/X1E80100-MEDION-SPRCHRGD-14-S1-tplg.bin",
+            "qcom/x1e80100/X1E80100-Microsoft-Surface-Pro-11-tplg.bin",
+            "qcom/x1e80100/X1E80100-Romulus-tplg.bin",
+            "qcom/x1e80100/X1E80100-TUXEDO-Elite-14-tplg.bin",
+            "qcom/x1e80100/X1P42100-Microsoft-Surface-Pro-12in-tplg.bin",
+            "qcom/x1e80100/adsp.mbn",
+            "qcom/x1e80100/adsp_dtb.mbn",
+            "qcom/x1e80100/cdsp.mbn",
+            "qcom/x1e80100/cdsp_dtb.mbn",
+            "qcom/x1e80100/dell/inspiron-14-plus-7441/X1E80100-Dell-Inspiron-14p-7441-tplg.bin",
+            "qcom/x1e80100/dell/latitude-7455/X1E80100-Dell-Latitude-7455-tplg.bin",
+            "qcom/x1e80100/dell/xps13-9345/X1E80100-Dell-XPS-13-9345-tplg.bin",
+            "qcom/x1e80100/dell/xps13-9345/adsp_dtbs.elf",
+            "qcom/x1e80100/dell/xps13-9345/cdsp_dtbs.elf",
+            "qcom/x1e80100/dell/xps13-9345/qcadsp8380.mbn",
+            "qcom/x1e80100/dell/xps13-9345/qccdsp8380.mbn",
+            "qcom/x1e80100/dell/xps13-9345/qcdxkmsuc8380.mbn",
+            "qcom/x1e80100/gen70500_zap.mbn",
+            "qcom/x1e80100/hp/omnibook-x14/X1E80100-HP-OMNIBOOK-X14-tplg.bin",
+            "qcom/x1e80100/qupv3fw.elf",
+            "qcom/x1e80100/usb4.bin",
+            "qcom/x1p42100/gen71500_zap.mbn"
           ]
         }
       }
@@ -3884,32 +3879,32 @@
     "nvidia": 22,
     "nvidiaWorks": 7,
     "nvidiaExpected": 15,
-    "works": 37,
-    "should": 35,
-    "workaround": 7,
+    "works": 39,
+    "should": 32,
+    "workaround": 8,
     "problems": 3,
     "notYet": 6,
     "deviceTree": 84,
     "ids": 61,
-    "firmware": 72,
+    "firmware": 71,
     "googlebooks": 2,
     "chromebooks": 10,
     "acpi": 53,
     "acpiWanted": 3,
     "machine": {
       "team": 8,
-      "omarchy": 42,
-      "linux": 33,
+      "omarchy": 44,
+      "linux": 31,
       "nobody": 5
     },
     "byPiece": {
       "deviceTree": {
         "omarchy": 83,
-        "fromUpstream": 19,
-        "added": 64,
+        "fromUpstream": 23,
+        "added": 60,
         "pull": 0,
         "available": 1,
-        "upstream": 19,
+        "upstream": 23,
         "channels": {
           "stable": 83,
           "rc": 83,
@@ -3919,6 +3914,7 @@
           "fromUpstream": [
             "asus-vivobook-s15-s5507",
             "asus-zenbook-a14-ux3407",
+            "asus-zenbook-a14-ux3407na",
             "asus-zenbook-a16-ux3607oa",
             "dell-inspiron-14-plus-7441",
             "dell-latitude-7455",
@@ -3926,10 +3922,13 @@
             "honor-magicbook-art-14-snapdragon",
             "hp-elitebook-ultra-g1q",
             "hp-omnibook-x-14-fe",
+            "hp-elitebook-x-g2q",
             "lenovo-ideacentre-mini-x-01q8x10",
             "lenovo-thinkbook-16-gen-7-qoy",
             "lenovo-thinkpad-t14s-gen-6-snapdragon",
             "lenovo-yoga-slim-7x-14q8x9",
+            "lenovo-thinkpad-t14s-gen-7-snapdragon",
+            "lenovo-yoga-slim-7x-14q8y11",
             "medion-sprchrgd-14-s1",
             "microsoft-surface-laptop-7-13",
             "microsoft-surface-laptop-7-15",
@@ -3960,7 +3959,6 @@
             "asus-ascent-qn10",
             "asus-proart-pz14-ht7407",
             "asus-vivobook-s16-s3607na",
-            "asus-zenbook-a14-ux3407na",
             "dell-inspiron-14-5441",
             "dell-latitude-5455",
             "dynabook-xd5",
@@ -3971,7 +3969,6 @@
             "hp-omnibook-5-16-bf0",
             "hp-probook-4-g1q",
             "hp-elitebook-6-g2q",
-            "hp-elitebook-x-g2q",
             "hp-omnibook-5-14-he1",
             "hp-omnibook-5-16-bf1",
             "hp-omnibook-ultra-14-kg0",
@@ -3989,8 +3986,6 @@
             "lenovo-ideapad-slim-5x-13q8y11",
             "lenovo-ideapad-slim-5x-15q8y11",
             "lenovo-thinkbook-14-gen-9-q8y",
-            "lenovo-thinkpad-t14s-gen-7-snapdragon",
-            "lenovo-yoga-slim-7x-14q8y11",
             "microsoft-surface-laptop-13in-1st-edition",
             "microsoft-surface-laptop-13in-2nd-edition",
             "microsoft-surface-laptop-8-13",
@@ -4011,11 +4006,11 @@
       },
       "ids": {
         "omarchy": 81,
-        "fromUpstream": 30,
-        "added": 51,
+        "fromUpstream": 32,
+        "added": 49,
         "pull": 0,
         "available": 0,
-        "upstream": 30,
+        "upstream": 32,
         "channels": {
           "stable": 81,
           "rc": 81,
@@ -4028,6 +4023,7 @@
             "acer-swift-go-14-ai-sfg14-01",
             "asus-vivobook-s15-s5507",
             "asus-zenbook-a14-ux3407",
+            "asus-ascent-qn10",
             "asus-zenbook-a14-ux3407na",
             "asus-zenbook-a16-ux3607oa",
             "dell-inspiron-14-plus-7441",
@@ -4046,6 +4042,7 @@
             "lenovo-thinkbook-16-gen-7-qoy",
             "lenovo-thinkpad-t14s-gen-6-snapdragon",
             "lenovo-yoga-slim-7x-14q8x9",
+            "lenovo-thinkpad-t14s-gen-7-snapdragon",
             "lenovo-yoga-slim-7x-14q8y11",
             "medion-sprchrgd-14-s1",
             "microsoft-surface-laptop-7-13",
@@ -4069,7 +4066,6 @@
             "asus-vivobook-s16-s3607qa",
             "asus-vivobook-s16-s5608qa",
             "asus-zenbook-14-ux3480qa",
-            "asus-ascent-qn10",
             "asus-proart-pz14-ht7407",
             "asus-vivobook-s16-s3607na",
             "dell-inspiron-14-5441",
@@ -4094,7 +4090,6 @@
             "lenovo-ideapad-slim-5x-13q8y11",
             "lenovo-ideapad-slim-5x-15q8y11",
             "lenovo-thinkbook-14-gen-9-q8y",
-            "lenovo-thinkpad-t14s-gen-7-snapdragon",
             "microsoft-surface-laptop-13in-1st-edition",
             "microsoft-surface-laptop-13in-2nd-edition",
             "microsoft-surface-laptop-8-13",
@@ -4113,20 +4108,21 @@
       },
       "firmware": {
         "omarchy": 72,
-        "fromUpstream": 2,
-        "added": 70,
+        "fromUpstream": 3,
+        "added": 69,
         "pull": 0,
         "available": 1,
-        "upstream": 2,
+        "upstream": 3,
         "channels": {
-          "stable": 65,
-          "rc": 65,
+          "stable": 63,
+          "rc": 63,
           "edge": 72
         },
         "models": {
           "fromUpstream": [
             "lenovo-thinkpad-t14s-gen-6-snapdragon",
-            "lenovo-yoga-slim-7x-14q8x9"
+            "lenovo-yoga-slim-7x-14q8x9",
+            "qualcomm-snapdragon-dev-kit-for-windows"
           ],
           "added": [
             "acer-aspire-14-ai-a14-11m",
@@ -4194,7 +4190,6 @@
             "microsoft-surface-laptop-8-15",
             "microsoft-surface-pro-12in-2nd-edition",
             "microsoft-surface-pro-12th-edition",
-            "qualcomm-snapdragon-dev-kit-for-windows",
             "samsung-galaxy-book4-edge-15",
             "samsung-galaxy-book4-edge-16",
             "samsung-galaxy-book4-edge-14",
@@ -4208,15 +4203,16 @@
       },
       "all": {
         "omarchy": 70,
-        "fromUpstream": 2,
-        "added": 68,
+        "fromUpstream": 3,
+        "added": 67,
         "pull": 0,
         "available": 0,
-        "upstream": 2,
+        "upstream": 3,
         "models": {
           "fromUpstream": [
             "lenovo-thinkpad-t14s-gen-6-snapdragon",
-            "lenovo-yoga-slim-7x-14q8x9"
+            "lenovo-yoga-slim-7x-14q8x9",
+            "qualcomm-snapdragon-dev-kit-for-windows"
           ],
           "added": [
             "acer-aspire-14-ai-a14-11m",
@@ -4282,7 +4278,6 @@
             "microsoft-surface-laptop-8-15",
             "microsoft-surface-pro-12in-2nd-edition",
             "microsoft-surface-pro-12th-edition",
-            "qualcomm-snapdragon-dev-kit-for-windows",
             "samsung-galaxy-book4-edge-15",
             "samsung-galaxy-book4-edge-16",
             "samsung-galaxy-book4-edge-14",
@@ -4344,11 +4339,11 @@
       },
       "ids": {
         "omarchy": 25,
-        "fromUpstream": 9,
-        "added": 16,
+        "fromUpstream": 12,
+        "added": 13,
         "pull": 0,
         "available": 0,
-        "upstream": 9,
+        "upstream": 12,
         "channels": {
           "stable": 25,
           "rc": 25,
@@ -4361,18 +4356,18 @@
             "microsoft-surface-pro-9-5g",
             "microsoft-windows-dev-kit-2023",
             "acer-aspire-1-a114-61",
+            "asus-novago-tp370ql",
             "ecs-liva-qc710",
+            "hp-envy-x2-snapdragon",
+            "huawei-matebook-e-2019",
             "lenovo-flex-5g",
             "lenovo-miix-630",
             "lenovo-yoga-c630"
           ],
           "added": [
             "acer-spin-7-sp714-61na",
-            "asus-novago-tp370ql",
             "dell-inspiron-14-3420-snapdragon",
             "gateway-gwtn133-1",
-            "hp-envy-x2-snapdragon",
-            "huawei-matebook-e-2019",
             "lenovo-10w",
             "lenovo-ideapad-5g-14q8x05",
             "microsoft-surface-pro-x",
@@ -4495,7 +4490,7 @@
         "fromUpstream": 0,
         "added": 1,
         "pull": 0,
-        "available": 0,
+        "available": 1,
         "upstream": 0,
         "channels": {
           "stable": 1,
@@ -4508,7 +4503,9 @@
             "hp-omnibook-3-16-ct0"
           ],
           "pull": [],
-          "available": []
+          "available": [
+            "acer-aspire-go-15-ag15-q31p"
+          ]
         }
       },
       "firmware": {
@@ -4810,7 +4807,7 @@
       "outcome": "none",
       "bootable": "needs-deviceTree",
       "reports": [],
-      "machine": "nobody",
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": null,
         "deviceTreePull": null,
@@ -4823,7 +4820,7 @@
       },
       "pieces": {
         "deviceTree": "none",
-        "ids": "none",
+        "ids": "elsewhere",
         "firmware": "none"
       },
       "upstream": {
@@ -4832,8 +4829,8 @@
         "devicetreePosted": null,
         "devicetreeOutOfTree": null,
         "devicetreeArchive": null,
-        "ids": "missing",
-        "idsCollected": null,
+        "ids": "collected",
+        "idsCollected": "https://github.com/turbineBMW/omarchy-hardware-reports/issues/102",
         "idsStubble": null,
         "firmware": "windows",
         "firmwareMissing": [],
@@ -4843,8 +4840,10 @@
         "firmwareUpstream": "missing",
         "firmwareUpstreamMissing": [],
         "firmwareFolders": [],
-        "acpi": "missing",
-        "acpiUrls": []
+        "acpi": "collected",
+        "acpiUrls": [
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/103"
+        ]
       },
       "variants": [
         {
@@ -6418,10 +6417,16 @@
         "https://www.notebookcheck.net/Acer-Swift-Spin-14-AI-SFSP14-Q51T-Reviews-and-Specs.1393057.0.html"
       ],
       "notes": null,
-      "outcome": "should",
+      "outcome": "works",
       "bootable": "stable",
-      "reports": [],
-      "machine": "linux",
+      "reports": [
+        {
+          "state": "works",
+          "note": "Among the verified models in Omarchy's manual. It needs linux-omarchy-dtbs 7.3-220 or newer, on edge since 30 December. Older versions start it with the Acer Aspire 1's device tree and it restarts during start-up (omacom/omarchy-pkgs#7254).",
+          "checked": "2026-12"
+        }
+      ],
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "stable",
         "deviceTreePull": null,
@@ -6485,8 +6490,14 @@
           ],
           "ids": [],
           "stubble": [],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "Among the verified models in Omarchy's manual. It needs linux-omarchy-dtbs 7.3-220 or newer, on edge since 30 December. Older versions start it with the Acer Aspire 1's device tree and it restarts during start-up (omacom/omarchy-pkgs#7254).",
+              "checked": "2026-12"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -7105,7 +7116,7 @@
           "ids": [
             {
               "file": "x1p42100-asus-vivobook-16.json",
-              "firstRelease": null,
+              "firstRelease": "v263",
               "inMain": true,
               "matches": false,
               "compatible": "asus,vivobook-s15-x1p4"
@@ -7298,7 +7309,7 @@
           "ids": [
             {
               "file": "x1p42100-asus-vivobook-16.json",
-              "firstRelease": null,
+              "firstRelease": "v263",
               "inMain": true,
               "matches": true,
               "compatible": "asus,vivobook-s15-x1p4"
@@ -7420,6 +7431,7 @@
       },
       "variants": [
         {
+          "model": "OLED",
           "chip": "X1-26-100",
           "compatible": "asus,vivobook-s14-s3407qa",
           "computed": "should",
@@ -7434,6 +7446,42 @@
             "inNext": false,
             "upstream": false,
             "patch": "linux-omarchy-aarch64/2796-arm64-dts-qcom-Add-the-ASUS-Vivobook-S14-S3407QA.patch"
+          },
+          "firmwareNeeded": [
+            "qcom/x1p42100/ASUSTeK/vivobook-s14/qcdxkmsucpurwa.mbn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s14/qcadsp8380.mbn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s14/adsp_dtbs.elf",
+            "qcom/x1p42100/ASUSTeK/vivobook-s14/qccdsp8380.mbn",
+            "qcom/x1p42100/ASUSTeK/vivobook-s14/cdsp_dtbs.elf"
+          ],
+          "ids": [],
+          "stubble": [],
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
+        },
+        {
+          "model": "LCD",
+          "chip": "X1-26-100",
+          "compatible": "asus,vivobook-s14-s3407qa-lcd",
+          "computed": "should",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
+          "treePull": null,
+          "idsPull": null,
+          "deviceTree": {
+            "file": "x1p42100-asus-vivobook-s14-lcd.dts",
+            "firstRelease": null,
+            "inNext": false,
+            "upstream": false,
+            "patch": "linux-omarchy-dtbs/0127-arm64-dts-qcom-x1p42100-asus-vivobook-s14-Add-LCD-panel-variant.patch"
           },
           "firmwareNeeded": [
             "qcom/x1p42100/ASUSTeK/vivobook-s14/qcdxkmsucpurwa.mbn",
@@ -8209,7 +8257,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -8306,7 +8354,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -8361,7 +8409,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -8416,7 +8464,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -8528,7 +8576,7 @@
           "ids": [
             {
               "file": "glymur-asus-ascent-qn10.json",
-              "firstRelease": null,
+              "firstRelease": "v263",
               "inMain": true,
               "matches": true,
               "compatible": "asus,ascent-qn10"
@@ -8814,7 +8862,7 @@
       "reports": [
         {
           "state": "workaround",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt partly works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-41. There, the installer from a USB stick works, and the disk password prompt partly works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -8838,8 +8886,8 @@
         "firmware": "stable"
       },
       "upstream": {
-        "deviceTree": "next",
-        "firstRelease": null,
+        "deviceTree": "released",
+        "firstRelease": "v7.4",
         "devicetreePosted": null,
         "devicetreeOutOfTree": null,
         "devicetreeArchive": null,
@@ -8874,7 +8922,7 @@
           "idsPull": null,
           "deviceTree": {
             "file": "glymur-asus-zenbook-a14-ux3407na.dts",
-            "firstRelease": null,
+            "firstRelease": "v7.4",
             "inNext": true,
             "upstream": true,
             "patch": null
@@ -8911,7 +8959,7 @@
           "reports": [
             {
               "state": "workaround",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt partly works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-41. There, the installer from a USB stick works, and the disk password prompt partly works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -9619,7 +9667,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -9714,7 +9762,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -10984,7 +11032,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -11058,7 +11106,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -11735,8 +11783,8 @@
         "firmware": "stable"
       },
       "upstream": {
-        "deviceTree": "next",
-        "firstRelease": null,
+        "deviceTree": "released",
+        "firstRelease": "v7.4",
         "devicetreePosted": null,
         "devicetreeOutOfTree": null,
         "devicetreeArchive": null,
@@ -11765,7 +11813,7 @@
           "idsPull": null,
           "deviceTree": {
             "file": "glymur-hp-elitebook-x-g2q.dts",
-            "firstRelease": null,
+            "firstRelease": "v7.4",
             "inNext": true,
             "upstream": true,
             "patch": null
@@ -12036,7 +12084,7 @@
         "https://www.energystar.gov/productfinder/product/certified-computers/details/4520421",
         "https://www.tomshardware.com/laptops/hp-omnibook-ultra-14-snapdragon-x2-elite-2026-review"
       ],
-      "notes": "Its tree is for the 18-core X2E-90-100. The X2E-84-100 and X2P-64-100 units have Mahua chips, which need a tree on mahua.dtsi.",
+      "notes": "The 18-core X2E-90-100 and the 12-core X2E-84-100 each have a tree. The hardware IDs for the 12-core one cover the D9KL5UA so far. Other 12-core units still get the 18-core tree, which restarts them during start-up.",
       "outcome": "works",
       "bootable": "stable",
       "reports": [
@@ -12068,15 +12116,15 @@
         "deviceTree": "next",
         "firstRelease": null,
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20261108-hp-omnibook-v2-v3-2-f489fd0bdf33@oss.qualcomm.com/",
-        "devicetreeOutOfTree": null,
+        "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/linux-omarchy-dtbs/0176-arm64-dts-qcom-Add-the-HP-OmniBook-Ultra-14-kg0xxx-Mahua-variant.patch",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/hp-omnibook-ultra-14-kg0",
         "ids": "posted",
         "idsCollected": "https://github.com/birkskyum/arewearmyet/tree/main/acpi/hp-omnibook-ultra-14-kg0",
         "idsStubble": "https://github.com/ubuntu/stubble/pull/122",
-        "firmware": "download",
+        "firmware": "posted",
         "firmwareMissing": [],
         "firmwareAudioOnly": false,
-        "firmwareDownload": "/firmware/#qcom-glymur-hp-omnibook-ultra-14-kg0xxx",
+        "firmwareDownload": null,
         "firmwarePosted": "https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/1333",
         "firmwareUpstream": "posted",
         "firmwareUpstreamMissing": [],
@@ -12089,6 +12137,7 @@
       },
       "variants": [
         {
+          "chip": "X2E-90-100",
           "compatible": "hp,omnibook-ultra-kg0xxx",
           "computed": "should",
           "treeChannel": "stable",
@@ -12118,6 +12167,41 @@
               "url": "https://github.com/ubuntu/stubble/pull/122"
             }
           ],
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "Boots cleanly to the desktop on stock Omarchy with the disk password prompt visible and the built-in keyboard working (omacom/omarchy#17662, RUN-MN4EH3ATC2), and speakers, microphones, fans, s2idle sleep, lid switch, USB 3, and Iris video decoding working on 7.3.6-28-omarchy.",
+              "checked": "2026-12"
+            }
+          ]
+        },
+        {
+          "chip": "X2E-84-100",
+          "compatible": "hp,omnibook-ultra-kg0xxx-mahua",
+          "computed": "should",
+          "treeChannel": "edge",
+          "idsChannel": "edge",
+          "bootChannel": "edge",
+          "treePull": null,
+          "idsPull": null,
+          "deviceTree": {
+            "file": "mahua-hp-omnibook-ultra-kg0xxx.dts",
+            "firstRelease": null,
+            "inNext": false,
+            "upstream": false,
+            "patch": "linux-omarchy-dtbs/0176-arm64-dts-qcom-Add-the-HP-OmniBook-Ultra-14-kg0xxx-Mahua-variant.patch"
+          },
+          "firmwareNeeded": [
+            "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcvss8480-rel0048.mbn",
+            "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcvss8480.mbn",
+            "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qcadsp8480.mbn",
+            "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/adsp_dtbs.elf",
+            "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/qccdsp8480.mbn",
+            "qcom/glymur/hp/omnibook-ultra-14-kg0xxx/cdsp_dtbs.elf"
+          ],
+          "ids": [],
+          "stubble": [],
           "outcome": "works",
           "reports": [
             {
@@ -12363,7 +12447,7 @@
         "https://www.harveynorman.co.nz/computers/laptops/hp-omnibook-x-14-laptop-snapdragon-x2-plus-16gb-ram-512gb-ssd-copilot-pc-meteor-silver-14-kr1002qu.html",
         "https://www.qualcomm.com/snapdragon/laptops-and-tablets/laptop-device-finder/hp-omnibook-x"
       ],
-      "notes": "HP builds it on the OmniBook X 16's mainboard (board 8F46, driver pack sp172895), so the X2P-64-100 and X2E-80-100 units take that tree and firmware. The X 16's hardware IDs include the one HP's own bundles use, made from the family and the board alone (103C_5335M8 HP OmniBook X, 8F46), which the X 14 shares, so systemd-stub picks the X 16 tree on it too. Inferred from the shared board, not from an X 14's own report. The X2P-42-100 units have the 6-core Kalambo chip and need a tree on kalambo.dtsi. The 2025 14-kr0 is a Snapdragon X model on board 8F45, listed on its own.",
+      "notes": "HP builds it on the OmniBook X 16's mainboard (board 8F46, driver pack sp172895), so the X2P-64-100 and X2E-80-100 units take that tree and firmware. The X 16's hardware IDs include the one HP's own bundles use, made from the family and the board alone (103C_5335M8 HP OmniBook X, 8F46), which the X 14 shares, so systemd-stub picks the X 16 tree on it too. Inferred from the shared board, not from an X 14's own report. The X2P-42-100 units have the 6-core Kalambo chip and a tree of their own. The 2025 14-kr0 is a Snapdragon X model on board 8F45, listed on its own.",
       "outcome": "works",
       "bootable": "stable",
       "reports": [
@@ -12445,6 +12529,40 @@
               "url": "https://github.com/ubuntu/stubble/pull/107"
             }
           ],
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-8. There, the installer from a USB stick works.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
+        },
+        {
+          "chip": "X2P-42-100",
+          "compatible": "hp,omnibook-x14-kr1xxx",
+          "computed": "should",
+          "treeChannel": "stable",
+          "idsChannel": "stable",
+          "bootChannel": "stable",
+          "treePull": null,
+          "idsPull": null,
+          "deviceTree": {
+            "file": "kalambo-hp-omnibook-x14-kr1xxx.dts",
+            "firstRelease": null,
+            "inNext": false,
+            "upstream": false,
+            "patch": "linux-omarchy-dtbs/0032-arm64-dts-qcom-Add-the-HP-OmniBook-X-14-kr1.patch"
+          },
+          "firmwareNeeded": [
+            "qcom/glymur/hp/omnibook-x16/qcadsp8480.mbn",
+            "qcom/glymur/hp/omnibook-x16/adsp_dtbs.elf",
+            "qcom/glymur/hp/omnibook-x16/qccdsp8480.mbn",
+            "qcom/glymur/hp/omnibook-x16/cdsp_dtbs.elf"
+          ],
+          "ids": [],
+          "stubble": [],
           "outcome": "works",
           "reports": [
             {
@@ -12897,7 +13015,7 @@
         "https://www.humain.com/en/horizon.html",
         "https://www.digitaltrends.com/computing/humain-horizon-ultra-ai-pc-unveiled-with-snapdragon-x2-elite-and-on-device-ai/"
       ],
-      "notes": "HUMAIN sells it to companies and government in Saudi Arabia through AlFalak, from September 2026 and without a public price. Playtron's tree for HUMAIN OS is Qualcomm's Glymur CRD tree kept under the CRD's name and compatible, so it can't sit next to the CRD tree in Omarchy as it is. Windows names it HUMAIN Horizon on a HUMAIN Horizon board (Geekbench), but Windows Update has no bundle for it, so no hardware ID can be confirmed without an owner.",
+      "notes": "HUMAIN sells it to companies and government in Saudi Arabia through AlFalak, from September 2026 and without a public price. Playtron's tree for HUMAIN OS is Qualcomm's Glymur CRD tree kept under the CRD's name and compatible, so it can't sit next to the CRD tree in Omarchy as it is. Playtron has since taken its repository down, and this is the copy from before. Windows names it HUMAIN Horizon on a HUMAIN Horizon board (Geekbench), but Windows Update has no bundle for it, so no hardware ID can be confirmed without an owner.",
       "outcome": "none",
       "bootable": "needs-ids",
       "reports": [],
@@ -12921,7 +13039,7 @@
         "deviceTree": "out-of-tree",
         "firstRelease": null,
         "devicetreePosted": null,
-        "devicetreeOutOfTree": "https://github.com/playtron-os/humain-dtb",
+        "devicetreeOutOfTree": "https://github.com/birkskyum/arewearmyet/tree/main/data/device-trees/humain-horizon",
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/humain-horizon",
         "ids": "missing",
         "idsCollected": null,
@@ -13498,7 +13616,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -13591,7 +13709,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -13628,7 +13746,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -14181,7 +14299,7 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-23. There, the installer from a USB stick works, and the disk password prompt works.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -14288,7 +14406,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-23. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -14339,7 +14457,7 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-23. There, the installer from a USB stick works, and the disk password prompt works.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -14898,17 +15016,23 @@
         "https://www.notebookcheck.net/Lenovo-releases-new-14-inch-ThinkPad-with-Snapdragon-X2-Elite-and-over-27-hours-battery-life.1345695.0.html"
       ],
       "notes": "Its tree is for the Mahua X2E-80-100. The X2P-42-100 units have the 6-core Kalambo chip and need a tree on kalambo.dtsi.",
-      "outcome": "should",
+      "outcome": "works",
       "bootable": "stable",
-      "reports": [],
-      "machine": "linux",
+      "reports": [
+        {
+          "state": "works",
+          "note": "Runs Omarchy from edge on the 22A7 with the 12-core X2 Elite and the LCD, since linux-omarchy-dtbs 7.3-208 and omacom/omarchy#25219. Tested on 7.3.8-37-omarchy (omacom/omarchy-pkgs#6922).",
+          "checked": "2026-12"
+        }
+      ],
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "stable",
         "deviceTreePull": null,
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "stable",
+        "firmwareChannel": "edge",
         "firmwarePackages": [
           "lenovo-thinkpad-t14s-gen7-firmware"
         ],
@@ -14917,21 +15041,27 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "stable"
+        "firmware": "edge"
       },
       "upstream": {
-        "deviceTree": "next",
-        "firstRelease": null,
+        "deviceTree": "released",
+        "firstRelease": "v7.4",
         "devicetreePosted": "https://patchwork.kernel.org/project/linux-arm-msm/patch/20260929221821.505551-3-srinivas.kandagatla@oss.qualcomm.com/",
         "devicetreeOutOfTree": null,
         "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/lenovo-thinkpad-t14s-gen-7-snapdragon",
         "ids": "listed",
         "idsCollected": null,
         "idsStubble": null,
-        "firmware": "download",
-        "firmwareMissing": [],
-        "firmwareAudioOnly": false,
-        "firmwareDownload": "/firmware/#qcom-glymur-LENOVO-22A8",
+        "firmware": "windows",
+        "firmwareMissing": [
+          "qcvss8480-rel0048.mbn",
+          "qcadsp8480.mbn",
+          "adsp_dtbs.elf",
+          "qccdsp8480.mbn",
+          "cdsp_dtbs.elf"
+        ],
+        "firmwareAudioOnly": true,
+        "firmwareDownload": null,
         "firmwarePosted": null,
         "firmwareUpstream": "missing",
         "firmwareUpstreamMissing": [],
@@ -14953,12 +15083,13 @@
           "idsPull": null,
           "deviceTree": {
             "file": "mahua-lenovo-thinkpad-t14s-gen7-lcd.dts",
-            "firstRelease": null,
+            "firstRelease": "v7.4",
             "inNext": true,
             "upstream": true,
             "patch": null
           },
           "firmwareNeeded": [
+            "qcom/glymur/LENOVO/22A8/qcvss8480-rel0048.mbn",
             "qcom/glymur/LENOVO/22A8/qcadsp8480.mbn",
             "qcom/glymur/LENOVO/22A8/adsp_dtbs.elf",
             "qcom/glymur/LENOVO/22A8/qccdsp8480.mbn",
@@ -14967,7 +15098,7 @@
           "ids": [
             {
               "file": "mahua-lenovo-thinkpad-t14s-gen7-lcd.json",
-              "firstRelease": null,
+              "firstRelease": "v263",
               "inMain": true,
               "matches": true,
               "compatible": "lenovo,thinkpad-t14s-gen7-lcd"
@@ -14980,8 +15111,14 @@
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/mahua-lenovo-thinkpad-t14s-gen7-lcd.json"
             }
           ],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "Runs Omarchy from edge on the 22A7 with the 12-core X2 Elite and the LCD, since linux-omarchy-dtbs 7.3-208 and omacom/omarchy#25219. Tested on 7.3.8-37-omarchy (omacom/omarchy-pkgs#6922).",
+              "checked": "2026-12"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -15011,7 +15148,7 @@
         "https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/tree/arch/arm64/boot/dts/qcom/glymur-lenovo-yoga-slim7x.dts",
         "https://www.xda-developers.com/lenovo-yoga-slim-7x-gen-11-review/"
       ],
-      "notes": "Its tree is for the 18-core X2E-88-100. The X2E-80-100 units have the Mahua chip and the X2P-42-100 ones the 6-core Kalambo chip, which need trees on mahua.dtsi and kalambo.dtsi.",
+      "notes": "The 18-core X2E-88-100 and the 6-core X2P-42-100 each have a tree. The X2E-80-100 units have the Mahua chip, which needs a tree on mahua.dtsi.",
       "outcome": "works",
       "bootable": "stable",
       "reports": [
@@ -15041,10 +15178,10 @@
         "firmware": "edge"
       },
       "upstream": {
-        "deviceTree": "next",
-        "firstRelease": null,
+        "deviceTree": "released",
+        "firstRelease": "v7.4",
         "devicetreePosted": null,
-        "devicetreeOutOfTree": null,
+        "devicetreeOutOfTree": "https://github.com/omacom/omarchy-pkgs/blob/master/pkgbuilds/linux-omarchy-dtbs/0155-arm64-dts-qcom-Add-the-Kalambo-Lenovo-Yoga-Slim-7x-Gen11.patch",
         "devicetreeArchive": null,
         "ids": "listed",
         "idsCollected": null,
@@ -15069,7 +15206,7 @@
       },
       "variants": [
         {
-          "model": "14Q8Y11",
+          "chip": "X2E-88-100",
           "compatible": "lenovo,yoga-slim7x-gen11",
           "computed": "should",
           "treeChannel": "stable",
@@ -15079,7 +15216,7 @@
           "idsPull": null,
           "deviceTree": {
             "file": "glymur-lenovo-yoga-slim7x.dts",
-            "firstRelease": null,
+            "firstRelease": "v7.4",
             "inNext": true,
             "upstream": true,
             "patch": null
@@ -15111,6 +15248,40 @@
               "url": "https://github.com/ubuntu/stubble/pull/125"
             }
           ],
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
+        },
+        {
+          "chip": "X2P-42-100",
+          "compatible": "lenovo,yoga-slim7x-gen11-kalambo",
+          "computed": "should",
+          "treeChannel": "edge",
+          "idsChannel": "edge",
+          "bootChannel": "edge",
+          "treePull": null,
+          "idsPull": null,
+          "deviceTree": {
+            "file": "kalambo-lenovo-yoga-slim7x.dts",
+            "firstRelease": null,
+            "inNext": false,
+            "upstream": false,
+            "patch": "linux-omarchy-dtbs/0155-arm64-dts-qcom-Add-the-Kalambo-Lenovo-Yoga-Slim-7x-Gen11.patch"
+          },
+          "firmwareNeeded": [
+            "qcom/glymur/LENOVO/83QR/qcadsp8480.mbn",
+            "qcom/glymur/LENOVO/83QR/adsp_dtbs.elf",
+            "qcom/glymur/LENOVO/83QR/qccdsp8480.mbn",
+            "qcom/glymur/LENOVO/83QR/cdsp_dtbs.elf"
+          ],
+          "ids": [],
+          "stubble": [],
           "outcome": "works",
           "reports": [
             {
@@ -15469,11 +15640,12 @@
       ],
       "status": null,
       "sources": [
+        "https://discourse.ubuntu.com/t/ubuntu-concept-26-10-snapdragon-edition/88518/158",
         "https://www.notebookcheck.net/Medion-SPRCHRGD-14-S1-Elite-review-A-stylish-Snapdragon-ultraportable-with-bags-of-stamina.873557.0.html",
         "https://www.discounto.de/Angebot/SPRCHRGD-14-S1-MD62695-35-56-cm-14-Notebook-16-GB-RAM-512-GB-SSD-Qualcomm-Snapdragon-X-Plus-Windows-11-2880-x-1800-Aufloesung-10131081/",
         "https://github.com/torvalds/linux/blob/master/arch/arm64/boot/dts/qcom/x1e80100-medion-sprchrgd-14-s1.dts"
       ],
-      "notes": null,
+      "notes": "Linux's device tree, x1e80100-medion-sprchrgd-14-s1.dts, and its hardware IDs are for the S1 Elite (X1E-78-100). The S1 with the X1P-42-100 (MD62695) has its own tree, x1p42100-medion-sprchrgd-14-s1.dts, in Jens Glathe's linux_ms_dev_kit. Its ACPI dump is medion-14-s1-sprchrgd, whose DSDT names SCP_PURWA. It loads its GPU, video and DSP firmware from qcom/x1p42100/Medion/sprchrgd-14-s1, which isn't confirmed against an X1P-42-100 unit yet.",
       "outcome": "should",
       "bootable": "stable",
       "reports": [],
@@ -15499,8 +15671,8 @@
         "deviceTree": "released",
         "firstRelease": "v7.0",
         "devicetreePosted": null,
-        "devicetreeOutOfTree": null,
-        "devicetreeArchive": null,
+        "devicetreeOutOfTree": "https://github.com/jglathe/linux_ms_dev_kit/blob/b3475fe5c11354680874211e8a07c742362ce1e1/arch/arm64/boot/dts/qcom/x1p42100-medion-sprchrgd-14-s1.dts",
+        "devicetreeArchive": "https://github.com/birkskyum/arewearmyet/tree/main/device-trees/medion-sprchrgd-14-s1",
         "ids": "listed",
         "idsCollected": null,
         "idsStubble": null,
@@ -15561,6 +15733,23 @@
             }
           ],
           "outcome": "should",
+          "reports": []
+        },
+        {
+          "model": "S1",
+          "chip": "X1P-42-100",
+          "compatible": "medion,purwa-sprchrgd-14-s1",
+          "computed": "none",
+          "treeChannel": null,
+          "idsChannel": null,
+          "bootChannel": null,
+          "treePull": null,
+          "idsPull": null,
+          "deviceTree": null,
+          "firmwareNeeded": [],
+          "ids": [],
+          "stubble": [],
+          "outcome": "none",
           "reports": []
         }
       ],
@@ -16042,7 +16231,7 @@
           "ids": [
             {
               "file": "x1e80100-microsoft-denali-5g.json",
-              "firstRelease": null,
+              "firstRelease": "v263",
               "inMain": true,
               "matches": true,
               "compatible": "microsoft,denali-oled"
@@ -16115,7 +16304,7 @@
           "ids": [
             {
               "file": "x1p64100-microsoft-denali.json",
-              "firstRelease": null,
+              "firstRelease": "v263",
               "inMain": true,
               "matches": true,
               "compatible": "microsoft,denali-lcd"
@@ -16389,9 +16578,9 @@
       "reports": [
         {
           "state": "works",
-          "note": "An owner has Omarchy running on it, going by the 3 checks written up from it.",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt works.",
           "checked": "2026-12",
-          "from": "findings"
+          "from": "hw-test"
         }
       ],
       "machine": "team",
@@ -16431,7 +16620,8 @@
         "firmwareFolders": [],
         "acpi": "collected",
         "acpiUrls": [
-          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/microsoft-surface-8-x2e-80-100"
+          "https://github.com/aarch64-laptops/build/tree/HEAD/misc/microsoft-surface-8-x2e-80-100",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/101"
         ]
       },
       "variants": [
@@ -16468,9 +16658,9 @@
           "reports": [
             {
               "state": "works",
-              "note": "An owner has Omarchy running on it, going by the 3 checks written up from it.",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26. There, the installer from a USB stick works, and the disk password prompt works.",
               "checked": "2026-12",
-              "from": "findings"
+              "from": "hw-test"
             }
           ]
         }
@@ -16501,9 +16691,16 @@
         "https://www.abt.com/Microsoft-Surface-Laptop-15-inch-Snapdragon-X2-Elite-12-core-32GB-RAM-512GB-SSD-Windows-11-8th-Edition-in-Platinum-EP260726/p/247633.html"
       ],
       "notes": null,
-      "outcome": "should",
-      "bootable": "stable",
-      "reports": [],
+      "outcome": "workaround",
+      "bootable": "workaround",
+      "reports": [
+        {
+          "state": "workaround",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-30. There, the installer from a USB stick partly works, and the disk password prompt works.",
+          "checked": "2026-12",
+          "from": "hw-test"
+        }
+      ],
       "machine": "omarchy",
       "omarchy": {
         "deviceTree": "stable",
@@ -16570,8 +16767,15 @@
           ],
           "ids": [],
           "stubble": [],
-          "outcome": "should",
-          "reports": []
+          "outcome": "workaround",
+          "reports": [
+            {
+              "state": "workaround",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-30. There, the installer from a USB stick partly works, and the disk password prompt works.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -17263,25 +17467,13 @@
         "ids": "listed",
         "idsCollected": null,
         "idsStubble": null,
-        "firmware": "next-release",
-        "firmwareMissing": [
-          "qcdxkmsuc8380.mbn",
-          "qcadsp8380.mbn",
-          "adsp_dtbs.elf",
-          "qccdsp8380.mbn",
-          "cdsp_dtbs.elf"
-        ],
+        "firmware": "linux-firmware",
+        "firmwareMissing": [],
         "firmwareAudioOnly": false,
         "firmwareDownload": "/firmware/#qcom-x1e80100-Thundercomm-DEVKIT",
         "firmwarePosted": null,
-        "firmwareUpstream": "next-release",
-        "firmwareUpstreamMissing": [
-          "qcdxkmsuc8380.mbn",
-          "qcadsp8380.mbn",
-          "adsp_dtbs.elf",
-          "qccdsp8380.mbn",
-          "cdsp_dtbs.elf"
-        ],
+        "firmwareUpstream": "released",
+        "firmwareUpstreamMissing": [],
         "firmwareFolders": [],
         "acpi": "collected",
         "acpiUrls": [
@@ -17407,7 +17599,8 @@
         "firmwareFolders": [],
         "acpi": "collected",
         "acpiUrls": [
-          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/90"
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/90",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/105"
         ]
       },
       "variants": [
@@ -17525,7 +17718,8 @@
         "firmwareFolders": [],
         "acpi": "collected",
         "acpiUrls": [
-          "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/samsung-electronics-co-ltd/galaxy-book4-edge/a220b319"
+          "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/samsung-electronics-co-ltd/galaxy-book4-edge/a220b319",
+          "https://github.com/turbineBMW/omarchy-hardware-reports/pull/97"
         ]
       },
       "variants": [
@@ -17614,7 +17808,7 @@
         "ids": "stable",
         "idsPull": null,
         "firmware": "shipped",
-        "firmwareChannel": "stable",
+        "firmwareChannel": "edge",
         "firmwarePackages": [
           "samsung-galaxy-book4-edge-firmware"
         ],
@@ -17623,7 +17817,7 @@
       "pieces": {
         "deviceTree": "stable",
         "ids": "stable",
-        "firmware": "stable"
+        "firmware": "edge"
       },
       "upstream": {
         "deviceTree": "posted",
@@ -17666,6 +17860,7 @@
             "patch": "linux-omarchy-aarch64/2592-arm64-dts-qcom-Add-hamoa-Samsung-Galaxy-Book4-Edge-d.patch"
           },
           "firmwareNeeded": [
+            "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcvss8380.mbn",
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcdxkmsuc8380.mbn",
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcadsp8380.mbn",
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/adsp_dtbs.elf",
@@ -17707,6 +17902,7 @@
             "patch": "linux-omarchy-aarch64/2592-arm64-dts-qcom-Add-hamoa-Samsung-Galaxy-Book4-Edge-d.patch"
           },
           "firmwareNeeded": [
+            "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcvss8380.mbn",
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcdxkmsuc8380.mbn",
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/qcadsp8380.mbn",
             "qcom/x1e80100/SAMSUNG/galaxy-book4-edge/adsp_dtbs.elf",
@@ -18152,12 +18348,12 @@
         "https://github.com/systemd/systemd/blob/main/src/boot/hwids/aa64/sc8280xp-lenovo-thinkpad-x13s-21bx.json"
       ],
       "notes": null,
-      "outcome": "works",
-      "bootable": "stable",
+      "outcome": "workaround",
+      "bootable": "workaround",
       "reports": [
         {
-          "state": "works",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
+          "state": "workaround",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-40. There, the disk password prompt partly works.",
           "checked": "2026-12",
           "from": "hw-test"
         }
@@ -18267,11 +18463,11 @@
               "url": "https://github.com/ubuntu/stubble/blob/main/hwids/json/sc8280xp-lenovo-thinkpad-x13s-4810.json"
             }
           ],
-          "outcome": "works",
+          "outcome": "workaround",
           "reports": [
             {
-              "state": "works",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.6-47.",
+              "state": "workaround",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-40. There, the disk password prompt partly works.",
               "checked": "2026-12",
               "from": "hw-test"
             }
@@ -18903,7 +19099,7 @@
           "ids": [
             {
               "file": "msm8998-asus-novago-tp370ql.json",
-              "firstRelease": null,
+              "firstRelease": "v263",
               "inMain": true,
               "matches": true,
               "compatible": "asus,novago-tp370ql"
@@ -19390,7 +19586,7 @@
           "ids": [
             {
               "file": "msm8998-hp-envy-x2.json",
-              "firstRelease": null,
+              "firstRelease": "v263",
               "inMain": true,
               "matches": true,
               "compatible": "hp,envy-x2"
@@ -19503,7 +19699,7 @@
           "ids": [
             {
               "file": "sdm850-huawei-matebook-e-2019.json",
-              "firstRelease": null,
+              "firstRelease": "v263",
               "inMain": true,
               "matches": true,
               "compatible": "huawei,planck"
@@ -19541,10 +19737,17 @@
         "https://github.com/aarch64-laptops/build/tree/master/misc/lenovo-l10w"
       ],
       "notes": null,
-      "outcome": "should",
+      "outcome": "works",
       "bootable": "stable",
-      "reports": [],
-      "machine": "linux",
+      "reports": [
+        {
+          "state": "works",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26.",
+          "checked": "2026-12",
+          "from": "hw-test"
+        }
+      ],
+      "machine": "omarchy",
       "omarchy": {
         "deviceTree": "stable",
         "deviceTreePull": null,
@@ -19609,8 +19812,15 @@
           ],
           "ids": [],
           "stubble": [],
-          "outcome": "should",
-          "reports": []
+          "outcome": "works",
+          "reports": [
+            {
+              "state": "works",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-26.",
+              "checked": "2026-12",
+              "from": "hw-test"
+            }
+          ]
         }
       ],
       "boot": "uefi",
@@ -21469,7 +21679,7 @@
       "lenovo-thinkcentre-neo-50q-qc",
       "samsung-galaxy-book4-edge-16-np960xmb",
       "samsung-galaxy-book6-edge-16",
-      "hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/8c378436"
+      "hardware-reports/hp/hp-omnibook-x-laptop-16-cp1xxx"
     ]
   }
 }

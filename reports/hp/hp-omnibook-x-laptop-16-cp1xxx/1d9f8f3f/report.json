@@ -1,0 +1,347 @@
+{
+  "format": 2,
+  "tool": "1.4.0",
+  "id": "1d9f8f3f",
+  "created": "2026-12-26",
+  "os": "Windows 11 Core 26H1 (build 28000.3782, Arm64)",
+  "identity": {
+    "manufacturer": "HP",
+    "family": "103C_5335M8 HP OmniBook X",
+    "productName": "HP OmniBook X Laptop 16-cp1xxx",
+    "sku": "D3LN7UA#ABA",
+    "version": "ConfigID",
+    "baseboardManufacturer": "HP",
+    "baseboardProduct": "8F46",
+    "biosVendor": "Qualcomm Technologies Inc., Insyde Inc.",
+    "biosVersion": "F.04",
+    "biosDate": "03/19/2026",
+    "biosMajor": 15,
+    "biosMinor": 4,
+    "enclosureType": 10
+  },
+  "processor": "Snapdragon(R) X2 Elite - X2E84100 - Qualcomm Oryon(TM) CPU",
+  "panel": "SDC4214",
+  "chids": [
+    {
+      "type": "0",
+      "fields": "MFPS--BvRr--",
+      "value": "181273ec-3ffe-5626-b332-8a93f82ff672"
+    },
+    {
+      "type": "1",
+      "fields": "MFP---BvRr--",
+      "value": "a5d67507-fcd1-5c31-ab2b-6ad3c850b097"
+    },
+    {
+      "type": "2",
+      "fields": "M-P---BvRr--",
+      "value": "a2730516-bdb9-540e-b4ab-2e3e473a2d91"
+    },
+    {
+      "type": "3",
+      "fields": "MFPSmp------",
+      "value": "5ecfd33f-1a5f-582b-9e2f-6f16a0f14c83"
+    },
+    {
+      "type": "4",
+      "fields": "MFPS--------",
+      "value": "cbf4ec2e-8666-5974-bffe-313edaa444f1"
+    },
+    {
+      "type": "5",
+      "fields": "MFP---------",
+      "value": "e30110b2-17f9-5131-9501-00f2da51ddc1"
+    },
+    {
+      "type": "6",
+      "fields": "M--Smp------",
+      "value": "7529c454-bd6a-57c1-8f6f-cefcc2368a5e"
+    },
+    {
+      "type": "7",
+      "fields": "M--S--------",
+      "value": "1ba2a030-48f3-54d4-87e9-1b4eacc553a4"
+    },
+    {
+      "type": "8",
+      "fields": "M-P-mp------",
+      "value": "db1ae729-3836-5026-8e09-65a45fe0703e"
+    },
+    {
+      "type": "9",
+      "fields": "M-P---------",
+      "value": "f3b8372b-39a6-50f5-b242-eddf7422c318"
+    },
+    {
+      "type": "10",
+      "fields": "MF--mp------",
+      "value": "aa949864-0304-5cec-9104-57c85b68875a"
+    },
+    {
+      "type": "11",
+      "fields": "MF----------",
+      "value": "5d43face-6ba8-5d41-8914-12f3410bbcf9"
+    },
+    {
+      "type": "12",
+      "fields": "M---------e-",
+      "value": "f999e8e2-2bed-5ee7-85be-a69096b9544d"
+    },
+    {
+      "type": "13",
+      "fields": "M---mp------",
+      "value": "9c4d99de-ba59-506d-a7b5-ffb5b3615f8a"
+    },
+    {
+      "type": "14",
+      "fields": "M-----------",
+      "value": "93f84748-c854-5d6b-b78a-13c2361e0758"
+    },
+    {
+      "type": "ext0",
+      "fields": "MFP--------E",
+      "value": "420a8740-e9e6-54f5-9df4-2adc4d784406"
+    },
+    {
+      "type": "ext1",
+      "fields": "MF---------E",
+      "value": "167ae9ba-ca8a-55aa-a7f4-50dc014bc932"
+    },
+    {
+      "type": "ext2",
+      "fields": "M--S-------E",
+      "value": "5d83f98f-615c-5b02-b505-0f1c59266d43"
+    }
+  ],
+  "windowsChids": [
+    "181273ec-3ffe-5626-b332-8a93f82ff672",
+    "a5d67507-fcd1-5c31-ab2b-6ad3c850b097",
+    "a2730516-bdb9-540e-b4ab-2e3e473a2d91",
+    "cbf4ec2e-8666-5974-bffe-313edaa444f1",
+    "e30110b2-17f9-5131-9501-00f2da51ddc1",
+    "1ba2a030-48f3-54d4-87e9-1b4eacc553a4",
+    "f3b8372b-39a6-50f5-b242-eddf7422c318",
+    "5d43face-6ba8-5d41-8914-12f3410bbcf9",
+    "f999e8e2-2bed-5ee7-85be-a69096b9544d",
+    "93f84748-c854-5d6b-b78a-13c2361e0758"
+  ],
+  "smbiosVersion": "3.8",
+  "acpi": [
+    {
+      "signature": "FACP",
+      "file": "acpi/facp.dat",
+      "size": 276,
+      "revision": 6,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 1
+    },
+    {
+      "signature": "DSDT",
+      "file": "acpi/dsdt.dat",
+      "size": 460121,
+      "revision": 2,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 1
+    },
+    {
+      "signature": "SSDT",
+      "file": "acpi/ssdt1.dat",
+      "size": 2282,
+      "revision": 1,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 4096
+    },
+    {
+      "signature": "SSDT",
+      "file": "acpi/ssdt2.dat",
+      "size": 242,
+      "revision": 1,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 4096
+    },
+    {
+      "signature": "SSDT",
+      "file": "acpi/ssdt3.dat",
+      "size": 70112,
+      "revision": 1,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 4096
+    },
+    {
+      "signature": "APIC",
+      "file": "acpi/apic.dat",
+      "size": 1529,
+      "revision": 5,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 1
+    },
+    {
+      "signature": "BERT",
+      "file": "acpi/bert.dat",
+      "size": 48,
+      "revision": 1,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 1
+    },
+    {
+      "signature": "BGRT",
+      "file": "acpi/bgrt.dat",
+      "size": 56,
+      "revision": 1,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 1
+    },
+    {
+      "signature": "CSRT",
+      "file": "acpi/csrt.dat",
+      "size": 50906,
+      "revision": 0,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 1
+    },
+    {
+      "signature": "DBG2",
+      "file": "acpi/dbg2.dat",
+      "size": 1518,
+      "revision": 1,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 1
+    },
+    {
+      "signature": "FACS",
+      "file": "acpi/facs.dat",
+      "size": 64,
+      "revision": 0,
+      "oemId": "",
+      "oemTableId": "",
+      "oemRevision": 0
+    },
+    {
+      "signature": "FPDT",
+      "file": "acpi/fpdt.dat",
+      "size": 52,
+      "revision": 1,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 1
+    },
+    {
+      "signature": "GTDT",
+      "file": "acpi/gtdt.dat",
+      "size": 156,
+      "revision": 3,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 1
+    },
+    {
+      "signature": "IORT",
+      "file": "acpi/iort.dat",
+      "size": 6074,
+      "revision": 0,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 1
+    },
+    {
+      "signature": "MCFG",
+      "file": "acpi/mcfg.dat",
+      "size": 172,
+      "revision": 1,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 1
+    },
+    {
+      "signature": "PPTT",
+      "file": "acpi/pptt.dat",
+      "size": 738,
+      "revision": 1,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 1
+    },
+    {
+      "signature": "SDEV",
+      "file": "acpi/sdev.dat",
+      "size": 223,
+      "revision": 1,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 1
+    },
+    {
+      "signature": "SPCR",
+      "file": "acpi/spcr.dat",
+      "size": 80,
+      "revision": 2,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 1
+    },
+    {
+      "signature": "TPM2",
+      "file": "acpi/tpm2.dat",
+      "size": 84,
+      "revision": 3,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 1
+    },
+    {
+      "signature": "UEFI",
+      "file": "acpi/uefi.dat",
+      "size": 438,
+      "revision": 1,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 1
+    },
+    {
+      "signature": "XSDT",
+      "file": "acpi/xsdt.dat",
+      "size": 188,
+      "revision": 1,
+      "oemId": "HPQOEM",
+      "oemTableId": "8F46",
+      "oemRevision": 1
+    }
+  ],
+  "displays": [
+    {
+      "file": "edid/0-SDC4214-internal.bin",
+      "panel": "SDC4214",
+      "internal": true
+    }
+  ],
+  "redactions": [
+    "System serial number",
+    "System UUID",
+    "Baseboard serial number",
+    "Baseboard asset tag",
+    "Chassis serial number",
+    "Chassis asset tag",
+    "Processor serial number",
+    "Memory serial numbers",
+    "Memory asset tags",
+    "Battery serial number",
+    "SoC serial number in the ACPI tables (SOSN)",
+    "Display serial numbers in EDID",
+    "MSDM ACPI table (holds the Windows product key)",
+    "18 Bluetooth, printer, drive, network and audio-endpoint devices",
+    "USB serial numbers and MAC addresses in device IDs",
+    "Serial numbers and the system UUID, wherever else they appear",
+    "5 registry values and properties named as serial numbers, addresses or identifiers"
+  ],
+  "problems": []
+}

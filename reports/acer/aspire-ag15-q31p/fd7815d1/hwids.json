@@ -1,0 +1,21 @@
+{
+  "type": "devicetree",
+  "name": "Acer Aspire AG15-Q31P",
+  "compatible": "",
+  "hwids": [
+    "d2d24a57-8b20-5ec4-93f5-3e69ada31f1a",
+    "56b2f39a-b2b3-5651-a77e-e06a569322a4",
+    "51378f54-b659-51e2-b9da-e1be1ac9c873",
+    "b4822d68-5368-5f20-9222-68c598944272",
+    "81bba744-eccf-53c3-8abb-0635fb80b65d",
+    "f2896c8b-a505-52e1-bf0e-746444dca0d5",
+    "5b98529d-ab6d-58b0-b05a-148d66053ebe",
+    "f19dc290-9eb3-516a-915d-ce23f566c55b",
+    "f5e1fb2c-4ce2-5bf6-9783-197c63de34ca",
+    "883ce8bd-facc-5e78-bec8-6101e05e2e65",
+    "5f43cf2b-6b38-5870-956d-2ae8e7c78831",
+    "ce9e7d8d-4715-58b5-bd1c-ae358a43dd40",
+    "dd403f84-c3b1-5438-ac64-45b7b9a0cf55",
+    "1a7dcdb3-7023-585f-b8ea-4cf29a73957d"
+  ]
+}
