@@ -1,17 +1,17 @@
 // The bars under a group's heading on the home page, for Snapdragon PCs, NVIDIA PCs, and Chromebooks and Googlebooks.
-// They count the group's models, or the chip chosen with the buttons in the sticky bar (ChipPills.tsx). What works shows whether the models boot and the parts past booting, and
+// They count the group's models, or the chip chosen with the buttons above them (ChipPills.tsx). What works shows whether the models boot and the parts past booting, and
 // Bring-up the pieces a Snapdragon PC that starts through UEFI needs. Each model is one cell, coloured by
 // its state and linking to its table
-import { createEffect, createMemo, createSignal, For, Show, type JSX } from 'solid-js';
+import { createMemo, For, Show, type JSX } from 'solid-js';
 import { board } from '../lib/board';
-import { chosenChip } from '../lib/chip-choice';
-import type { BootKind, PieceKind, ProgressGroup, ProgressModel } from '../lib/progress';
+import { useChosenChip } from '../lib/chip-choice';
+import { groupsOf, type Section } from '../lib/chips';
+import type { BootKind, PieceKind, ProgressModel } from '../lib/progress';
 
 type Props = {
   id: string;
   title: string;
-  // The chips these bars count
-  groups: ProgressGroup[];
+  section: Section;
   parts: { title: string; question: string }[];
 };
 
@@ -126,13 +126,9 @@ function Bar(props: { title: string; cells: Cell[]; choice: string; count: (show
 }
 
 export default function Progress(props: Props) {
-  // The chosen chip reaches the bars once they are drawn, so they first match the built page
-  const [chosen, setChosen] = createSignal('all');
-  createEffect(() => setChosen(chosenChip()));
-  // Another group's chip leaves the bars whole. What works hides them then, and Bring-up shows every section
-  const choice = () => (props.groups.some((group) => group.key === chosen()) ? chosen() : 'all');
+  const choice = useChosenChip(props.section);
 
-  const models = board.models.filter((model) => props.groups.some((group) => group.key === model.group));
+  const models = board.models.filter((model) => groupsOf(props.section).some((group) => group.key === model.group));
   // Only a Snapdragon PC that starts through UEFI needs the pieces, so the other groups have no bars in Bring-up
   const withPieces = models.filter((model) => model.pieces);
   const table = (model: ProgressModel, view = '') => `/?${view}${model.prefix}q=${encodeURIComponent(model.name)}#${model.anchor}`;

@@ -24,7 +24,8 @@ import type { CellData, TableRow } from '../lib/rows';
 import ExportButton from './ExportButton';
 import { MODE_EVENT, readMode, setMode, type Mode } from '../lib/mode';
 import { SEARCH_EVENT, type SearchAsked } from '../lib/search';
-import { pageChip } from '../lib/chip-choice';
+import { useChosenChip } from '../lib/chip-choice';
+import type { Section } from '../lib/chips';
 
 type Option = { key: string; label: string; tone?: Tone };
 type Column = { id: string; header: string; question: string; options?: Option[] };
@@ -42,7 +43,9 @@ type Props = {
   views?: View[];
   // Filter choices for the Model column, by chip generation
   chips: Option[];
-  // The chips of this table the buttons above the bars choose for the whole page, when it holds more than one
+  // The page's section the table is in, whose buttons can choose one chip for it
+  section: Section;
+  // The chips of this table those buttons choose, when it holds more than one
   pageChips?: string[];
   // Prefix for this table's address parameters. Leave it out to keep the view out of the address
   urlPrefix?: string;
@@ -202,9 +205,10 @@ export default function StatusTable(props: Props) {
   const counts = (id: string) => table.getColumn(id)?.getFacetedUniqueValues() ?? new Map<unknown, number>();
   const shown = () => table.getRowModel().rows.length;
   // A long table shows its first rows and a button for the rest while nothing is searched or filtered and no chip is
-  // chosen for the page, so every section fits in a few screens. A search or filter looks through every row
+  // chosen for the section, so every section fits in a few screens. A search or filter looks through every row
   const [expanded, setExpanded] = createSignal(false);
-  const capped = () => !expanded() && filters().length === 0 && pageChip() === 'all' && data.length > CAP + 2;
+  const chosenChip = useChosenChip(props.section);
+  const capped = () => !expanded() && filters().length === 0 && chosenChip() === 'all' && data.length > CAP + 2;
   const rows = () => (capped() ? table.getRowModel().rows.slice(0, CAP) : table.getRowModel().rows);
   // The spreadsheet holds the rows the table shows, in its order, with the labels it shows
   const exportHeader = () => ['Brand', 'Model', 'Details', ...statusColumns().map((column) => column.header), 'Variants', 'Notes', 'Link'];
@@ -325,11 +329,11 @@ export default function StatusTable(props: Props) {
     const sort = params.get(prefix + 'sort');
     if (sort) setSorting([{ id: sort.replace(/^-/, ''), desc: sort.startsWith('-') }]);
     openSorted();
-    // A chip of this table chosen for the page shows its rows only, and choosing another clears that again. The first
-    // run leaves a chip filter from the address alone, as the page may not have a chip yet
+    // A chip of this table chosen for its section shows its rows only, and choosing another clears that again. The first
+    // run leaves a chip filter from the address alone, as the section may not have a chip yet
     if (props.pageChips) {
       let first = true;
-      createEffect(on(pageChip, (chip) => {
+      createEffect(on(chosenChip, (chip) => {
         if (props.pageChips!.includes(chip)) setSelected('chip', [chip]);
         else if (!first) setSelected('chip', []);
         first = false;

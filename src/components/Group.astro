@@ -7,14 +7,14 @@ interface Props {
   id: string;
   title: string;
   total?: number;
-  // The chips of the buttons above the bars it holds. A group with none, like Apple Silicon, hides whenever one is chosen
-  chips: string;
+  // The one right under the sticky bar, which needs less room above it
+  first?: boolean;
 }
 
-const { id, title, total, chips } = Astro.props;
+const { id, title, total, first } = Astro.props;
 ---
 
-<div id={id} data-chips={chips} class="mt-20 scroll-mt-28 first-of-type:mt-10">
+<div id={id} class={`scroll-mt-28 ${first ? 'mt-10' : 'mt-20'}`}>
   <h2 class="text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">{title}{total !== undefined && <span class="font-normal text-zinc-450"> {total}</span>}</h2>
   <p class="mt-2 max-w-3xl text-sm text-zinc-400"><slot /></p>
 </div>

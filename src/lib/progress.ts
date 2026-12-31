@@ -1,22 +1,9 @@
-// The bars under each group's heading on the home page count its models, and the buttons in the sticky bar narrow them
+// The bars under each group's heading on the home page count its models, and the buttons beside them narrow them
 // to one kind of chip. Every model's state in each bar is worked out here at build time, so the island only counts
 import status from '../data/status.json';
 import { bootableCell, googlebookOmarchyCell, nvidiaOmarchyCell, type Cell } from './labels';
 import { PARTS, modelParts } from './parts';
-
-// `short` is the button's word beside its maker's name in the sticky bar, and `label` the full name it says on hover
-export type ProgressGroup = { key: string; label: string; short: string; maker: string; uefi: boolean; about?: string };
-// `uefi` marks the chips Bring-up has bars for. The pieces those bars count, a device tree, hardware IDs and
-// firmware, are what a Snapdragon PC that starts through UEFI needs, and NVIDIA's and Google's machines don't
-export const PROGRESS_GROUPS: ProgressGroup[] = [
-  { key: 'x1', label: 'Snapdragon X1', short: 'X1', maker: 'Snapdragon', uefi: true },
-  { key: 'x2', label: 'Snapdragon X2', short: 'X2', maker: 'Snapdragon', uefi: true },
-  { key: 'older', label: 'Snapdragon 7c, 8cx, 835 and 850', short: 'Older', maker: 'Snapdragon', uefi: true, about: 'The Windows on Arm PCs from before Snapdragon X.' },
-  { key: 'c', label: 'Snapdragon C', short: 'C', maker: 'Snapdragon', uefi: true },
-  { key: 'n1x', label: 'NVIDIA N1x', short: 'N1x', maker: 'NVIDIA', uefi: false },
-  { key: 'gb10', label: 'NVIDIA GB10', short: 'GB10', maker: 'NVIDIA', uefi: false },
-  { key: 'google', label: 'Chromebooks and Googlebooks', short: 'Chromebooks', maker: '', uefi: false },
-];
+import { PROGRESS_GROUPS } from './chips';
 
 export type PieceKind = 'upstream' | 'added' | 'pull' | 'available' | 'none';
 // Whether it boots, from the family's Bootable column. `should` is a model Omarchy ships everything for and nobody has
@@ -68,7 +55,7 @@ const where = (group: string, boot: string) => {
 export function progressModels(): ProgressModel[] {
   const snapdragon = status.models.map((model) => {
     const uefi = model.boot === 'uefi';
-    const group = !uefi ? 'google' : OLDER.includes(model.generation) ? 'older' : model.generation;
+    const group = !uefi ? (model.boot === 'android' ? 'googlebooks' : 'chromebooks') : OLDER.includes(model.generation) ? 'older' : model.generation;
     const channels = [model.omarchy.deviceTree, model.omarchy.ids, model.omarchy.firmwareChannel, null];
     return {
       name: `${model.vendor} ${model.name}`,
@@ -85,11 +72,6 @@ export function progressModels(): ProgressModel[] {
 
 export const PROGRESS_PARTS = PARTS.map(({ title, question }) => ({ title, question }));
 
-// How many models each button counts, in What works and, for All, in Bring-up
-export function progressCounts(models: ProgressModel[]) {
-  return {
-    all: models.length,
-    uefi: models.filter((model) => model.pieces).length,
-    groups: Object.fromEntries(PROGRESS_GROUPS.map((group) => [group.key, models.filter((model) => model.group === group.key).length])),
-  };
-}
+// How many models each button counts
+export const progressCounts = (models: ProgressModel[]) =>
+  Object.fromEntries(PROGRESS_GROUPS.map((group) => [group.key, models.filter((model) => model.group === group.key).length]));
