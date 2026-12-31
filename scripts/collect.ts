@@ -15,9 +15,10 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdir
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-// From v5.10, for the Snapdragon 7c Chromebooks' trees, which Linux has had since then
-const KERNEL_RELEASES = ['v5.10', 'v5.11', 'v5.12', 'v5.13', 'v5.14', 'v5.15', 'v5.16', 'v5.17', 'v5.18', 'v5.19', 'v6.0', 'v6.1', 'v6.2', 'v6.3', 'v6.4', 'v6.5', 'v6.6', 'v6.7', 'v6.8', 'v6.9', 'v6.10', 'v6.11', 'v6.12', 'v6.13', 'v6.14', 'v6.15', 'v6.16', 'v6.17', 'v6.18', 'v6.19', 'v7.0', 'v7.1', 'v7.2', 'v7.3'];
-const SYSTEMD_RELEASES = ['v257', 'v258', 'v259', 'v260', 'v261', 'v262'];
+// The first releases read, up to the newest one tagged. v5.10 is where the Snapdragon 7c Chromebooks'
+// trees came in
+const FIRST_KERNEL = 'v5.10';
+const FIRST_SYSTEMD = 'v257';
 // Snapdragon X, X2 and 8cx Gen 3, the 7c Chromebooks, and the older Windows laptops' trees
 const DT_PATTERN = /^(x1|hamoa|purwa|glymur|mahua|kalambo|sc8280xp|sc7180-trogdor|sc7180-(acer|ecs|samsung|lenovo|tcl|apcsilmic)|sc8180x-(lenovo|microsoft|samsung)|sc8180xp-(dell|acer|lenovo|samsung|xiaomi)|sc7280-(samsung|hp)|sdm850|msm8998-(asus|hp|lenovo)).*\.dts$/;
 const DT_DIR = 'arch/arm64/boot/dts/qcom';
@@ -195,9 +196,20 @@ function linuxNextCheckout(): string {
   throw new Error('linux-next is unreachable on kernel.org and its mirror');
 }
 
+// A project's releases from the first one named, oldest first, without release candidates and point releases
+function releasesFrom(repo: string, first: string): string[] {
+  const release = first.includes('.') ? /^v\d+\.\d+$/ : /^v\d+$/;
+  const tags = execFileSync('git', ['ls-remote', '--tags', '--refs', `https://github.com/${repo}`], { encoding: 'utf8', timeout: 60_000, maxBuffer: 64 * 1024 * 1024 })
+    .split('\n').map((line) => line.split('refs/tags/')[1] ?? '').filter((tag) => release.test(tag))
+    .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+  if (!tags.includes(first)) throw new Error(`${repo} has no ${first} tag`);
+  return tags.slice(tags.indexOf(first));
+}
+
 async function collectDeviceTrees(next: string) {
+  const kernelReleases = releasesFrom('torvalds/linux', FIRST_KERNEL);
   const firstRelease = new Map<string, string>();
-  for (const release of KERNEL_RELEASES) {
+  for (const release of kernelReleases) {
     const names = await listDir('torvalds/linux', release, DT_DIR);
     for (const name of names ?? []) {
       if (DT_PATTERN.test(name) && !firstRelease.has(name)) firstRelease.set(name, release);
@@ -207,6 +219,7 @@ async function collectDeviceTrees(next: string) {
   const nextNames = readdirSync(join(next, DT_DIR)).filter((name) => DT_PATTERN.test(name));
   const names = [...new Set([...firstRelease.keys(), ...nextNames])].sort();
   return {
+    kernelReleases,
     linuxNext: nextTag,
     deviceTrees: names.map((file) => {
       const inNext = nextNames.includes(file);
@@ -218,8 +231,9 @@ async function collectDeviceTrees(next: string) {
 }
 
 async function collectHardwareIds() {
+  const systemdReleases = releasesFrom('systemd/systemd', FIRST_SYSTEMD);
   const firstRelease = new Map<string, string>();
-  for (const release of SYSTEMD_RELEASES) {
+  for (const release of systemdReleases) {
     for (const name of (await listDir('systemd/systemd', release, 'src/boot/hwids/aa64')) ?? []) {
       if (!firstRelease.has(name)) firstRelease.set(name, release);
     }
@@ -248,7 +262,7 @@ async function collectHardwareIds() {
       stubble.push({ file: change.filename.split('/').pop(), state: 'open', url: pull.html_url, name: entry.name, compatible: entry.compatible, hwids: entry.hwids });
     }
   }
-  return { systemd, stubble };
+  return { systemdReleases, systemd, stubble };
 }
 
 const LINUX_FIRMWARE = 'https://gitlab.com/api/v4/projects/kernel-firmware%2Flinux-firmware';
@@ -607,8 +621,6 @@ const sources = {
   ...previous,
   collected: new Date().toISOString(),
   stale: Object.keys(stale).length ? stale : undefined,
-  kernelReleases: KERNEL_RELEASES,
-  systemdReleases: SYSTEMD_RELEASES,
   ...kernel,
   ...hardwareIds,
   ...(firmware && { firmwareRelease: firmware.release, firmware: firmware.folders, firmwareMain: firmware.firmwareMain, firmwareReleased: firmware.firmwareReleased }),
