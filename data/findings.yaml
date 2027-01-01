@@ -6619,7 +6619,7 @@ models:
       disk-unlock: { state: works, note: "Confirmed on two machines on 7.3.6-34 and 7.3.6-47.", version: "7.3.6-47", checked: 2026-12 }
   lenovo-thinkpad-t14s-gen-7-snapdragon:
     details: |
-      Since linux-omarchy-dtbs 7.3-208 and omarchy#25219, edge has the GPU, the screen's backlight, the HDMI port with sound, the headphone jack and the disk password prompt on the 22A7 and 22A8 with the 12-core X2 Elite and the LCD. The 6-core X2 Plus and the OLED screen don't have a device tree yet.
+      Since linux-omarchy-dtbs 7.3-208 and omarchy#25219, edge has the GPU, the screen's backlight, the HDMI port with sound, the headphone jack and the disk password prompt on the 22A7 and 22A8 with the 12-core X2 Elite and the LCD. linux-omarchy 7.3.8-43 (omarchy-pkgs#7433) adds Innolux N140JCA-ELP panel timings, fixes s2idle resume warnings in ath12k and the audio VA macro, and restores full NVMe throughput under iommu.passthrough=0. The 6-core X2 Plus and the OLED screen don't have a device tree yet.
     links:
       - title: "Kernel list posting of the Elan touchpad fix for the T14s Gen 7, tested on two units"
         url: https://lore.kernel.org/linux-arm-msm/20261014234949.1730808-1-luke@phorex.org/
@@ -6630,14 +6630,13 @@ models:
     checks:
       display:
         state: works
-        note: The tree's author lists the built-in LCD screen as working.
-        version: 7.4-rc1
-        checked: 2026-09
-        source: https://github.com/torvalds/linux/commit/300f5c59beb257550ae3863aeeed2ba63871dae8
-        basis: tree-author
-        where: kernel commit of 28 September 2026, by the tree's author
-        quote: "- Display (internal eDP panel)"
-        under: "Currently working:"
+        note: "The built-in Innolux N140JCA-ELP LCD works, with native panel timings since linux-omarchy 7.3.8-43."
+        version: "7.3.8-43"
+        checked: 2027-01
+        source: https://github.com/omacom/omarchy-pkgs/pull/7433
+        basis: omarchy
+        where: "ThinkPad T14s Gen 7 LCD on Omarchy edge, January 2027"
+        quote: "Adds Innolux `N140JCA-ELP` (`CMN 0x14a2`, `&delay_200_500_e80`) matching existing `CMN 0x14a8`"
       keyboard:
         state: partial
         note: With the current driver the embedded controller reports no hotkeys, and its LEDs and the keyboard backlight cannot be set. A driver update for it was posted in November 2026 and is under review.
@@ -6734,14 +6733,14 @@ models:
         quote: "- USB-C (host + charging on both ports)"
         under: "Currently working:"
       external-display:
-        state: partial
-        note: The HDMI port needs a device tree patch that is under review. With it, a 1920x1080 monitor on HDMI showed the desktop.
-        version: 7.4-rc1
-        checked: 2026-11
-        source: https://lore.kernel.org/linux-arm-msm/20261109-t14s-gen7-hdmi-port-v1-1-1a691e6c180e@oss.qualcomm.com/
-        basis: tree-author
-        where: kernel list patch of 9 November 2026, tested on a ThinkPad T14s Gen 7 (LCD)
-        quote: "Tested on a ThinkPad T14s Gen 7 (LCD) with a 1920x1080 monitor: the DP"
+        state: works
+        note: "The onboard HDMI port works, including before LUKS unlock, since linux-omarchy-dtbs 7.3-208 and omarchy#25219."
+        version: "linux-omarchy-dtbs 7.3-208"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/25219
+        basis: omarchy
+        where: "22A7000VUS on Omarchy edge, December 2026"
+        quote: "so the built-in PWM panel and onboard PS185HDM HDMI port come up before LUKS unlock"
       camera:
         state: works
         note: "The webcam works and comes back after sleep since omarchy#25219."
@@ -7603,13 +7602,13 @@ models:
         checked: 2026-12
       battery:
         state: works
-        note: On a community kernel built for this laptop, an owner of a 13.8 inch X Elite reports the battery readings as working.
-        version: 7.0 (community kernel)
-        checked: 2026-08
-        source: https://github.com/linux-surface/linux-surface/issues/1590#issuecomment-5388535015
-        basis: other-distro
-        where: ELLX community kernel (7.0.0-rc4+), 2026-08
-        quote: Touchpad with gestures and physical click, touchscreen, camera, Wi-Fi, GPU, audio, battery, Bluetooth, suspend.
+        note: "Battery readings, cycle count and health work with microsoft-surface-laptop-7-support since omarchy-pkgs#3244."
+        version: "microsoft-surface-laptop-7-support"
+        checked: 2026-11
+        source: https://github.com/omacom/omarchy-pkgs/pull/3244
+        basis: omarchy
+        where: "Surface Laptop 7 13.8\" on Omarchy, November 2026"
+        quote: "The reader and its service and timer now run on the 13.8\" (microsoft,romulus13) as well as the 15\" (microsoft,romulus15). Tested on a 13.8\": 69 cycles, 94% health."
       suspend:
         state: works
         note: "It sleeps and wakes with the lid, and stays asleep with the lid open since linux-omarchy-dtbs 7.3-223."
@@ -7621,9 +7620,13 @@ models:
         quote: "Stayed asleep for 14 minutes with zero spurious wakeups and resumed cleanly."
       camera:
         state: works
-        note: Front OV02C10 camera streams 1080p through libcamera since omarchy-pkgs#3238, confirmed on two machines on 7.3.0-75 and 7.3.6-16. The picture is still dark without sensor tuning.
-        version: "7.3.6-16"
-        checked: 2026-12
+        note: "Front OV02C10 camera is relayed as a regular V4L2 webcam (\"Front Camera\") with brightness and colour tuning through microsoft-surface-laptop-7-support since omarchy-pkgs#3244."
+        version: "microsoft-surface-laptop-7-support"
+        checked: 2026-11
+        source: https://github.com/omacom/omarchy-pkgs/pull/3244
+        basis: omarchy
+        where: "Surface Laptop 7 13.8\" on Omarchy, November 2026"
+        quote: "now gives both Surface Laptop 7 sizes' front camera as a regular V4L2 webcam, \"Front Camera\" (`/dev/video50`)."
       video-decode:
         state: works
         note: Hardware H.264 decoding runs on the Iris video engine since omarchy-pkgs#3238, confirmed on two machines on 7.3.0-75 and 7.3.6-16.
@@ -9647,6 +9650,60 @@ models:
         basis: maker-spec
         where: HP Australia product page, HP OmniBook 3 16 inch Laptop AI 16-ct0030QU (E5HS8PA), Ports row (the page writes the registered mark as &#xAE;)
         quote: 2 USB Type-A 5Gbps signaling rate; 1 HDMI-out 1.4b; 1 headphone/microphone combo; 2 USB Type-C® 10Gbps signaling rate
+      disk-unlock:
+        state: works
+        note: "The disk password prompt shows on the built-in screen since omarchy#22129, which bundles pwm_bl, leds_qcom_lpg, qcom_pbs and Adreno 660 microcode into the initramfs."
+        version: "omarchy#22129"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/22129
+        basis: omarchy
+        where: "HP OmniBook 3 16-ct0 on Omarchy edge, December 2026"
+        quote: "After a reboot the prompt shows, and the kernel log has no more `failed to load a660_sqe.fw` errors."
+      speakers:
+        state: works
+        note: "Both speakers work with hp-omnibook-3-16-ct0-audio (omarchy-pkgs#4517), installed automatically since omarchy#22130."
+        version: "hp-omnibook-3-16-ct0-audio 1-1"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/22130
+        basis: omarchy
+        where: "HP OmniBook 3 16-ct0 on Omarchy edge, December 2026"
+        quote: "The card registers as `SC7280-HP-OmniBook-3-16-ct0`, and speaker, headset and internal microphone work, including after a boot image rebuild and reboot."
+      microphones:
+        state: works
+        note: "Both internal DMICs work with hp-omnibook-3-16-ct0-audio (omarchy-pkgs#4517), installed automatically since omarchy#22130."
+        version: "hp-omnibook-3-16-ct0-audio 1-1"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy/pull/22130
+        basis: omarchy
+        where: "HP OmniBook 3 16-ct0 on Omarchy edge, December 2026"
+        quote: "The card registers as `SC7280-HP-OmniBook-3-16-ct0`, and speaker, headset and internal microphone work, including after a boot image rebuild and reboot."
+      headphones:
+        state: works
+        note: "Headphone playback and jack detection work with hp-omnibook-3-16-ct0-audio (the headset mic still captures silence)."
+        version: "hp-omnibook-3-16-ct0-audio 1-1"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4517
+        basis: omarchy
+        where: "HP OmniBook 3 16-ct0 (board 8FD0) on Omarchy edge, December 2026"
+        quote: "speakers, headphones with jack detection, and both internal mics work."
+      battery:
+        state: works
+        note: "Battery level and AC status report through the hp-omnibook-3-ec driver since linux-omarchy 7.3.6-34."
+        version: "7.3.6-34"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4502
+        basis: omarchy
+        where: "HP OmniBook 3 16-ct0 (board 8FD0) on 7.3.6-34, December 2026"
+        quote: "the battery and the AC adapter follow the charger through suspend and resume, unplugging and replugging notifies both supplies"
+      charging:
+        state: works
+        note: "AC adapter attach/detach notifications work through hp-omnibook-3-ec since linux-omarchy 7.3.6-34."
+        version: "7.3.6-34"
+        checked: 2026-12
+        source: https://github.com/omacom/omarchy-pkgs/pull/4502
+        basis: omarchy
+        where: "HP OmniBook 3 16-ct0 (board 8FD0) on 7.3.6-34, December 2026"
+        quote: "the battery and the AC adapter follow the charger through suspend and resume, unplugging and replugging notifies both supplies"
   hp-omnibook-5-14-he0:
     links:
       - title: "WebGPU with custom Chrome flags on a test device tree"
