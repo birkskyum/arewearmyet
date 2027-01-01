@@ -1,5 +1,5 @@
 {
-  "collected": "2026-12-31T16:25:51.242Z",
+  "collected": "2027-01-01T05:29:43.798Z",
   "kernelReleases": [
     "v5.4",
     "v5.5",
@@ -10088,8 +10088,8 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-41",
-        "systemd": "263-1",
+        "kernel": "7.3.8-42",
+        "systemd": "263-2",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
           "glymur-asus-ascent-qn10.dts",
@@ -14099,13 +14099,13 @@
       }
     ],
     "image": {
-      "version": "2026.12.31.564",
-      "url": "https://nightly.omarchy.org/edge-snapdragon/2026.12.31.564/omarchy-edge-2026.12.31.564-snapdragon.iso",
+      "version": "2027.01.01.565",
+      "url": "https://nightly.omarchy.org/edge-snapdragon/2027.01.01.565/omarchy-edge-2027.01.01.565-snapdragon.iso",
       "kernel": "7.3.8-41-omarchy"
     },
     "armImage": {
-      "version": "2026.12.31.564",
-      "url": "https://nightly.omarchy.org/edge-aarch64/2026.12.31.564/omarchy-edge-2026.12.31.564-aarch64.iso",
+      "version": "2027.01.01.565",
+      "url": "https://nightly.omarchy.org/edge-aarch64/2027.01.01.565/omarchy-edge-2027.01.01.565-aarch64.iso",
       "kernel": "7.3.8-41-omarchy"
     },
     "pulls": [
