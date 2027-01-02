@@ -1,5 +1,5 @@
 {
-  "collected": "2027-01-01T05:29:43.798Z",
+  "collected": "2027-01-02T05:27:49.895Z",
   "kernelReleases": [
     "v5.4",
     "v5.5",
@@ -7172,6 +7172,18 @@
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/tree/main/reports/unknown/unknown/94bdf4be"
     },
     {
+      "folder": "hardware-reports/hp/hp-elite-folio-13-5-inch-2-in-1-notebook-pc",
+      "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/107",
+      "repo": "turbineBMW/omarchy-hardware-reports",
+      "ref": "e65a8b732e23ee40bd9cb703164ed6e37bfab845",
+      "dir": "reports/hp/hp-elite-folio-13-5-inch-2-in-1-notebook-pc/3e2f9014",
+      "pull": {
+        "number": 107,
+        "state": "open",
+        "by": "github-actions[bot]"
+      }
+    },
+    {
       "folder": "hardware-reports/samsung-electronics-co-ltd/galaxy-book4-edge/bff3ebde",
       "url": "https://github.com/turbineBMW/omarchy-hardware-reports/pull/105",
       "repo": "turbineBMW/omarchy-hardware-reports",
@@ -10088,7 +10100,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-42",
+        "kernel": "7.3.8-45",
         "systemd": "263-2",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -14109,6 +14121,27 @@
       "kernel": "7.3.8-41-omarchy"
     },
     "pulls": [
+      {
+        "number": 7467,
+        "title": "Acer Aspire 14 AI (A14-11M): enable audio, Iris, deep sleep, and IR camera",
+        "url": "https://github.com/omacom/omarchy-pkgs/pull/7467",
+        "draft": false,
+        "deviceTrees": [],
+        "ids": [],
+        "firmware": [
+          "qcom/x1p42100/ACER/A14-11M/adsp_dtbs.elf",
+          "qcom/x1p42100/ACER/A14-11M/adspr.jsn",
+          "qcom/x1p42100/ACER/A14-11M/adsps.jsn",
+          "qcom/x1p42100/ACER/A14-11M/adspua.jsn",
+          "qcom/x1p42100/ACER/A14-11M/battmgr.jsn",
+          "qcom/x1p42100/ACER/A14-11M/cdsp_dtbs.elf",
+          "qcom/x1p42100/ACER/A14-11M/cdspr.jsn",
+          "qcom/x1p42100/ACER/A14-11M/qcadsp8380.mbn",
+          "qcom/x1p42100/ACER/A14-11M/qccdsp8380.mbn",
+          "qcom/x1p42100/ACER/A14-11M/qcdxkmsucpurwa.mbn",
+          "qcom/x1p42100/ACER/A14-11M/qcvss8380_pa.mbn"
+        ]
+      },
       {
         "number": 6923,
         "title": "linux-omarchy-aarch64, linux-omarchy-dtbs, linux-omarchy-efi-signed, linux-omarchy-aarch64-modules (7.4-1): move ARM to Linux 7.4",

@@ -1,11 +1,11 @@
 {
-  "collected": "2027-01-01T05:29:43.798Z",
+  "collected": "2027-01-02T05:27:49.895Z",
   "stale": [],
   "linuxNext": "20261229",
   "firmwareRelease": "20261224",
   "omarchy": {
     "channel": "edge",
-    "kernel": "7.3.8-42",
+    "kernel": "7.3.8-45",
     "systemd": "263-2",
     "kernelBase": "v7.3",
     "systemdRelease": "v263",
@@ -2574,7 +2574,7 @@
       },
       {
         "name": "edge",
-        "kernel": "7.3.8-42",
+        "kernel": "7.3.8-45",
         "systemd": "263-2",
         "deviceTrees": [
           "glymur-anduril-bluechip.dts",
@@ -8480,8 +8480,8 @@
       "reports": [
         {
           "state": "workaround",
-          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-15. There, the installer from a USB stick partly works, and the disk password prompt works.",
-          "checked": "2026-12",
+          "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-42. There, the installer from a USB stick partly works, and the disk password prompt works.",
+          "checked": "2027-01",
           "from": "hw-test"
         }
       ],
@@ -8564,8 +8564,8 @@
           "reports": [
             {
               "state": "workaround",
-              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-15. There, the installer from a USB stick partly works, and the disk password prompt works.",
-              "checked": "2026-12",
+              "note": "An owner runs Omarchy on it and tested it with hw-test on linux-omarchy 7.3.8-42. There, the installer from a USB stick partly works, and the disk password prompt works.",
+              "checked": "2027-01",
               "from": "hw-test"
             }
           ]
@@ -28271,6 +28271,7 @@
       "lenovo-thinkcentre-neo-50q-qc",
       "samsung-galaxy-book4-edge-16-np960xmb",
       "samsung-galaxy-book6-edge-16",
+      "hardware-reports/hp/hp-elite-folio-13-5-inch-2-in-1-notebook-pc",
       "hardware-reports/hp/hp-omnibook-x-laptop-16-cp1xxx"
     ]
   }

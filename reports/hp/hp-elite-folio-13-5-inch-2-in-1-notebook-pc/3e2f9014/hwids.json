@@ -1,0 +1,21 @@
+{
+  "type": "devicetree",
+  "name": "HP HP Elite Folio 13.5 inch 2-in-1 Notebook PC",
+  "compatible": "",
+  "hwids": [
+    "4ea73beb-6c6e-5ad6-b654-d48f877223ef",
+    "a2eaa063-1907-5514-bc10-0cc4cdf222bc",
+    "8e81348c-7d48-5e2e-89c1-751d19ec6147",
+    "07d71f10-9404-550e-9b4e-9d5d96d751a9",
+    "ddce6f67-d17c-5d2c-bdae-3367bf83a698",
+    "61e1a002-d30f-513b-9459-16b90bf7a184",
+    "e7a5adfe-7005-580f-a38f-4cc63900f71a",
+    "6ab8a6a0-6ae1-5295-b098-89536e48b916",
+    "3cb0f150-95eb-5cc2-a7c5-1aed08ebe514",
+    "c5939aae-809f-512d-a8e2-e41254205322",
+    "bdba264a-0fa5-5f40-a340-dbcc9d6888f2",
+    "97461503-7e0e-5144-baf9-4fd669448668",
+    "0d4ce488-1c2e-5061-bf46-462cc33d55dc",
+    "a352744b-15b0-5cfc-8508-608d15ef6878"
+  ]
+}

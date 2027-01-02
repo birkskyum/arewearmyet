@@ -3234,6 +3234,277 @@
   "asus-vivobook-14-x1407qa": {
    "machines": 3,
    "checks": {
+    "webgl": {
+     "machines": 3,
+     "states": {
+      "works": 3
+     },
+     "how": {
+      "measured": 3
+     },
+     "latest": [
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "depth": "test",
+       "kernel": "7.3.8-42-omarchy",
+       "os": "Omarchy",
+       "created": "2027-01-01T12:59:26.686Z",
+       "run": "RUN-JHHGB77TFG"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": "The default browser here (brave-origin) is not one this test can drive, so this is Chromium's answer.",
+       "evidence": "Chromium on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "depth": "test",
+       "kernel": "7.3.6-20-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-02T16:29:02.012Z",
+       "run": "RUN-2GWMWH4BZJ",
+       "setup": {
+        "modules": [
+         "hm1092"
+        ],
+        "options": [
+         "regulator_ignore_unused"
+        ]
+       }
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": "The default browser here (firefox) is not one this test can drive, so this is Chrome's answer.",
+       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+       "depth": "test",
+       "kernel": "7.3.0-72-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-22T22:28:47.118Z",
+       "run": "RUN-TJBK9FKXN4"
+      }
+     ]
+    },
+    "webgpu": {
+     "machines": 3,
+     "states": {
+      "partial": 3
+     },
+     "how": {
+      "measured": 3
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU.",
+       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
+       "depth": "test",
+       "kernel": "7.3.8-42-omarchy",
+       "os": "Omarchy",
+       "created": "2027-01-01T12:59:26.686Z",
+       "run": "RUN-JHHGB77TFG"
+      },
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "Chromium doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU. The default browser here (brave-origin) is not one this test can drive, so this is Chromium's answer.",
+       "evidence": "Chromium has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
+       "depth": "test",
+       "kernel": "7.3.6-20-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-02T16:29:02.012Z",
+       "run": "RUN-2GWMWH4BZJ",
+       "setup": {
+        "modules": [
+         "hm1092"
+        ],
+        "options": [
+         "regulator_ignore_unused"
+        ]
+       }
+      },
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU. The default browser here (firefox) is not one this test can drive, so this is Chrome's answer.",
+       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
+       "depth": "test",
+       "kernel": "7.3.0-72-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-22T22:28:47.118Z",
+       "run": "RUN-TJBK9FKXN4"
+      }
+     ]
+    },
+    "fans": {
+     "machines": 3,
+     "states": {
+      "partial": 2,
+      "works": 1
+     },
+     "how": {
+      "owner": 2,
+      "measured": 1
+     },
+     "latest": [
+      {
+       "state": "partial",
+       "how": "owner",
+       "note": "The owner heard the fan running at a steady speed. Its RPM could not be measured.",
+       "evidence": "43 temperature sensors. The hottest went from 29 to 70 °C in 120 s with every core and the GPU busy, and back to 53 °C after. No fan speed reading available",
+       "depth": "test",
+       "kernel": "7.3.8-42-omarchy",
+       "os": "Omarchy",
+       "created": "2027-01-01T12:58:39.048Z",
+       "run": "RUN-AS9ZCEWPFY"
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": "The fan's speed can't be read, for want of a sensor.",
+       "evidence": "43 temperature sensors. The hottest went from 31 to 65 °C in 38 s with every core and the GPU busy, and back to 45 °C after. No fan speed sensor. The owner heard the fan speed up at 65 °C, 37 s in",
+       "depth": "test",
+       "kernel": "7.3.6-20-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-02T16:29:02.012Z",
+       "run": "RUN-2GWMWH4BZJ",
+       "setup": {
+        "modules": [
+         "hm1092"
+        ],
+        "options": [
+         "regulator_ignore_unused"
+        ]
+       }
+      },
+      {
+       "state": "partial",
+       "how": "measured",
+       "note": "The temperatures can be read and answer to load. No fan was seen starting, and there is no sensor for its speed.",
+       "evidence": "43 temperature sensors. The hottest went from 31 to 60 °C in 67 s with every core and the GPU busy, drawing up to 31 W from the battery, and back to 42 °C after. No fan speed sensor",
+       "depth": "test",
+       "kernel": "7.3.0-72-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-22T22:28:47.118Z",
+       "run": "RUN-TJBK9FKXN4"
+      }
+     ],
+     "regressed": {
+      "machines": 1,
+      "from": "7.3.6-29-omarchy",
+      "to": "7.3.6-42-omarchy",
+      "since": "2026-12-07T14:20:08.950Z"
+     }
+    },
+    "video-decode": {
+     "machines": 3,
+     "states": {
+      "broken": 2,
+      "works": 1
+     },
+     "how": {
+      "measured": 3
+     },
+     "latest": [
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "the hardware decoder gave no frames ([h264_v4l2m2m @ 0xacbea6c52da0] Could not find a valid device; Error opening output files: Invalid argument)",
+       "depth": "test",
+       "kernel": "7.3.8-42-omarchy",
+       "os": "Omarchy",
+       "created": "2027-01-01T12:56:05.566Z",
+       "run": "RUN-PGVYX369AQ"
+      },
+      {
+       "state": "works",
+       "how": "measured",
+       "note": null,
+       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.2 s",
+       "depth": "test",
+       "kernel": "7.3.6-20-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-02T16:29:02.012Z",
+       "run": "RUN-2GWMWH4BZJ",
+       "setup": {
+        "modules": [
+         "hm1092"
+        ],
+        "options": [
+         "regulator_ignore_unused"
+        ]
+       }
+      },
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "the hardware decoder gave no frames (Error opening output files: Invalid argument)",
+       "depth": "test",
+       "kernel": "7.3.0-72-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-22T22:28:47.118Z",
+       "run": "RUN-TJBK9FKXN4"
+      }
+     ]
+    },
+    "camera": {
+     "machines": 3,
+     "states": {
+      "broken": 2,
+      "works": 1
+     },
+     "how": {
+      "measured": 2,
+      "owner": 1
+     },
+     "latest": [
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": "The frame is black or blank with nothing covering the camera.",
+       "evidence": "a 1920x1080 frame, brightness 2 of 255, contrast 0",
+       "depth": "test",
+       "kernel": "7.3.8-42-omarchy",
+       "os": "Omarchy",
+       "created": "2027-01-01T12:55:40.426Z",
+       "run": "RUN-7E2AYRMCQH"
+      },
+      {
+       "state": "works",
+       "how": "owner",
+       "note": null,
+       "evidence": "a 1920x1092 frame, brightness 67 of 255, contrast 48, after 6 s of adjusting to the light",
+       "depth": "test",
+       "kernel": "7.3.6-20-omarchy",
+       "os": "Omarchy",
+       "created": "2026-12-02T16:29:02.012Z",
+       "run": "RUN-2GWMWH4BZJ",
+       "setup": {
+        "modules": [
+         "hm1092"
+        ],
+        "options": [
+         "regulator_ignore_unused"
+        ]
+       }
+      },
+      {
+       "state": "broken",
+       "how": "measured",
+       "note": null,
+       "evidence": "no camera device",
+       "depth": "look",
+       "kernel": "7.3.0-72-omarchy",
+       "os": "Omarchy",
+       "created": "2026-11-22T22:28:47.118Z",
+       "run": "RUN-TJBK9FKXN4"
+      }
+     ]
+    },
     "display": {
      "machines": 3,
      "states": {
@@ -3724,113 +3995,6 @@
       }
      ]
     },
-    "camera": {
-     "machines": 3,
-     "states": {
-      "broken": 2,
-      "works": 1
-     },
-     "how": {
-      "measured": 2,
-      "owner": 1
-     },
-     "latest": [
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "no camera device",
-       "depth": "look",
-       "kernel": "7.3.8-15-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-16T12:45:42.702Z",
-       "run": "RUN-63RAMH4RYT"
-      },
-      {
-       "state": "works",
-       "how": "owner",
-       "note": null,
-       "evidence": "a 1920x1092 frame, brightness 67 of 255, contrast 48, after 6 s of adjusting to the light",
-       "depth": "test",
-       "kernel": "7.3.6-20-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-02T16:29:02.012Z",
-       "run": "RUN-2GWMWH4BZJ",
-       "setup": {
-        "modules": [
-         "hm1092"
-        ],
-        "options": [
-         "regulator_ignore_unused"
-        ]
-       }
-      },
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "no camera device",
-       "depth": "look",
-       "kernel": "7.3.0-72-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4"
-      }
-     ]
-    },
-    "video-decode": {
-     "machines": 3,
-     "states": {
-      "broken": 2,
-      "works": 1
-     },
-     "how": {
-      "measured": 3
-     },
-     "latest": [
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "the hardware decoder gave no frames ([h264_v4l2m2m @ 0xb19153bd9da0] Could not find a valid device; Error opening output files: Invalid argument)",
-       "depth": "test",
-       "kernel": "7.3.8-15-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-16T12:45:42.702Z",
-       "run": "RUN-63RAMH4RYT"
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "60 frames of 720p H.264 decoded on the hardware decoder in 0.2 s",
-       "depth": "test",
-       "kernel": "7.3.6-20-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-02T16:29:02.012Z",
-       "run": "RUN-2GWMWH4BZJ",
-       "setup": {
-        "modules": [
-         "hm1092"
-        ],
-        "options": [
-         "regulator_ignore_unused"
-        ]
-       }
-      },
-      {
-       "state": "broken",
-       "how": "measured",
-       "note": null,
-       "evidence": "the hardware decoder gave no frames (Error opening output files: Invalid argument)",
-       "depth": "test",
-       "kernel": "7.3.0-72-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4"
-      }
-     ]
-    },
     "tpm": {
      "machines": 1,
      "states": {
@@ -4312,66 +4476,6 @@
       }
      ]
     },
-    "fans": {
-     "machines": 3,
-     "states": {
-      "partial": 2,
-      "works": 1
-     },
-     "how": {
-      "measured": 2,
-      "owner": 1
-     },
-     "latest": [
-      {
-       "state": "partial",
-       "how": "measured",
-       "note": "The temperatures can be read and answer to load. No fan was seen starting, and there is no sensor for its speed.",
-       "evidence": "43 temperature sensors. The hottest went from 29 to 67 °C in 121 s with every core and the GPU busy, drawing up to 39 W from the battery, and back to 46 °C after. No fan speed sensor",
-       "depth": "test",
-       "kernel": "7.3.8-15-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-16T12:45:42.702Z",
-       "run": "RUN-63RAMH4RYT"
-      },
-      {
-       "state": "works",
-       "how": "owner",
-       "note": "The fan's speed can't be read, for want of a sensor.",
-       "evidence": "43 temperature sensors. The hottest went from 31 to 65 °C in 38 s with every core and the GPU busy, and back to 45 °C after. No fan speed sensor. The owner heard the fan speed up at 65 °C, 37 s in",
-       "depth": "test",
-       "kernel": "7.3.6-20-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-02T16:29:02.012Z",
-       "run": "RUN-2GWMWH4BZJ",
-       "setup": {
-        "modules": [
-         "hm1092"
-        ],
-        "options": [
-         "regulator_ignore_unused"
-        ]
-       }
-      },
-      {
-       "state": "partial",
-       "how": "measured",
-       "note": "The temperatures can be read and answer to load. No fan was seen starting, and there is no sensor for its speed.",
-       "evidence": "43 temperature sensors. The hottest went from 31 to 60 °C in 67 s with every core and the GPU busy, drawing up to 31 W from the battery, and back to 42 °C after. No fan speed sensor",
-       "depth": "test",
-       "kernel": "7.3.0-72-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4"
-      }
-     ],
-     "regressed": {
-      "machines": 1,
-      "from": "7.3.6-29-omarchy",
-      "to": "7.3.6-42-omarchy",
-      "since": "2026-12-07T14:20:08.950Z"
-     }
-    },
     "installer": {
      "machines": 3,
      "states": {
@@ -4417,110 +4521,6 @@
        "how": "owner",
        "note": "Keyboard worked, did not try touchpad",
        "evidence": null,
-       "depth": "test",
-       "kernel": "7.3.0-72-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4"
-      }
-     ]
-    },
-    "webgl": {
-     "machines": 3,
-     "states": {
-      "works": 3
-     },
-     "how": {
-      "measured": 3
-     },
-     "latest": [
-      {
-       "state": "works",
-       "how": "measured",
-       "note": null,
-       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-       "depth": "test",
-       "kernel": "7.3.8-15-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-16T12:45:42.702Z",
-       "run": "RUN-63RAMH4RYT"
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": "The default browser here (brave-origin) is not one this test can drive, so this is Chromium's answer.",
-       "evidence": "Chromium on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-       "depth": "test",
-       "kernel": "7.3.6-20-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-02T16:29:02.012Z",
-       "run": "RUN-2GWMWH4BZJ",
-       "setup": {
-        "modules": [
-         "hm1092"
-        ],
-        "options": [
-         "regulator_ignore_unused"
-        ]
-       }
-      },
-      {
-       "state": "works",
-       "how": "measured",
-       "note": "The default browser here (firefox) is not one this test can drive, so this is Chrome's answer.",
-       "evidence": "Chrome on ANGLE (angleisbroken, Adreno X1-45, OpenGL ES 3.2), WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-       "depth": "test",
-       "kernel": "7.3.0-72-omarchy",
-       "os": "Omarchy",
-       "created": "2026-11-22T22:28:47.118Z",
-       "run": "RUN-TJBK9FKXN4"
-      }
-     ]
-    },
-    "webgpu": {
-     "machines": 3,
-     "states": {
-      "partial": 3
-     },
-     "how": {
-      "measured": 3
-     },
-     "latest": [
-      {
-       "state": "partial",
-       "how": "measured",
-       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU.",
-       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
-       "depth": "test",
-       "kernel": "7.3.8-15-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-16T12:45:42.702Z",
-       "run": "RUN-63RAMH4RYT"
-      },
-      {
-       "state": "partial",
-       "how": "measured",
-       "note": "Chromium doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU. The default browser here (brave-origin) is not one this test can drive, so this is Chromium's answer.",
-       "evidence": "Chromium has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
-       "depth": "test",
-       "kernel": "7.3.6-20-omarchy",
-       "os": "Omarchy",
-       "created": "2026-12-02T16:29:02.012Z",
-       "run": "RUN-2GWMWH4BZJ",
-       "setup": {
-        "modules": [
-         "hm1092"
-        ],
-        "options": [
-         "regulator_ignore_unused"
-        ]
-       }
-      },
-      {
-       "state": "partial",
-       "how": "measured",
-       "note": "Chrome doesn't offer WebGPU by itself here. It works when started with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU. The default browser here (firefox) is not one this test can drive, so this is Chrome's answer.",
-       "evidence": "Chrome has WebGPU on qualcomm adreno-7xx with --enable-unsafe-webgpu --enable-features=Vulkan,WebGPU, and without them no adapter",
        "depth": "test",
        "kernel": "7.3.0-72-omarchy",
        "os": "Omarchy",
